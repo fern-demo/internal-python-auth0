@@ -131,28 +131,28 @@ class RawTemplatesClient:
         """
         Update the Universal Login branding template.
 
-        When `content-type` header is set to `application/json`:
-
-        ```json
+        <p>When <code>content-type</code> header is set to <code>application/json</code>:</p>
+        <pre>
         {
-          "template": "<!DOCTYPE html>{% assign resolved_dir = dir | default: \\"auto\\" %}<html lang=\\"{{locale}}\\" dir=\\"{{resolved_dir}}\\"><head>{%- auth0:head -%}</head><body class=\\"_widget-auto-layout\\">{%- auth0:widget -%}</body></html>"
+          "template": "&lt;!DOCTYPE html&gt;{% assign resolved_dir = dir | default: "auto" %}&lt;html lang="{{locale}}" dir="{{resolved_dir}}"&gt;&lt;head&gt;{%- auth0:head -%}&lt;/head&gt;&lt;body class="_widget-auto-layout"&gt;{%- auth0:widget -%}&lt;/body&gt;&lt;/html&gt;"
         }
-        ```
+        </pre>
 
-        When `content-type` header is set to `text/html`:
-
-        ```html
-        <!DOCTYPE html>
+        <p>
+          When <code>content-type</code> header is set to <code>text/html</code>:
+        </p>
+        <pre>
+        &lt!DOCTYPE html&gt;
         {% assign resolved_dir = dir | default: "auto" %}
-        <html lang="{{locale}}" dir="{{resolved_dir}}">
-          <head>
+        &lt;html lang="{{locale}}" dir="{{resolved_dir}}"&gt;
+          &lt;head&gt;
             {%- auth0:head -%}
-          </head>
-          <body class="_widget-auto-layout">
+          &lt;/head&gt;
+          &lt;body class="_widget-auto-layout"&gt;
             {%- auth0:widget -%}
-          </body>
-        </html>
-        ```
+          &lt;/body&gt;
+        &lt;/html&gt;
+        </pre>
 
         Parameters
         ----------
@@ -431,28 +431,28 @@ class AsyncRawTemplatesClient:
         """
         Update the Universal Login branding template.
 
-        When `content-type` header is set to `application/json`:
-
-        ```json
+        <p>When <code>content-type</code> header is set to <code>application/json</code>:</p>
+        <pre>
         {
-          "template": "<!DOCTYPE html>{% assign resolved_dir = dir | default: \\"auto\\" %}<html lang=\\"{{locale}}\\" dir=\\"{{resolved_dir}}\\"><head>{%- auth0:head -%}</head><body class=\\"_widget-auto-layout\\">{%- auth0:widget -%}</body></html>"
+          "template": "&lt;!DOCTYPE html&gt;{% assign resolved_dir = dir | default: "auto" %}&lt;html lang="{{locale}}" dir="{{resolved_dir}}"&gt;&lt;head&gt;{%- auth0:head -%}&lt;/head&gt;&lt;body class="_widget-auto-layout"&gt;{%- auth0:widget -%}&lt;/body&gt;&lt;/html&gt;"
         }
-        ```
+        </pre>
 
-        When `content-type` header is set to `text/html`:
-
-        ```html
-        <!DOCTYPE html>
+        <p>
+          When <code>content-type</code> header is set to <code>text/html</code>:
+        </p>
+        <pre>
+        &lt!DOCTYPE html&gt;
         {% assign resolved_dir = dir | default: "auto" %}
-        <html lang="{{locale}}" dir="{{resolved_dir}}">
-          <head>
+        &lt;html lang="{{locale}}" dir="{{resolved_dir}}"&gt;
+          &lt;head&gt;
             {%- auth0:head -%}
-          </head>
-          <body class="_widget-auto-layout">
+          &lt;/head&gt;
+          &lt;body class="_widget-auto-layout"&gt;
             {%- auth0:widget -%}
-          </body>
-        </html>
-        ```
+          &lt;/body&gt;
+        &lt;/html&gt;
+        </pre>
 
         Parameters
         ----------

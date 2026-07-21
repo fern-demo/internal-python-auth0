@@ -4,16 +4,20 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .connection_for_list import ConnectionForList
+from .connection_response_content import ConnectionResponseContent
 
 
 class ListConnectionsCheckpointPaginatedResponseContent(UniversalBaseModel):
+    """
+    Checkpoint paginated list of connections
+    """
+
     next: typing.Optional[str] = pydantic.Field(default=None)
     """
     Opaque identifier for use with the <i>from</i> query parameter for the next page of results.
     """
 
-    connections: typing.Optional[typing.List[ConnectionForList]] = None
+    connections: typing.List[ConnectionResponseContent]
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

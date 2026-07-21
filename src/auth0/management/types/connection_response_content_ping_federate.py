@@ -8,7 +8,6 @@ from .connection_options_ping_federate import ConnectionOptionsPingFederate
 from .connection_provisioning_ticket_url import ConnectionProvisioningTicketUrl
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_ping_federate_strategy import ConnectionResponseContentPingFederateStrategy
 from .connection_show_as_button import ConnectionShowAsButton
 
 
@@ -17,7 +16,6 @@ class ConnectionResponseContentPingFederate(ConnectionPurposes, ConnectionRespon
     Response for connections with strategy=pingfederate
     """
 
-    strategy: ConnectionResponseContentPingFederateStrategy
     options: typing.Optional[ConnectionOptionsPingFederate] = None
     provisioning_ticket_url: typing.Optional[ConnectionProvisioningTicketUrl] = None
     show_as_button: typing.Optional[ConnectionShowAsButton] = None

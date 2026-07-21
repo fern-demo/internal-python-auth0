@@ -8,7 +8,6 @@ from .connection_options_google_apps import ConnectionOptionsGoogleApps
 from .connection_provisioning_ticket_url import ConnectionProvisioningTicketUrl
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_google_apps_strategy import ConnectionResponseContentGoogleAppsStrategy
 from .connection_show_as_button import ConnectionShowAsButton
 
 
@@ -17,7 +16,6 @@ class ConnectionResponseContentGoogleApps(ConnectionPurposes, ConnectionResponse
     Response for connections with strategy=google-apps
     """
 
-    strategy: ConnectionResponseContentGoogleAppsStrategy
     options: typing.Optional[ConnectionOptionsGoogleApps] = None
     provisioning_ticket_url: typing.Optional[ConnectionProvisioningTicketUrl] = None
     show_as_button: typing.Optional[ConnectionShowAsButton] = None

@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import CreateLogStreamHttpRequestBody, LogStreamHttpSink
+from auth0 import CreateLogStreamHttpRequestBody, LogStreamHttpSink
 
 
 def test_logStreams_list_() -> None:

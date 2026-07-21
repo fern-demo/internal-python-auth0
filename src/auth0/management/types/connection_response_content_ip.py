@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_ip import ConnectionOptionsIp
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_ip_strategy import ConnectionResponseContentIpStrategy
 from .connection_show_as_button import ConnectionShowAsButton
 
 
@@ -16,7 +15,6 @@ class ConnectionResponseContentIp(ConnectionPurposes, ConnectionResponseCommon):
     Response for connections with strategy=ip
     """
 
-    strategy: ConnectionResponseContentIpStrategy
     options: typing.Optional[ConnectionOptionsIp] = None
     show_as_button: typing.Optional[ConnectionShowAsButton] = None
 

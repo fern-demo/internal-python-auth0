@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import (
+from auth0 import (
     CreateEventStreamWebHookRequestContent,
     EventStreamWebhookBasicAuth,
     EventStreamWebhookConfiguration,
@@ -76,6 +76,6 @@ def test_eventStreams_test() -> None:
     client = get_client(test_id)
     client.event_streams.test(
         id="id",
-        event_type="connection.created",
+        event_type="group.created",
     )
     verify_request_count(test_id, "POST", "/event-streams/id/test", None, 1)

@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_box import ConnectionOptionsBox
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_box_strategy import ConnectionResponseContentBoxStrategy
 
 
 class ConnectionResponseContentBox(ConnectionPurposes, ConnectionResponseCommon):
@@ -15,7 +14,6 @@ class ConnectionResponseContentBox(ConnectionPurposes, ConnectionResponseCommon)
     Response for connections with strategy=box
     """
 
-    strategy: ConnectionResponseContentBoxStrategy
     options: typing.Optional[ConnectionOptionsBox] = None
 
     if IS_PYDANTIC_V2:

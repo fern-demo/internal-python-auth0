@@ -16,7 +16,6 @@ from ..types.list_organizations_paginated_response_content import ListOrganizati
 from ..types.organization import Organization
 from ..types.organization_branding import OrganizationBranding
 from ..types.organization_metadata import OrganizationMetadata
-from ..types.organization_third_party_client_access_enum import OrganizationThirdPartyClientAccessEnum
 from ..types.update_organization_response_content import UpdateOrganizationResponseContent
 from ..types.update_token_quota import UpdateTokenQuota
 from .raw_client import AsyncRawOrganizationsClient, RawOrganizationsClient
@@ -26,10 +25,8 @@ if typing.TYPE_CHECKING:
     from .connections.client import AsyncConnectionsClient, ConnectionsClient
     from .discovery_domains.client import AsyncDiscoveryDomainsClient, DiscoveryDomainsClient
     from .enabled_connections.client import AsyncEnabledConnectionsClient, EnabledConnectionsClient
-    from .groups.client import AsyncGroupsClient, GroupsClient
     from .invitations.client import AsyncInvitationsClient, InvitationsClient
     from .members.client import AsyncMembersClient, MembersClient
-    from .roles.client import AsyncRolesClient, RolesClient
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
 
@@ -44,8 +41,6 @@ class OrganizationsClient:
         self._enabled_connections: typing.Optional[EnabledConnectionsClient] = None
         self._invitations: typing.Optional[InvitationsClient] = None
         self._members: typing.Optional[MembersClient] = None
-        self._groups: typing.Optional[GroupsClient] = None
-        self._roles: typing.Optional[RolesClient] = None
 
     @property
     def with_raw_response(self) -> RawOrganizationsClient:
@@ -70,20 +65,22 @@ class OrganizationsClient:
         Retrieve detailed list of all Organizations available in your tenant. For more information, see Auth0 Organizations.
 
         This endpoint supports two types of pagination:
-
-        - Offset pagination
-        - Checkpoint pagination
+        <ul>
+        <li>Offset pagination</li>
+        <li>Checkpoint pagination</li>
+        </ul>
 
         Checkpoint pagination must be used if you need to retrieve more than 1000 organizations.
 
-        **Checkpoint Pagination**
+        <h2>Checkpoint Pagination</h2>
 
         To search by checkpoint, use the following parameters:
+        <ul>
+        <li><code>from</code>: Optional id from which to start selection.</li>
+        <li><code>take</code>: The total number of entries to retrieve when using the <code>from</code> parameter. Defaults to 50.</li>
+        </ul>
 
-        - `from`: Optional id from which to start selection.
-        - `take`: The total number of entries to retrieve when using the `from` parameter. Defaults to 50.
-
-        **Note**: The first time you call this endpoint using checkpoint pagination, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no pages are remaining.
+        <b>Note</b>: The first time you call this endpoint using checkpoint pagination, omit the <code>from</code> parameter. If there are more results, a <code>next</code> value is included in the response. You can use this for subsequent API calls. When <code>next</code> is no longer included in the response, no pages are remaining.
 
         Parameters
         ----------
@@ -133,11 +130,10 @@ class OrganizationsClient:
         metadata: typing.Optional[OrganizationMetadata] = OMIT,
         enabled_connections: typing.Optional[typing.Sequence[ConnectionForOrganization]] = OMIT,
         token_quota: typing.Optional[CreateTokenQuota] = OMIT,
-        third_party_client_access: typing.Optional[OrganizationThirdPartyClientAccessEnum] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateOrganizationResponseContent:
         """
-        Create a new Organization within your tenant.  To learn more about Organization settings, behavior, and configuration options, review [Create Your First Organization](https://auth0.com/docs/manage-users/organizations/create-first-organization).
+        Create a new Organization within your tenant.  To learn more about Organization settings, behavior, and configuration options, review <a href="https://auth0.com/docs/manage-users/organizations/create-first-organization">Create Your First Organization</a>.
 
         Parameters
         ----------
@@ -155,8 +151,6 @@ class OrganizationsClient:
             Connections that will be enabled for this organization. See POST enabled_connections endpoint for the object format. (Max of 10 connections allowed)
 
         token_quota : typing.Optional[CreateTokenQuota]
-
-        third_party_client_access : typing.Optional[OrganizationThirdPartyClientAccessEnum]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -184,7 +178,6 @@ class OrganizationsClient:
             metadata=metadata,
             enabled_connections=enabled_connections,
             token_quota=token_quota,
-            third_party_client_access=third_party_client_access,
             request_options=request_options,
         )
         return _response.data
@@ -259,7 +252,7 @@ class OrganizationsClient:
         """
         Remove an Organization from your tenant.  This action cannot be undone.
 
-        **Note**: Members are automatically disassociated from an Organization when it is deleted. However, this action does **not** delete these users from your tenant.
+        <b>Note</b>: Members are automatically disassociated from an Organization when it is deleted. However, this action does <b>not</b> delete these users from your tenant.
 
         Parameters
         ----------
@@ -296,11 +289,10 @@ class OrganizationsClient:
         branding: typing.Optional[OrganizationBranding] = OMIT,
         metadata: typing.Optional[OrganizationMetadata] = OMIT,
         token_quota: typing.Optional[UpdateTokenQuota] = OMIT,
-        third_party_client_access: typing.Optional[OrganizationThirdPartyClientAccessEnum] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateOrganizationResponseContent:
         """
-        Update the details of a specific [Organization](https://auth0.com/docs/manage-users/organizations/configure-organizations/create-organizations), such as name and display name, branding options, and metadata.
+        Update the details of a specific <a href="https://auth0.com/docs/manage-users/organizations/configure-organizations/create-organizations">Organization</a>, such as name and display name, branding options, and metadata.
 
         Parameters
         ----------
@@ -318,8 +310,6 @@ class OrganizationsClient:
         metadata : typing.Optional[OrganizationMetadata]
 
         token_quota : typing.Optional[UpdateTokenQuota]
-
-        third_party_client_access : typing.Optional[OrganizationThirdPartyClientAccessEnum]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -347,7 +337,6 @@ class OrganizationsClient:
             branding=branding,
             metadata=metadata,
             token_quota=token_quota,
-            third_party_client_access=third_party_client_access,
             request_options=request_options,
         )
         return _response.data
@@ -400,22 +389,6 @@ class OrganizationsClient:
             self._members = MembersClient(client_wrapper=self._client_wrapper)
         return self._members
 
-    @property
-    def groups(self):
-        if self._groups is None:
-            from .groups.client import GroupsClient  # noqa: E402
-
-            self._groups = GroupsClient(client_wrapper=self._client_wrapper)
-        return self._groups
-
-    @property
-    def roles(self):
-        if self._roles is None:
-            from .roles.client import RolesClient  # noqa: E402
-
-            self._roles = RolesClient(client_wrapper=self._client_wrapper)
-        return self._roles
-
 
 class AsyncOrganizationsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -427,8 +400,6 @@ class AsyncOrganizationsClient:
         self._enabled_connections: typing.Optional[AsyncEnabledConnectionsClient] = None
         self._invitations: typing.Optional[AsyncInvitationsClient] = None
         self._members: typing.Optional[AsyncMembersClient] = None
-        self._groups: typing.Optional[AsyncGroupsClient] = None
-        self._roles: typing.Optional[AsyncRolesClient] = None
 
     @property
     def with_raw_response(self) -> AsyncRawOrganizationsClient:
@@ -453,20 +424,22 @@ class AsyncOrganizationsClient:
         Retrieve detailed list of all Organizations available in your tenant. For more information, see Auth0 Organizations.
 
         This endpoint supports two types of pagination:
-
-        - Offset pagination
-        - Checkpoint pagination
+        <ul>
+        <li>Offset pagination</li>
+        <li>Checkpoint pagination</li>
+        </ul>
 
         Checkpoint pagination must be used if you need to retrieve more than 1000 organizations.
 
-        **Checkpoint Pagination**
+        <h2>Checkpoint Pagination</h2>
 
         To search by checkpoint, use the following parameters:
+        <ul>
+        <li><code>from</code>: Optional id from which to start selection.</li>
+        <li><code>take</code>: The total number of entries to retrieve when using the <code>from</code> parameter. Defaults to 50.</li>
+        </ul>
 
-        - `from`: Optional id from which to start selection.
-        - `take`: The total number of entries to retrieve when using the `from` parameter. Defaults to 50.
-
-        **Note**: The first time you call this endpoint using checkpoint pagination, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no pages are remaining.
+        <b>Note</b>: The first time you call this endpoint using checkpoint pagination, omit the <code>from</code> parameter. If there are more results, a <code>next</code> value is included in the response. You can use this for subsequent API calls. When <code>next</code> is no longer included in the response, no pages are remaining.
 
         Parameters
         ----------
@@ -525,11 +498,10 @@ class AsyncOrganizationsClient:
         metadata: typing.Optional[OrganizationMetadata] = OMIT,
         enabled_connections: typing.Optional[typing.Sequence[ConnectionForOrganization]] = OMIT,
         token_quota: typing.Optional[CreateTokenQuota] = OMIT,
-        third_party_client_access: typing.Optional[OrganizationThirdPartyClientAccessEnum] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateOrganizationResponseContent:
         """
-        Create a new Organization within your tenant.  To learn more about Organization settings, behavior, and configuration options, review [Create Your First Organization](https://auth0.com/docs/manage-users/organizations/create-first-organization).
+        Create a new Organization within your tenant.  To learn more about Organization settings, behavior, and configuration options, review <a href="https://auth0.com/docs/manage-users/organizations/create-first-organization">Create Your First Organization</a>.
 
         Parameters
         ----------
@@ -547,8 +519,6 @@ class AsyncOrganizationsClient:
             Connections that will be enabled for this organization. See POST enabled_connections endpoint for the object format. (Max of 10 connections allowed)
 
         token_quota : typing.Optional[CreateTokenQuota]
-
-        third_party_client_access : typing.Optional[OrganizationThirdPartyClientAccessEnum]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -584,7 +554,6 @@ class AsyncOrganizationsClient:
             metadata=metadata,
             enabled_connections=enabled_connections,
             token_quota=token_quota,
-            third_party_client_access=third_party_client_access,
             request_options=request_options,
         )
         return _response.data
@@ -675,7 +644,7 @@ class AsyncOrganizationsClient:
         """
         Remove an Organization from your tenant.  This action cannot be undone.
 
-        **Note**: Members are automatically disassociated from an Organization when it is deleted. However, this action does **not** delete these users from your tenant.
+        <b>Note</b>: Members are automatically disassociated from an Organization when it is deleted. However, this action does <b>not</b> delete these users from your tenant.
 
         Parameters
         ----------
@@ -720,11 +689,10 @@ class AsyncOrganizationsClient:
         branding: typing.Optional[OrganizationBranding] = OMIT,
         metadata: typing.Optional[OrganizationMetadata] = OMIT,
         token_quota: typing.Optional[UpdateTokenQuota] = OMIT,
-        third_party_client_access: typing.Optional[OrganizationThirdPartyClientAccessEnum] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateOrganizationResponseContent:
         """
-        Update the details of a specific [Organization](https://auth0.com/docs/manage-users/organizations/configure-organizations/create-organizations), such as name and display name, branding options, and metadata.
+        Update the details of a specific <a href="https://auth0.com/docs/manage-users/organizations/configure-organizations/create-organizations">Organization</a>, such as name and display name, branding options, and metadata.
 
         Parameters
         ----------
@@ -742,8 +710,6 @@ class AsyncOrganizationsClient:
         metadata : typing.Optional[OrganizationMetadata]
 
         token_quota : typing.Optional[UpdateTokenQuota]
-
-        third_party_client_access : typing.Optional[OrganizationThirdPartyClientAccessEnum]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -779,7 +745,6 @@ class AsyncOrganizationsClient:
             branding=branding,
             metadata=metadata,
             token_quota=token_quota,
-            third_party_client_access=third_party_client_access,
             request_options=request_options,
         )
         return _response.data
@@ -831,19 +796,3 @@ class AsyncOrganizationsClient:
 
             self._members = AsyncMembersClient(client_wrapper=self._client_wrapper)
         return self._members
-
-    @property
-    def groups(self):
-        if self._groups is None:
-            from .groups.client import AsyncGroupsClient  # noqa: E402
-
-            self._groups = AsyncGroupsClient(client_wrapper=self._client_wrapper)
-        return self._groups
-
-    @property
-    def roles(self):
-        if self._roles is None:
-            from .roles.client import AsyncRolesClient  # noqa: E402
-
-            self._roles = AsyncRolesClient(client_wrapper=self._client_wrapper)
-        return self._roles

@@ -6,9 +6,6 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_evernote import ConnectionOptionsEvernote
 from .create_connection_common import CreateConnectionCommon
-from .create_connection_request_content_evernote_sandbox_strategy import (
-    CreateConnectionRequestContentEvernoteSandboxStrategy,
-)
 
 
 class CreateConnectionRequestContentEvernoteSandbox(CreateConnectionCommon):
@@ -16,7 +13,6 @@ class CreateConnectionRequestContentEvernoteSandbox(CreateConnectionCommon):
     Create a connection with strategy=evernote-sandbox
     """
 
-    strategy: CreateConnectionRequestContentEvernoteSandboxStrategy
     options: typing.Optional[ConnectionOptionsEvernote] = None
 
     if IS_PYDANTIC_V2:

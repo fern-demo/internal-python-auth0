@@ -42,20 +42,13 @@ from ..types.client_token_endpoint_auth_method_enum import ClientTokenEndpointAu
 from ..types.client_token_endpoint_auth_method_or_null_enum import ClientTokenEndpointAuthMethodOrNullEnum
 from ..types.client_token_exchange_configuration import ClientTokenExchangeConfiguration
 from ..types.client_token_exchange_configuration_or_null import ClientTokenExchangeConfigurationOrNull
-from ..types.client_token_vault_privileged_access_with_credential_id import (
-    ClientTokenVaultPrivilegedAccessWithCredentialId,
-)
-from ..types.client_token_vault_privileged_access_with_public_key import ClientTokenVaultPrivilegedAccessWithPublicKey
 from ..types.create_client_response_content import CreateClientResponseContent
 from ..types.create_token_quota import CreateTokenQuota
 from ..types.express_configuration import ExpressConfiguration
 from ..types.express_configuration_or_null import ExpressConfigurationOrNull
-from ..types.fed_cm_login import FedCmLogin
-from ..types.fed_cm_login_patch import FedCmLoginPatch
 from ..types.get_client_response_content import GetClientResponseContent
 from ..types.list_clients_offset_paginated_response_content import ListClientsOffsetPaginatedResponseContent
 from ..types.native_social_login import NativeSocialLogin
-from ..types.native_social_login_patch import NativeSocialLoginPatch
 from ..types.preview_cimd_metadata_response_content import PreviewCimdMetadataResponseContent
 from ..types.register_cimd_client_response_content import RegisterCimdClientResponseContent
 from ..types.rotate_client_secret_response_content import RotateClientSecretResponseContent
@@ -105,30 +98,38 @@ class ClientsClient:
     ) -> SyncPager[Client, ListClientsOffsetPaginatedResponseContent]:
         """
         Retrieve clients (applications and SSO integrations) matching provided filters. A list of fields to include or exclude may also be specified.
-        For more information, read [Applications in Auth0](https://www.auth0.com/docs/get-started/applications) and [Single Sign-On](https://www.auth0.com/docs/authenticate/single-sign-on).
+        For more information, read <a href="https://www.auth0.com/docs/get-started/applications"> Applications in Auth0</a> and <a href="https://www.auth0.com/docs/authenticate/single-sign-on"> Single Sign-On</a>.
 
-        - The following can be retrieved with any scope:
-            `client_id`, `app_type`, `name`, and `description`.
-        - The following properties can only be retrieved with the `read:clients` or
-            `read:client_keys` scope:
-            `callbacks`, `oidc_logout`, `allowed_origins`,
-            `web_origins`, `tenant`, `global`, `config_route`,
-            `callback_url_template`, `jwt_configuration`,
-            `jwt_configuration.lifetime_in_seconds`, `jwt_configuration.secret_encoded`,
-            `jwt_configuration.scopes`, `jwt_configuration.alg`, `api_type`,
-            `logo_uri`, `allowed_clients`, `owners`, `custom_login_page`,
-            `custom_login_page_off`, `sso`, `addons`, `form_template`,
-            `custom_login_page_codeview`, `resource_servers`, `client_metadata`,
-            `mobile`, `mobile.android`, `mobile.ios`, `allowed_logout_urls`,
-            `token_endpoint_auth_method`, `is_first_party`, `oidc_conformant`,
-            `is_token_endpoint_ip_header_trusted`, `initiate_login_uri`, `grant_types`,
-            `refresh_token`, `refresh_token.rotation_type`, `refresh_token.expiration_type`,
-            `refresh_token.leeway`, `refresh_token.token_lifetime`, `refresh_token.policies`, `organization_usage`,
-            `organization_require_behavior`.
-        - The following properties can only be retrieved with the
-            `read:client_keys` or `read:client_credentials` scope:
-            `encryption_key`, `encryption_key.pub`, `encryption_key.cert`,
-            `client_secret`, `client_authentication_methods` and `signing_key`.
+        <ul>
+          <li>
+            The following can be retrieved with any scope:
+            <code>client_id</code>, <code>app_type</code>, <code>name</code>, and <code>description</code>.
+          </li>
+          <li>
+            The following properties can only be retrieved with the <code>read:clients</code> or
+            <code>read:client_keys</code> scope:
+            <code>callbacks</code>, <code>oidc_logout</code>, <code>allowed_origins</code>,
+            <code>web_origins</code>, <code>tenant</code>, <code>global</code>, <code>config_route</code>,
+            <code>callback_url_template</code>, <code>jwt_configuration</code>,
+            <code>jwt_configuration.lifetime_in_seconds</code>, <code>jwt_configuration.secret_encoded</code>,
+            <code>jwt_configuration.scopes</code>, <code>jwt_configuration.alg</code>, <code>api_type</code>,
+            <code>logo_uri</code>, <code>allowed_clients</code>, <code>owners</code>, <code>custom_login_page</code>,
+            <code>custom_login_page_off</code>, <code>sso</code>, <code>addons</code>, <code>form_template</code>,
+            <code>custom_login_page_codeview</code>, <code>resource_servers</code>, <code>client_metadata</code>,
+            <code>mobile</code>, <code>mobile.android</code>, <code>mobile.ios</code>, <code>allowed_logout_urls</code>,
+            <code>token_endpoint_auth_method</code>, <code>is_first_party</code>, <code>oidc_conformant</code>,
+            <code>is_token_endpoint_ip_header_trusted</code>, <code>initiate_login_uri</code>, <code>grant_types</code>,
+            <code>refresh_token</code>, <code>refresh_token.rotation_type</code>, <code>refresh_token.expiration_type</code>,
+            <code>refresh_token.leeway</code>, <code>refresh_token.token_lifetime</code>, <code>refresh_token.policies</code>, <code>organization_usage</code>,
+            <code>organization_require_behavior</code>.
+          </li>
+          <li>
+            The following properties can only be retrieved with the
+            <code>read:client_keys</code> or <code>read:client_credentials</code> scope:
+            <code>encryption_key</code>, <code>encryption_key.pub</code>, <code>encryption_key.cert</code>,
+            <code>client_secret</code>, <code>client_authentication_methods</code> and <code>signing_key</code>.
+          </li>
+        </ul>
 
         Parameters
         ----------
@@ -245,7 +246,6 @@ class ClientsClient:
         mobile: typing.Optional[ClientMobile] = OMIT,
         initiate_login_uri: typing.Optional[str] = OMIT,
         native_social_login: typing.Optional[NativeSocialLogin] = OMIT,
-        fedcm_login: typing.Optional[FedCmLogin] = OMIT,
         refresh_token: typing.Optional[ClientRefreshTokenConfiguration] = OMIT,
         default_organization: typing.Optional[ClientDefaultOrganization] = OMIT,
         organization_usage: typing.Optional[ClientOrganizationUsageEnum] = OMIT,
@@ -255,7 +255,6 @@ class ClientsClient:
         require_pushed_authorization_requests: typing.Optional[bool] = OMIT,
         require_proof_of_possession: typing.Optional[bool] = OMIT,
         signed_request_object: typing.Optional[ClientSignedRequestObjectWithPublicKey] = OMIT,
-        token_vault_privileged_access: typing.Optional[ClientTokenVaultPrivilegedAccessWithPublicKey] = OMIT,
         compliance_level: typing.Optional[ClientComplianceLevelEnum] = OMIT,
         skip_non_verifiable_callback_uri_confirmation_prompt: typing.Optional[bool] = OMIT,
         token_exchange: typing.Optional[ClientTokenExchangeConfiguration] = OMIT,
@@ -272,20 +271,20 @@ class ClientsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateClientResponseContent:
         """
-        Create a new client (application or SSO integration). For more information, read [Create Applications](https://www.auth0.com/docs/get-started/auth0-overview/create-applications)
-        [API Endpoints for Single Sign-On](https://www.auth0.com/docs/authenticate/single-sign-on/api-endpoints-for-single-sign-on).
+        Create a new client (application or SSO integration). For more information, read <a href="https://www.auth0.com/docs/get-started/auth0-overview/create-applications">Create Applications</a>
+        <a href="https://www.auth0.com/docs/authenticate/single-sign-on/api-endpoints-for-single-sign-on>">API Endpoints for Single Sign-On</a>.
 
         Notes:
         - We recommend leaving the `client_secret` parameter unspecified to allow the generation of a safe secret.
-        - The `client_authentication_methods` and `token_endpoint_auth_method` properties are mutually exclusive. Use
-        `client_authentication_methods` to configure the client with Private Key JWT authentication method. Otherwise, use `token_endpoint_auth_method`
+        - The <code>client_authentication_methods</code> and <code>token_endpoint_auth_method</code> properties are mutually exclusive. Use
+        <code>client_authentication_methods</code> to configure the client with Private Key JWT authentication method. Otherwise, use <code>token_endpoint_auth_method</code>
         to configure the client with client secret (basic or post) or with no authentication method (none).
-        - When using `client_authentication_methods` to configure the client with Private Key JWT authentication method, specify fully defined credentials.
+        - When using <code>client_authentication_methods</code> to configure the client with Private Key JWT authentication method, specify fully defined credentials.
         These credentials will be automatically enabled for Private Key JWT authentication on the client.
-        - To configure `client_authentication_methods`, the `create:client_credentials` scope is required.
-        - To configure `client_authentication_methods`, the property `jwt_configuration.alg` must be set to RS256.
+        - To configure <code>client_authentication_methods</code>, the <code>create:client_credentials</code> scope is required.
+        - To configure <code>client_authentication_methods</code>, the property <code>jwt_configuration.alg</code> must be set to RS256.
 
-        SSO Integrations created via this endpoint will accept login requests and share user profile information.
+        <div class="alert alert-warning">SSO Integrations created via this endpoint will accept login requests and share user profile information.</div>
 
         Parameters
         ----------
@@ -378,8 +377,6 @@ class ClientsClient:
 
         native_social_login : typing.Optional[NativeSocialLogin]
 
-        fedcm_login : typing.Optional[FedCmLogin]
-
         refresh_token : typing.Optional[ClientRefreshTokenConfiguration]
 
         default_organization : typing.Optional[ClientDefaultOrganization]
@@ -400,8 +397,6 @@ class ClientsClient:
             Makes the use of Proof-of-Possession mandatory for this client
 
         signed_request_object : typing.Optional[ClientSignedRequestObjectWithPublicKey]
-
-        token_vault_privileged_access : typing.Optional[ClientTokenVaultPrivilegedAccessWithPublicKey]
 
         compliance_level : typing.Optional[ClientComplianceLevelEnum]
 
@@ -483,7 +478,6 @@ class ClientsClient:
             mobile=mobile,
             initiate_login_uri=initiate_login_uri,
             native_social_login=native_social_login,
-            fedcm_login=fedcm_login,
             refresh_token=refresh_token,
             default_organization=default_organization,
             organization_usage=organization_usage,
@@ -493,7 +487,6 @@ class ClientsClient:
             require_pushed_authorization_requests=require_pushed_authorization_requests,
             require_proof_of_possession=require_proof_of_possession,
             signed_request_object=signed_request_object,
-            token_vault_privileged_access=token_vault_privileged_access,
             compliance_level=compliance_level,
             skip_non_verifiable_callback_uri_confirmation_prompt=skip_non_verifiable_callback_uri_confirmation_prompt,
             token_exchange=token_exchange,
@@ -552,35 +545,28 @@ class ClientsClient:
         self, *, external_client_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> RegisterCimdClientResponseContent:
         """
-        Idempotent registration for Client ID Metadata Document (CIMD) clients.
-        Uses external_client_id as the unique identifier for upsert operations.
-
-        **Create:** Returns 201 when a new client is created (requires `create:clients` scope).
-        **Update:** Returns 200 when an existing client is updated (requires `update:clients` scope).
-
-        This endpoint automatically:
-        - Fetches and validates the metadata document
-        - Maps CIMD fields to Auth0 client configuration
-        - Creates/rotates credentials from the JWKS
-        - Enforces CIMD security policies (HTTPS-only, no shared secrets)
-
+        
+              Idempotent registration for Client ID Metadata Document (CIMD) clients.
+              Uses external_client_id as the unique identifier for upsert operations.
+              **Create:** Returns 201 when a new client is created (requires \\
+        
         Parameters
         ----------
         external_client_id : str
             URL to the Client ID Metadata Document. Acts as the unique identifier for upsert operations.
-
+        
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
-
+        
         Returns
         -------
         RegisterCimdClientResponseContent
             CIMD client successfully updated (idempotent).
-
+        
         Examples
         --------
         from auth0 import Auth0
-
+        
         client = Auth0(
             token="YOUR_TOKEN",
         )
@@ -603,29 +589,36 @@ class ClientsClient:
     ) -> GetClientResponseContent:
         """
         Retrieve client details by ID. Clients are SSO connections or Applications linked with your Auth0 tenant. A list of fields to include or exclude may also be specified.
-        For more information, read [Applications in Auth0](https://www.auth0.com/docs/get-started/applications) and [Single Sign-On](https://www.auth0.com/docs/authenticate/single-sign-on).
-
-        - The following properties can be retrieved with any of the scopes:
-            `client_id`, `app_type`, `name`, and `description`.
-        - The following properties can only be retrieved with the `read:clients` or
-            `read:client_keys` scopes:
-            `callbacks`, `oidc_logout`, `allowed_origins`,
-            `web_origins`, `tenant`, `global`, `config_route`,
-            `callback_url_template`, `jwt_configuration`,
-            `jwt_configuration.lifetime_in_seconds`, `jwt_configuration.secret_encoded`,
-            `jwt_configuration.scopes`, `jwt_configuration.alg`, `api_type`,
-            `logo_uri`, `allowed_clients`, `owners`, `custom_login_page`,
-            `custom_login_page_off`, `sso`, `addons`, `form_template`,
-            `custom_login_page_codeview`, `resource_servers`, `client_metadata`,
-            `mobile`, `mobile.android`, `mobile.ios`, `allowed_logout_urls`,
-            `token_endpoint_auth_method`, `is_first_party`, `oidc_conformant`,
-            `is_token_endpoint_ip_header_trusted`, `initiate_login_uri`, `grant_types`,
-            `refresh_token`, `refresh_token.rotation_type`, `refresh_token.expiration_type`,
-            `refresh_token.leeway`, `refresh_token.token_lifetime`, `refresh_token.policies`, `organization_usage`,
-            `organization_require_behavior`.
-        - The following properties can only be retrieved with the `read:client_keys` or `read:client_credentials` scopes:
-            `encryption_key`, `encryption_key.pub`, `encryption_key.cert`,
-            `client_secret`, `client_authentication_methods` and `signing_key`.
+        For more information, read <a href="https://www.auth0.com/docs/get-started/applications"> Applications in Auth0</a> and <a href="https://www.auth0.com/docs/authenticate/single-sign-on"> Single Sign-On</a>.
+        <ul>
+          <li>
+            The following properties can be retrieved with any of the scopes:
+            <code>client_id</code>, <code>app_type</code>, <code>name</code>, and <code>description</code>.
+          </li>
+          <li>
+            The following properties can only be retrieved with the <code>read:clients</code> or
+            <code>read:client_keys</code> scopes:
+            <code>callbacks</code>, <code>oidc_logout</code>, <code>allowed_origins</code>,
+            <code>web_origins</code>, <code>tenant</code>, <code>global</code>, <code>config_route</code>,
+            <code>callback_url_template</code>, <code>jwt_configuration</code>,
+            <code>jwt_configuration.lifetime_in_seconds</code>, <code>jwt_configuration.secret_encoded</code>,
+            <code>jwt_configuration.scopes</code>, <code>jwt_configuration.alg</code>, <code>api_type</code>,
+            <code>logo_uri</code>, <code>allowed_clients</code>, <code>owners</code>, <code>custom_login_page</code>,
+            <code>custom_login_page_off</code>, <code>sso</code>, <code>addons</code>, <code>form_template</code>,
+            <code>custom_login_page_codeview</code>, <code>resource_servers</code>, <code>client_metadata</code>,
+            <code>mobile</code>, <code>mobile.android</code>, <code>mobile.ios</code>, <code>allowed_logout_urls</code>,
+            <code>token_endpoint_auth_method</code>, <code>is_first_party</code>, <code>oidc_conformant</code>,
+            <code>is_token_endpoint_ip_header_trusted</code>, <code>initiate_login_uri</code>, <code>grant_types</code>,
+            <code>refresh_token</code>, <code>refresh_token.rotation_type</code>, <code>refresh_token.expiration_type</code>,
+            <code>refresh_token.leeway</code>, <code>refresh_token.token_lifetime</code>, <code>refresh_token.policies</code>, <code>organization_usage</code>,
+            <code>organization_require_behavior</code>.
+          </li>
+          <li>
+            The following properties can only be retrieved with the <code>read:client_keys</code> or <code>read:client_credentials</code> scopes:
+            <code>encryption_key</code>, <code>encryption_key.pub</code>, <code>encryption_key.cert</code>,
+            <code>client_secret</code>, <code>client_authentication_methods</code> and <code>signing_key</code>.
+          </li>
+        </ul>
 
         Parameters
         ----------
@@ -732,8 +725,7 @@ class ClientsClient:
         client_metadata: typing.Optional[ClientMetadata] = OMIT,
         mobile: typing.Optional[ClientMobile] = OMIT,
         initiate_login_uri: typing.Optional[str] = OMIT,
-        native_social_login: typing.Optional[NativeSocialLoginPatch] = OMIT,
-        fedcm_login: typing.Optional[FedCmLoginPatch] = OMIT,
+        native_social_login: typing.Optional[NativeSocialLogin] = OMIT,
         refresh_token: typing.Optional[ClientRefreshTokenConfiguration] = OMIT,
         default_organization: typing.Optional[ClientDefaultOrganization] = OMIT,
         organization_usage: typing.Optional[ClientOrganizationUsagePatchEnum] = OMIT,
@@ -743,7 +735,6 @@ class ClientsClient:
         require_pushed_authorization_requests: typing.Optional[bool] = OMIT,
         require_proof_of_possession: typing.Optional[bool] = OMIT,
         signed_request_object: typing.Optional[ClientSignedRequestObjectWithCredentialId] = OMIT,
-        token_vault_privileged_access: typing.Optional[ClientTokenVaultPrivilegedAccessWithCredentialId] = OMIT,
         compliance_level: typing.Optional[ClientComplianceLevelEnum] = OMIT,
         skip_non_verifiable_callback_uri_confirmation_prompt: typing.Optional[bool] = OMIT,
         token_exchange: typing.Optional[ClientTokenExchangeConfigurationOrNull] = OMIT,
@@ -758,15 +749,15 @@ class ClientsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateClientResponseContent:
         """
-        Updates a client's settings. For more information, read [Applications in Auth0](https://www.auth0.com/docs/get-started/applications) and [Single Sign-On](https://www.auth0.com/docs/authenticate/single-sign-on).
+        Updates a client's settings. For more information, read <a href="https://www.auth0.com/docs/get-started/applications"> Applications in Auth0</a> and <a href="https://www.auth0.com/docs/authenticate/single-sign-on"> Single Sign-On</a>.
 
         Notes:
         - The `client_secret` and `signing_key` attributes can only be updated with the `update:client_keys` scope.
-        - The `client_authentication_methods` and `token_endpoint_auth_method` properties are mutually exclusive. Use `client_authentication_methods` to configure the client with Private Key JWT authentication method. Otherwise, use `token_endpoint_auth_method` to configure the client with client secret (basic or post) or with no authentication method (none).
-        - When using `client_authentication_methods` to configure the client with Private Key JWT authentication method, only specify the credential IDs that were generated when creating the credentials on the client.
-        - To configure `client_authentication_methods`, the `update:client_credentials` scope is required.
-        - To configure `client_authentication_methods`, the property `jwt_configuration.alg` must be set to RS256.
-        - To change a client's `is_first_party` property to `false`, the `organization_usage` and `organization_require_behavior` properties must be unset.
+        - The <code>client_authentication_methods</code> and <code>token_endpoint_auth_method</code> properties are mutually exclusive. Use <code>client_authentication_methods</code> to configure the client with Private Key JWT authentication method. Otherwise, use <code>token_endpoint_auth_method</code> to configure the client with client secret (basic or post) or with no authentication method (none).
+        - When using <code>client_authentication_methods</code> to configure the client with Private Key JWT authentication method, only specify the credential IDs that were generated when creating the credentials on the client.
+        - To configure <code>client_authentication_methods</code>, the <code>update:client_credentials</code> scope is required.
+        - To configure <code>client_authentication_methods</code>, the property <code>jwt_configuration.alg</code> must be set to RS256.
+        - To change a client's <code>is_first_party</code> property to <code>false</code>, the <code>organization_usage</code> and <code>organization_require_behavior</code> properties must be unset.
 
         Parameters
         ----------
@@ -867,9 +858,7 @@ class ClientsClient:
         initiate_login_uri : typing.Optional[str]
             Initiate login uri, must be https
 
-        native_social_login : typing.Optional[NativeSocialLoginPatch]
-
-        fedcm_login : typing.Optional[FedCmLoginPatch]
+        native_social_login : typing.Optional[NativeSocialLogin]
 
         refresh_token : typing.Optional[ClientRefreshTokenConfiguration]
 
@@ -891,8 +880,6 @@ class ClientsClient:
             Makes the use of Proof-of-Possession mandatory for this client
 
         signed_request_object : typing.Optional[ClientSignedRequestObjectWithCredentialId]
-
-        token_vault_privileged_access : typing.Optional[ClientTokenVaultPrivilegedAccessWithCredentialId]
 
         compliance_level : typing.Optional[ClientComplianceLevelEnum]
 
@@ -972,7 +959,6 @@ class ClientsClient:
             mobile=mobile,
             initiate_login_uri=initiate_login_uri,
             native_social_login=native_social_login,
-            fedcm_login=fedcm_login,
             refresh_token=refresh_token,
             default_organization=default_organization,
             organization_usage=organization_usage,
@@ -982,7 +968,6 @@ class ClientsClient:
             require_pushed_authorization_requests=require_pushed_authorization_requests,
             require_proof_of_possession=require_proof_of_possession,
             signed_request_object=signed_request_object,
-            token_vault_privileged_access=token_vault_privileged_access,
             compliance_level=compliance_level,
             skip_non_verifiable_callback_uri_confirmation_prompt=skip_non_verifiable_callback_uri_confirmation_prompt,
             token_exchange=token_exchange,
@@ -1004,7 +989,7 @@ class ClientsClient:
 
         This endpoint cannot be used with clients configured with Private Key JWT authentication method (client_authentication_methods configured with private_key_jwt). The generated secret is NOT base64 encoded.
 
-        For more information, read [Rotate Client Secrets](https://www.auth0.com/docs/get-started/applications/rotate-client-secret).
+        For more information, read <a href="https://www.auth0.com/docs/get-started/applications/rotate-client-secret">Rotate Client Secrets</a>.
 
         Parameters
         ----------
@@ -1085,30 +1070,38 @@ class AsyncClientsClient:
     ) -> AsyncPager[Client, ListClientsOffsetPaginatedResponseContent]:
         """
         Retrieve clients (applications and SSO integrations) matching provided filters. A list of fields to include or exclude may also be specified.
-        For more information, read [Applications in Auth0](https://www.auth0.com/docs/get-started/applications) and [Single Sign-On](https://www.auth0.com/docs/authenticate/single-sign-on).
+        For more information, read <a href="https://www.auth0.com/docs/get-started/applications"> Applications in Auth0</a> and <a href="https://www.auth0.com/docs/authenticate/single-sign-on"> Single Sign-On</a>.
 
-        - The following can be retrieved with any scope:
-            `client_id`, `app_type`, `name`, and `description`.
-        - The following properties can only be retrieved with the `read:clients` or
-            `read:client_keys` scope:
-            `callbacks`, `oidc_logout`, `allowed_origins`,
-            `web_origins`, `tenant`, `global`, `config_route`,
-            `callback_url_template`, `jwt_configuration`,
-            `jwt_configuration.lifetime_in_seconds`, `jwt_configuration.secret_encoded`,
-            `jwt_configuration.scopes`, `jwt_configuration.alg`, `api_type`,
-            `logo_uri`, `allowed_clients`, `owners`, `custom_login_page`,
-            `custom_login_page_off`, `sso`, `addons`, `form_template`,
-            `custom_login_page_codeview`, `resource_servers`, `client_metadata`,
-            `mobile`, `mobile.android`, `mobile.ios`, `allowed_logout_urls`,
-            `token_endpoint_auth_method`, `is_first_party`, `oidc_conformant`,
-            `is_token_endpoint_ip_header_trusted`, `initiate_login_uri`, `grant_types`,
-            `refresh_token`, `refresh_token.rotation_type`, `refresh_token.expiration_type`,
-            `refresh_token.leeway`, `refresh_token.token_lifetime`, `refresh_token.policies`, `organization_usage`,
-            `organization_require_behavior`.
-        - The following properties can only be retrieved with the
-            `read:client_keys` or `read:client_credentials` scope:
-            `encryption_key`, `encryption_key.pub`, `encryption_key.cert`,
-            `client_secret`, `client_authentication_methods` and `signing_key`.
+        <ul>
+          <li>
+            The following can be retrieved with any scope:
+            <code>client_id</code>, <code>app_type</code>, <code>name</code>, and <code>description</code>.
+          </li>
+          <li>
+            The following properties can only be retrieved with the <code>read:clients</code> or
+            <code>read:client_keys</code> scope:
+            <code>callbacks</code>, <code>oidc_logout</code>, <code>allowed_origins</code>,
+            <code>web_origins</code>, <code>tenant</code>, <code>global</code>, <code>config_route</code>,
+            <code>callback_url_template</code>, <code>jwt_configuration</code>,
+            <code>jwt_configuration.lifetime_in_seconds</code>, <code>jwt_configuration.secret_encoded</code>,
+            <code>jwt_configuration.scopes</code>, <code>jwt_configuration.alg</code>, <code>api_type</code>,
+            <code>logo_uri</code>, <code>allowed_clients</code>, <code>owners</code>, <code>custom_login_page</code>,
+            <code>custom_login_page_off</code>, <code>sso</code>, <code>addons</code>, <code>form_template</code>,
+            <code>custom_login_page_codeview</code>, <code>resource_servers</code>, <code>client_metadata</code>,
+            <code>mobile</code>, <code>mobile.android</code>, <code>mobile.ios</code>, <code>allowed_logout_urls</code>,
+            <code>token_endpoint_auth_method</code>, <code>is_first_party</code>, <code>oidc_conformant</code>,
+            <code>is_token_endpoint_ip_header_trusted</code>, <code>initiate_login_uri</code>, <code>grant_types</code>,
+            <code>refresh_token</code>, <code>refresh_token.rotation_type</code>, <code>refresh_token.expiration_type</code>,
+            <code>refresh_token.leeway</code>, <code>refresh_token.token_lifetime</code>, <code>refresh_token.policies</code>, <code>organization_usage</code>,
+            <code>organization_require_behavior</code>.
+          </li>
+          <li>
+            The following properties can only be retrieved with the
+            <code>read:client_keys</code> or <code>read:client_credentials</code> scope:
+            <code>encryption_key</code>, <code>encryption_key.pub</code>, <code>encryption_key.cert</code>,
+            <code>client_secret</code>, <code>client_authentication_methods</code> and <code>signing_key</code>.
+          </li>
+        </ul>
 
         Parameters
         ----------
@@ -1234,7 +1227,6 @@ class AsyncClientsClient:
         mobile: typing.Optional[ClientMobile] = OMIT,
         initiate_login_uri: typing.Optional[str] = OMIT,
         native_social_login: typing.Optional[NativeSocialLogin] = OMIT,
-        fedcm_login: typing.Optional[FedCmLogin] = OMIT,
         refresh_token: typing.Optional[ClientRefreshTokenConfiguration] = OMIT,
         default_organization: typing.Optional[ClientDefaultOrganization] = OMIT,
         organization_usage: typing.Optional[ClientOrganizationUsageEnum] = OMIT,
@@ -1244,7 +1236,6 @@ class AsyncClientsClient:
         require_pushed_authorization_requests: typing.Optional[bool] = OMIT,
         require_proof_of_possession: typing.Optional[bool] = OMIT,
         signed_request_object: typing.Optional[ClientSignedRequestObjectWithPublicKey] = OMIT,
-        token_vault_privileged_access: typing.Optional[ClientTokenVaultPrivilegedAccessWithPublicKey] = OMIT,
         compliance_level: typing.Optional[ClientComplianceLevelEnum] = OMIT,
         skip_non_verifiable_callback_uri_confirmation_prompt: typing.Optional[bool] = OMIT,
         token_exchange: typing.Optional[ClientTokenExchangeConfiguration] = OMIT,
@@ -1261,20 +1252,20 @@ class AsyncClientsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateClientResponseContent:
         """
-        Create a new client (application or SSO integration). For more information, read [Create Applications](https://www.auth0.com/docs/get-started/auth0-overview/create-applications)
-        [API Endpoints for Single Sign-On](https://www.auth0.com/docs/authenticate/single-sign-on/api-endpoints-for-single-sign-on).
+        Create a new client (application or SSO integration). For more information, read <a href="https://www.auth0.com/docs/get-started/auth0-overview/create-applications">Create Applications</a>
+        <a href="https://www.auth0.com/docs/authenticate/single-sign-on/api-endpoints-for-single-sign-on>">API Endpoints for Single Sign-On</a>.
 
         Notes:
         - We recommend leaving the `client_secret` parameter unspecified to allow the generation of a safe secret.
-        - The `client_authentication_methods` and `token_endpoint_auth_method` properties are mutually exclusive. Use
-        `client_authentication_methods` to configure the client with Private Key JWT authentication method. Otherwise, use `token_endpoint_auth_method`
+        - The <code>client_authentication_methods</code> and <code>token_endpoint_auth_method</code> properties are mutually exclusive. Use
+        <code>client_authentication_methods</code> to configure the client with Private Key JWT authentication method. Otherwise, use <code>token_endpoint_auth_method</code>
         to configure the client with client secret (basic or post) or with no authentication method (none).
-        - When using `client_authentication_methods` to configure the client with Private Key JWT authentication method, specify fully defined credentials.
+        - When using <code>client_authentication_methods</code> to configure the client with Private Key JWT authentication method, specify fully defined credentials.
         These credentials will be automatically enabled for Private Key JWT authentication on the client.
-        - To configure `client_authentication_methods`, the `create:client_credentials` scope is required.
-        - To configure `client_authentication_methods`, the property `jwt_configuration.alg` must be set to RS256.
+        - To configure <code>client_authentication_methods</code>, the <code>create:client_credentials</code> scope is required.
+        - To configure <code>client_authentication_methods</code>, the property <code>jwt_configuration.alg</code> must be set to RS256.
 
-        SSO Integrations created via this endpoint will accept login requests and share user profile information.
+        <div class="alert alert-warning">SSO Integrations created via this endpoint will accept login requests and share user profile information.</div>
 
         Parameters
         ----------
@@ -1367,8 +1358,6 @@ class AsyncClientsClient:
 
         native_social_login : typing.Optional[NativeSocialLogin]
 
-        fedcm_login : typing.Optional[FedCmLogin]
-
         refresh_token : typing.Optional[ClientRefreshTokenConfiguration]
 
         default_organization : typing.Optional[ClientDefaultOrganization]
@@ -1389,8 +1378,6 @@ class AsyncClientsClient:
             Makes the use of Proof-of-Possession mandatory for this client
 
         signed_request_object : typing.Optional[ClientSignedRequestObjectWithPublicKey]
-
-        token_vault_privileged_access : typing.Optional[ClientTokenVaultPrivilegedAccessWithPublicKey]
 
         compliance_level : typing.Optional[ClientComplianceLevelEnum]
 
@@ -1480,7 +1467,6 @@ class AsyncClientsClient:
             mobile=mobile,
             initiate_login_uri=initiate_login_uri,
             native_social_login=native_social_login,
-            fedcm_login=fedcm_login,
             refresh_token=refresh_token,
             default_organization=default_organization,
             organization_usage=organization_usage,
@@ -1490,7 +1476,6 @@ class AsyncClientsClient:
             require_pushed_authorization_requests=require_pushed_authorization_requests,
             require_proof_of_possession=require_proof_of_possession,
             signed_request_object=signed_request_object,
-            token_vault_privileged_access=token_vault_privileged_access,
             compliance_level=compliance_level,
             skip_non_verifiable_callback_uri_confirmation_prompt=skip_non_verifiable_callback_uri_confirmation_prompt,
             token_exchange=token_exchange,
@@ -1557,48 +1542,41 @@ class AsyncClientsClient:
         self, *, external_client_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> RegisterCimdClientResponseContent:
         """
-        Idempotent registration for Client ID Metadata Document (CIMD) clients.
-        Uses external_client_id as the unique identifier for upsert operations.
-
-        **Create:** Returns 201 when a new client is created (requires `create:clients` scope).
-        **Update:** Returns 200 when an existing client is updated (requires `update:clients` scope).
-
-        This endpoint automatically:
-        - Fetches and validates the metadata document
-        - Maps CIMD fields to Auth0 client configuration
-        - Creates/rotates credentials from the JWKS
-        - Enforces CIMD security policies (HTTPS-only, no shared secrets)
-
+        
+              Idempotent registration for Client ID Metadata Document (CIMD) clients.
+              Uses external_client_id as the unique identifier for upsert operations.
+              **Create:** Returns 201 when a new client is created (requires \\
+        
         Parameters
         ----------
         external_client_id : str
             URL to the Client ID Metadata Document. Acts as the unique identifier for upsert operations.
-
+        
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
-
+        
         Returns
         -------
         RegisterCimdClientResponseContent
             CIMD client successfully updated (idempotent).
-
+        
         Examples
         --------
         import asyncio
-
+        
         from auth0 import AsyncAuth0
-
+        
         client = AsyncAuth0(
             token="YOUR_TOKEN",
         )
-
-
+        
+        
         async def main() -> None:
             await client.clients.register_cimd_client(
                 external_client_id="external_client_id",
             )
-
-
+        
+        
         asyncio.run(main())
         """
         _response = await self._raw_client.register_cimd_client(
@@ -1616,29 +1594,36 @@ class AsyncClientsClient:
     ) -> GetClientResponseContent:
         """
         Retrieve client details by ID. Clients are SSO connections or Applications linked with your Auth0 tenant. A list of fields to include or exclude may also be specified.
-        For more information, read [Applications in Auth0](https://www.auth0.com/docs/get-started/applications) and [Single Sign-On](https://www.auth0.com/docs/authenticate/single-sign-on).
-
-        - The following properties can be retrieved with any of the scopes:
-            `client_id`, `app_type`, `name`, and `description`.
-        - The following properties can only be retrieved with the `read:clients` or
-            `read:client_keys` scopes:
-            `callbacks`, `oidc_logout`, `allowed_origins`,
-            `web_origins`, `tenant`, `global`, `config_route`,
-            `callback_url_template`, `jwt_configuration`,
-            `jwt_configuration.lifetime_in_seconds`, `jwt_configuration.secret_encoded`,
-            `jwt_configuration.scopes`, `jwt_configuration.alg`, `api_type`,
-            `logo_uri`, `allowed_clients`, `owners`, `custom_login_page`,
-            `custom_login_page_off`, `sso`, `addons`, `form_template`,
-            `custom_login_page_codeview`, `resource_servers`, `client_metadata`,
-            `mobile`, `mobile.android`, `mobile.ios`, `allowed_logout_urls`,
-            `token_endpoint_auth_method`, `is_first_party`, `oidc_conformant`,
-            `is_token_endpoint_ip_header_trusted`, `initiate_login_uri`, `grant_types`,
-            `refresh_token`, `refresh_token.rotation_type`, `refresh_token.expiration_type`,
-            `refresh_token.leeway`, `refresh_token.token_lifetime`, `refresh_token.policies`, `organization_usage`,
-            `organization_require_behavior`.
-        - The following properties can only be retrieved with the `read:client_keys` or `read:client_credentials` scopes:
-            `encryption_key`, `encryption_key.pub`, `encryption_key.cert`,
-            `client_secret`, `client_authentication_methods` and `signing_key`.
+        For more information, read <a href="https://www.auth0.com/docs/get-started/applications"> Applications in Auth0</a> and <a href="https://www.auth0.com/docs/authenticate/single-sign-on"> Single Sign-On</a>.
+        <ul>
+          <li>
+            The following properties can be retrieved with any of the scopes:
+            <code>client_id</code>, <code>app_type</code>, <code>name</code>, and <code>description</code>.
+          </li>
+          <li>
+            The following properties can only be retrieved with the <code>read:clients</code> or
+            <code>read:client_keys</code> scopes:
+            <code>callbacks</code>, <code>oidc_logout</code>, <code>allowed_origins</code>,
+            <code>web_origins</code>, <code>tenant</code>, <code>global</code>, <code>config_route</code>,
+            <code>callback_url_template</code>, <code>jwt_configuration</code>,
+            <code>jwt_configuration.lifetime_in_seconds</code>, <code>jwt_configuration.secret_encoded</code>,
+            <code>jwt_configuration.scopes</code>, <code>jwt_configuration.alg</code>, <code>api_type</code>,
+            <code>logo_uri</code>, <code>allowed_clients</code>, <code>owners</code>, <code>custom_login_page</code>,
+            <code>custom_login_page_off</code>, <code>sso</code>, <code>addons</code>, <code>form_template</code>,
+            <code>custom_login_page_codeview</code>, <code>resource_servers</code>, <code>client_metadata</code>,
+            <code>mobile</code>, <code>mobile.android</code>, <code>mobile.ios</code>, <code>allowed_logout_urls</code>,
+            <code>token_endpoint_auth_method</code>, <code>is_first_party</code>, <code>oidc_conformant</code>,
+            <code>is_token_endpoint_ip_header_trusted</code>, <code>initiate_login_uri</code>, <code>grant_types</code>,
+            <code>refresh_token</code>, <code>refresh_token.rotation_type</code>, <code>refresh_token.expiration_type</code>,
+            <code>refresh_token.leeway</code>, <code>refresh_token.token_lifetime</code>, <code>refresh_token.policies</code>, <code>organization_usage</code>,
+            <code>organization_require_behavior</code>.
+          </li>
+          <li>
+            The following properties can only be retrieved with the <code>read:client_keys</code> or <code>read:client_credentials</code> scopes:
+            <code>encryption_key</code>, <code>encryption_key.pub</code>, <code>encryption_key.cert</code>,
+            <code>client_secret</code>, <code>client_authentication_methods</code> and <code>signing_key</code>.
+          </li>
+        </ul>
 
         Parameters
         ----------
@@ -1761,8 +1746,7 @@ class AsyncClientsClient:
         client_metadata: typing.Optional[ClientMetadata] = OMIT,
         mobile: typing.Optional[ClientMobile] = OMIT,
         initiate_login_uri: typing.Optional[str] = OMIT,
-        native_social_login: typing.Optional[NativeSocialLoginPatch] = OMIT,
-        fedcm_login: typing.Optional[FedCmLoginPatch] = OMIT,
+        native_social_login: typing.Optional[NativeSocialLogin] = OMIT,
         refresh_token: typing.Optional[ClientRefreshTokenConfiguration] = OMIT,
         default_organization: typing.Optional[ClientDefaultOrganization] = OMIT,
         organization_usage: typing.Optional[ClientOrganizationUsagePatchEnum] = OMIT,
@@ -1772,7 +1756,6 @@ class AsyncClientsClient:
         require_pushed_authorization_requests: typing.Optional[bool] = OMIT,
         require_proof_of_possession: typing.Optional[bool] = OMIT,
         signed_request_object: typing.Optional[ClientSignedRequestObjectWithCredentialId] = OMIT,
-        token_vault_privileged_access: typing.Optional[ClientTokenVaultPrivilegedAccessWithCredentialId] = OMIT,
         compliance_level: typing.Optional[ClientComplianceLevelEnum] = OMIT,
         skip_non_verifiable_callback_uri_confirmation_prompt: typing.Optional[bool] = OMIT,
         token_exchange: typing.Optional[ClientTokenExchangeConfigurationOrNull] = OMIT,
@@ -1787,15 +1770,15 @@ class AsyncClientsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateClientResponseContent:
         """
-        Updates a client's settings. For more information, read [Applications in Auth0](https://www.auth0.com/docs/get-started/applications) and [Single Sign-On](https://www.auth0.com/docs/authenticate/single-sign-on).
+        Updates a client's settings. For more information, read <a href="https://www.auth0.com/docs/get-started/applications"> Applications in Auth0</a> and <a href="https://www.auth0.com/docs/authenticate/single-sign-on"> Single Sign-On</a>.
 
         Notes:
         - The `client_secret` and `signing_key` attributes can only be updated with the `update:client_keys` scope.
-        - The `client_authentication_methods` and `token_endpoint_auth_method` properties are mutually exclusive. Use `client_authentication_methods` to configure the client with Private Key JWT authentication method. Otherwise, use `token_endpoint_auth_method` to configure the client with client secret (basic or post) or with no authentication method (none).
-        - When using `client_authentication_methods` to configure the client with Private Key JWT authentication method, only specify the credential IDs that were generated when creating the credentials on the client.
-        - To configure `client_authentication_methods`, the `update:client_credentials` scope is required.
-        - To configure `client_authentication_methods`, the property `jwt_configuration.alg` must be set to RS256.
-        - To change a client's `is_first_party` property to `false`, the `organization_usage` and `organization_require_behavior` properties must be unset.
+        - The <code>client_authentication_methods</code> and <code>token_endpoint_auth_method</code> properties are mutually exclusive. Use <code>client_authentication_methods</code> to configure the client with Private Key JWT authentication method. Otherwise, use <code>token_endpoint_auth_method</code> to configure the client with client secret (basic or post) or with no authentication method (none).
+        - When using <code>client_authentication_methods</code> to configure the client with Private Key JWT authentication method, only specify the credential IDs that were generated when creating the credentials on the client.
+        - To configure <code>client_authentication_methods</code>, the <code>update:client_credentials</code> scope is required.
+        - To configure <code>client_authentication_methods</code>, the property <code>jwt_configuration.alg</code> must be set to RS256.
+        - To change a client's <code>is_first_party</code> property to <code>false</code>, the <code>organization_usage</code> and <code>organization_require_behavior</code> properties must be unset.
 
         Parameters
         ----------
@@ -1896,9 +1879,7 @@ class AsyncClientsClient:
         initiate_login_uri : typing.Optional[str]
             Initiate login uri, must be https
 
-        native_social_login : typing.Optional[NativeSocialLoginPatch]
-
-        fedcm_login : typing.Optional[FedCmLoginPatch]
+        native_social_login : typing.Optional[NativeSocialLogin]
 
         refresh_token : typing.Optional[ClientRefreshTokenConfiguration]
 
@@ -1920,8 +1901,6 @@ class AsyncClientsClient:
             Makes the use of Proof-of-Possession mandatory for this client
 
         signed_request_object : typing.Optional[ClientSignedRequestObjectWithCredentialId]
-
-        token_vault_privileged_access : typing.Optional[ClientTokenVaultPrivilegedAccessWithCredentialId]
 
         compliance_level : typing.Optional[ClientComplianceLevelEnum]
 
@@ -2009,7 +1988,6 @@ class AsyncClientsClient:
             mobile=mobile,
             initiate_login_uri=initiate_login_uri,
             native_social_login=native_social_login,
-            fedcm_login=fedcm_login,
             refresh_token=refresh_token,
             default_organization=default_organization,
             organization_usage=organization_usage,
@@ -2019,7 +1997,6 @@ class AsyncClientsClient:
             require_pushed_authorization_requests=require_pushed_authorization_requests,
             require_proof_of_possession=require_proof_of_possession,
             signed_request_object=signed_request_object,
-            token_vault_privileged_access=token_vault_privileged_access,
             compliance_level=compliance_level,
             skip_non_verifiable_callback_uri_confirmation_prompt=skip_non_verifiable_callback_uri_confirmation_prompt,
             token_exchange=token_exchange,
@@ -2041,7 +2018,7 @@ class AsyncClientsClient:
 
         This endpoint cannot be used with clients configured with Private Key JWT authentication method (client_authentication_methods configured with private_key_jwt). The generated secret is NOT base64 encoded.
 
-        For more information, read [Rotate Client Secrets](https://www.auth0.com/docs/get-started/applications/rotate-client-secret).
+        For more information, read <a href="https://www.auth0.com/docs/get-started/applications/rotate-client-secret">Rotate Client Secrets</a>.
 
         Parameters
         ----------

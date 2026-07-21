@@ -158,7 +158,7 @@ class RawUserAttributeProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateUserAttributeProfileResponseContent]:
         """
-        Create a User Attribute Profile.
+        Create a User Attribute Profile
 
         Parameters
         ----------
@@ -673,17 +673,6 @@ class RawUserAttributeProfilesClient:
                         ),
                     ),
                 )
-            if _response.status_code == 404:
-                raise NotFoundError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
             if _response.status_code == 429:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
@@ -827,7 +816,7 @@ class AsyncRawUserAttributeProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreateUserAttributeProfileResponseContent]:
         """
-        Create a User Attribute Profile.
+        Create a User Attribute Profile
 
         Parameters
         ----------
@@ -1335,17 +1324,6 @@ class AsyncRawUserAttributeProfilesClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Any,
-                        parse_obj_as(
-                            type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 404:
-                raise NotFoundError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import DeployActionVersionRequestContent
+from auth0 import DeployActionVersionRequestContent
 
 
 def test_actions_versions_list_() -> None:

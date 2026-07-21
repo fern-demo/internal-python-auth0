@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_bitbucket import ConnectionOptionsBitbucket
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_bitbucket_strategy import ConnectionResponseContentBitbucketStrategy
 
 
 class ConnectionResponseContentBitbucket(ConnectionPurposes, ConnectionResponseCommon):
@@ -15,7 +14,6 @@ class ConnectionResponseContentBitbucket(ConnectionPurposes, ConnectionResponseC
     Response for connections with strategy=bitbucket
     """
 
-    strategy: ConnectionResponseContentBitbucketStrategy
     options: typing.Optional[ConnectionOptionsBitbucket] = None
 
     if IS_PYDANTIC_V2:

@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_o_auth_2 import ConnectionOptionsOAuth2
 from .connection_purposes import ConnectionPurposes
 from .create_connection_common import CreateConnectionCommon
-from .create_connection_request_content_o_auth_2_strategy import CreateConnectionRequestContentOAuth2Strategy
 
 
 class CreateConnectionRequestContentOAuth2(ConnectionPurposes, CreateConnectionCommon):
@@ -15,7 +14,6 @@ class CreateConnectionRequestContentOAuth2(ConnectionPurposes, CreateConnectionC
     Create a connection with strategy=oauth2
     """
 
-    strategy: CreateConnectionRequestContentOAuth2Strategy
     options: typing.Optional[ConnectionOptionsOAuth2] = None
 
     if IS_PYDANTIC_V2:

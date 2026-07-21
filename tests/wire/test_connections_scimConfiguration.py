@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import CreateScimConfigurationRequestContent, ScimMappingItem
+from auth0 import CreateScimConfigurationRequestContent, ScimMappingItem
 
 
 def test_connections_scimConfiguration_list_() -> None:

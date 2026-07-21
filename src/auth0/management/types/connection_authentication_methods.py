@@ -15,9 +15,9 @@ class ConnectionAuthenticationMethods(UniversalBaseModel):
     Options for enabling authentication methods.
     """
 
-    password: typing.Optional[ConnectionPasswordAuthenticationMethod] = None
-    passkey: typing.Optional[ConnectionPasskeyAuthenticationMethod] = None
     email_otp: typing.Optional[ConnectionEmailOtpAuthenticationMethod] = None
+    passkey: typing.Optional[ConnectionPasskeyAuthenticationMethod] = None
+    password: typing.Optional[ConnectionPasswordAuthenticationMethod] = None
     phone_otp: typing.Optional[ConnectionPhoneOtpAuthenticationMethod] = None
 
     if IS_PYDANTIC_V2:

@@ -19,9 +19,6 @@ from ..errors.gone_error import GoneError
 from ..errors.not_found_error import NotFoundError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
-from ..types.event_stream_cloud_event_connection_created import EventStreamCloudEventConnectionCreated
-from ..types.event_stream_cloud_event_connection_deleted import EventStreamCloudEventConnectionDeleted
-from ..types.event_stream_cloud_event_connection_updated import EventStreamCloudEventConnectionUpdated
 from ..types.event_stream_cloud_event_error_message import EventStreamCloudEventErrorMessage
 from ..types.event_stream_cloud_event_group_created import EventStreamCloudEventGroupCreated
 from ..types.event_stream_cloud_event_group_deleted import EventStreamCloudEventGroupDeleted
@@ -110,40 +107,7 @@ class RawEventsClient:
                             for _sse in _event_source.iter_sse():
                                 if _sse.data == None:
                                     return
-                                if _sse.event == "connection.created":
-                                    try:
-                                        yield typing.cast(
-                                            EventStreamCloudEventConnectionCreated,
-                                            parse_obj_as(
-                                                type_=EventStreamCloudEventConnectionCreated,  # type: ignore
-                                                object_=json.loads(_sse.data),
-                                            ),
-                                        )
-                                    except Exception as e:
-                                        warning(f"Failed to parse SSE event 'connection.created': {e}, sse: {_sse!r}")
-                                elif _sse.event == "connection.deleted":
-                                    try:
-                                        yield typing.cast(
-                                            EventStreamCloudEventConnectionDeleted,
-                                            parse_obj_as(
-                                                type_=EventStreamCloudEventConnectionDeleted,  # type: ignore
-                                                object_=json.loads(_sse.data),
-                                            ),
-                                        )
-                                    except Exception as e:
-                                        warning(f"Failed to parse SSE event 'connection.deleted': {e}, sse: {_sse!r}")
-                                elif _sse.event == "connection.updated":
-                                    try:
-                                        yield typing.cast(
-                                            EventStreamCloudEventConnectionUpdated,
-                                            parse_obj_as(
-                                                type_=EventStreamCloudEventConnectionUpdated,  # type: ignore
-                                                object_=json.loads(_sse.data),
-                                            ),
-                                        )
-                                    except Exception as e:
-                                        warning(f"Failed to parse SSE event 'connection.updated': {e}, sse: {_sse!r}")
-                                elif _sse.event == "group.created":
+                                if _sse.event == "group.created":
                                     try:
                                         yield typing.cast(
                                             EventStreamCloudEventGroupCreated,
@@ -571,40 +535,7 @@ class AsyncRawEventsClient:
                             async for _sse in _event_source.aiter_sse():
                                 if _sse.data == None:
                                     return
-                                if _sse.event == "connection.created":
-                                    try:
-                                        yield typing.cast(
-                                            EventStreamCloudEventConnectionCreated,
-                                            parse_obj_as(
-                                                type_=EventStreamCloudEventConnectionCreated,  # type: ignore
-                                                object_=json.loads(_sse.data),
-                                            ),
-                                        )
-                                    except Exception as e:
-                                        warning(f"Failed to parse SSE event 'connection.created': {e}, sse: {_sse!r}")
-                                elif _sse.event == "connection.deleted":
-                                    try:
-                                        yield typing.cast(
-                                            EventStreamCloudEventConnectionDeleted,
-                                            parse_obj_as(
-                                                type_=EventStreamCloudEventConnectionDeleted,  # type: ignore
-                                                object_=json.loads(_sse.data),
-                                            ),
-                                        )
-                                    except Exception as e:
-                                        warning(f"Failed to parse SSE event 'connection.deleted': {e}, sse: {_sse!r}")
-                                elif _sse.event == "connection.updated":
-                                    try:
-                                        yield typing.cast(
-                                            EventStreamCloudEventConnectionUpdated,
-                                            parse_obj_as(
-                                                type_=EventStreamCloudEventConnectionUpdated,  # type: ignore
-                                                object_=json.loads(_sse.data),
-                                            ),
-                                        )
-                                    except Exception as e:
-                                        warning(f"Failed to parse SSE event 'connection.updated': {e}, sse: {_sse!r}")
-                                elif _sse.event == "group.created":
+                                if _sse.event == "group.created":
                                     try:
                                         yield typing.cast(
                                             EventStreamCloudEventGroupCreated,

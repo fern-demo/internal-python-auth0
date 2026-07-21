@@ -6,5 +6,5 @@ from .connection_upstream_additional_properties import ConnectionUpstreamAdditio
 
 ConnectionUpstreamParams = typing.Optional[typing.Dict[str, typing.Optional[ConnectionUpstreamAdditionalProperties]]]
 """
-Options for adding parameters in the request to the upstream IdP
+Additional parameters to include in authorization requests sent to the identity provider. Useful for passing custom claims, selecting specific identity sources, or configuring provider-specific behavior. See https://auth0.com/docs/authenticate/identity-providers/pass-parameters-to-idps
 """

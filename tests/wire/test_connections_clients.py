@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import UpdateEnabledClientConnectionsRequestContentItem
+from auth0 import UpdateEnabledClientConnectionsRequestContentItem
 
 
 def test_connections_clients_get() -> None:

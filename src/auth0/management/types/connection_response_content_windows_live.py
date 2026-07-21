@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_windows_live import ConnectionOptionsWindowsLive
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_windows_live_strategy import ConnectionResponseContentWindowsLiveStrategy
 
 
 class ConnectionResponseContentWindowsLive(ConnectionPurposes, ConnectionResponseCommon):
@@ -15,7 +14,6 @@ class ConnectionResponseContentWindowsLive(ConnectionPurposes, ConnectionRespons
     Response for connections with strategy=windowslive
     """
 
-    strategy: ConnectionResponseContentWindowsLiveStrategy
     options: typing.Optional[ConnectionOptionsWindowsLive] = None
 
     if IS_PYDANTIC_V2:

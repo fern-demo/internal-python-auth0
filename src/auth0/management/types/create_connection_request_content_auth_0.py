@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_auth_0 import ConnectionOptionsAuth0
 from .connection_realms import ConnectionRealms
 from .create_connection_common import CreateConnectionCommon
-from .create_connection_request_content_auth_0_strategy import CreateConnectionRequestContentAuth0Strategy
 
 
 class CreateConnectionRequestContentAuth0(CreateConnectionCommon):
@@ -15,7 +14,6 @@ class CreateConnectionRequestContentAuth0(CreateConnectionCommon):
     Create a connection with strategy=auth0
     """
 
-    strategy: CreateConnectionRequestContentAuth0Strategy
     options: typing.Optional[ConnectionOptionsAuth0] = None
     realms: typing.Optional[ConnectionRealms] = None
 

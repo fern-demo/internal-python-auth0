@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_planning_center import ConnectionOptionsPlanningCenter
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_planning_center_strategy import ConnectionResponseContentPlanningCenterStrategy
 
 
 class ConnectionResponseContentPlanningCenter(ConnectionPurposes, ConnectionResponseCommon):
@@ -15,7 +14,6 @@ class ConnectionResponseContentPlanningCenter(ConnectionPurposes, ConnectionResp
     Response for connections with strategy=planningcenter
     """
 
-    strategy: ConnectionResponseContentPlanningCenterStrategy
     options: typing.Optional[ConnectionOptionsPlanningCenter] = None
 
     if IS_PYDANTIC_V2:

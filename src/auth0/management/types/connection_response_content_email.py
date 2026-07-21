@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_email import ConnectionOptionsEmail
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_email_strategy import ConnectionResponseContentEmailStrategy
 
 
 class ConnectionResponseContentEmail(ConnectionPurposes, ConnectionResponseCommon):
@@ -15,7 +14,6 @@ class ConnectionResponseContentEmail(ConnectionPurposes, ConnectionResponseCommo
     Response for connections with strategy=email
     """
 
-    strategy: ConnectionResponseContentEmailStrategy
     options: typing.Optional[ConnectionOptionsEmail] = None
 
     if IS_PYDANTIC_V2:

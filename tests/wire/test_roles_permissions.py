@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import PermissionRequestPayload
+from auth0 import PermissionRequestPayload
 
 
 def test_roles_permissions_list_() -> None:

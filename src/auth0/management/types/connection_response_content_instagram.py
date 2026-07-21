@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_instagram import ConnectionOptionsInstagram
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_instagram_strategy import ConnectionResponseContentInstagramStrategy
 
 
 class ConnectionResponseContentInstagram(ConnectionPurposes, ConnectionResponseCommon):
@@ -15,7 +14,6 @@ class ConnectionResponseContentInstagram(ConnectionPurposes, ConnectionResponseC
     Response for connections with strategy=instagram
     """
 
-    strategy: ConnectionResponseContentInstagramStrategy
     options: typing.Optional[ConnectionOptionsInstagram] = None
 
     if IS_PYDANTIC_V2:

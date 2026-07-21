@@ -8,7 +8,6 @@ from .connection_options_ad import ConnectionOptionsAd
 from .connection_provisioning_ticket_url import ConnectionProvisioningTicketUrl
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_ad_strategy import ConnectionResponseContentAdStrategy
 
 
 class ConnectionResponseContentAd(ConnectionPurposes, ConnectionResponseCommon):
@@ -16,7 +15,6 @@ class ConnectionResponseContentAd(ConnectionPurposes, ConnectionResponseCommon):
     Response for connections with strategy=ad
     """
 
-    strategy: ConnectionResponseContentAdStrategy
     options: typing.Optional[ConnectionOptionsAd] = None
     provisioning_ticket_url: typing.Optional[ConnectionProvisioningTicketUrl] = None
 

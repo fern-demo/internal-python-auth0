@@ -90,6 +90,8 @@ if typing.TYPE_CHECKING:
     from .attack_protection_update_captcha_recaptcha_v_2 import AttackProtectionUpdateCaptchaRecaptchaV2
     from .authentication_method_type_enum import AuthenticationMethodTypeEnum
     from .authentication_type_enum import AuthenticationTypeEnum
+    from .bad_request_error_body import BadRequestErrorBody
+    from .bad_request_error_body_error import BadRequestErrorBodyError
     from .bad_request_schema import BadRequestSchema
     from .bad_request_schema_error import BadRequestSchemaError
     from .bot_detection_allowlist import BotDetectionAllowlist
@@ -107,7 +109,12 @@ if typing.TYPE_CHECKING:
     from .bot_detection_monitoring_mode_enabled import BotDetectionMonitoringModeEnabled
     from .branding_colors import BrandingColors
     from .branding_font import BrandingFont
+    from .branding_identifiers import BrandingIdentifiers
+    from .branding_login_display_enum import BrandingLoginDisplayEnum
     from .branding_page_background import BrandingPageBackground
+    from .branding_phone_display import BrandingPhoneDisplay
+    from .branding_phone_formatting_enum import BrandingPhoneFormattingEnum
+    from .branding_phone_masking_enum import BrandingPhoneMaskingEnum
     from .branding_theme_borders import BrandingThemeBorders
     from .branding_theme_borders_buttons_style_enum import BrandingThemeBordersButtonsStyleEnum
     from .branding_theme_borders_inputs_style_enum import BrandingThemeBordersInputsStyleEnum
@@ -280,10 +287,8 @@ if typing.TYPE_CHECKING:
     from .client_token_exchange_configuration import ClientTokenExchangeConfiguration
     from .client_token_exchange_configuration_or_null import ClientTokenExchangeConfigurationOrNull
     from .client_token_exchange_type_enum import ClientTokenExchangeTypeEnum
-    from .client_token_vault_privileged_access_with_credential_id import (
-        ClientTokenVaultPrivilegedAccessWithCredentialId,
-    )
-    from .client_token_vault_privileged_access_with_public_key import ClientTokenVaultPrivilegedAccessWithPublicKey
+    from .conflict_schema import ConflictSchema
+    from .conflict_schema_error import ConflictSchemaError
     from .connected_account import ConnectedAccount
     from .connected_account_access_type_enum import ConnectedAccountAccessTypeEnum
     from .connection_access_token_urlo_auth_1 import ConnectionAccessTokenUrloAuth1
@@ -305,6 +310,7 @@ if typing.TYPE_CHECKING:
         ConnectionAssertionDecryptionAlgorithmProfileEnum,
     )
     from .connection_assertion_decryption_settings import ConnectionAssertionDecryptionSettings
+    from .connection_attribute_identifier_active import ConnectionAttributeIdentifierActive
     from .connection_attribute_map_attributes import ConnectionAttributeMapAttributes
     from .connection_attribute_map_oidc import ConnectionAttributeMapOidc
     from .connection_attribute_map_okta import ConnectionAttributeMapOkta
@@ -388,6 +394,7 @@ if typing.TYPE_CHECKING:
     from .connection_domain_okta import ConnectionDomainOkta
     from .connection_dpop_signing_alg_enum import ConnectionDpopSigningAlgEnum
     from .connection_dpop_signing_alg_values_supported import ConnectionDpopSigningAlgValuesSupported
+    from .connection_email_attribute_identifier import ConnectionEmailAttributeIdentifier
     from .connection_email_body_email import ConnectionEmailBodyEmail
     from .connection_email_email import ConnectionEmailEmail
     from .connection_email_email_syntax import ConnectionEmailEmailSyntax
@@ -411,10 +418,10 @@ if typing.TYPE_CHECKING:
     from .connection_ext_is_suspended import ConnectionExtIsSuspended
     from .connection_ext_is_suspended_google_apps import ConnectionExtIsSuspendedGoogleApps
     from .connection_ext_profile import ConnectionExtProfile
+    from .connection_federated_connections_access_tokens import ConnectionFederatedConnectionsAccessTokens
     from .connection_fields_map import ConnectionFieldsMap
     from .connection_fields_map_saml import ConnectionFieldsMapSaml
     from .connection_fields_map_saml_value import ConnectionFieldsMapSamlValue
-    from .connection_for_list import ConnectionForList
     from .connection_for_organization import ConnectionForOrganization
     from .connection_forward_req_info_sms import ConnectionForwardReqInfoSms
     from .connection_freeform_scopes_amazon import ConnectionFreeformScopesAmazon
@@ -424,7 +431,6 @@ if typing.TYPE_CHECKING:
     from .connection_freeform_scopes_salesforce import ConnectionFreeformScopesSalesforce
     from .connection_freeform_scopes_windows_live import ConnectionFreeformScopesWindowsLive
     from .connection_from_sms import ConnectionFromSms
-    from .connection_gateway_authentication import ConnectionGatewayAuthentication
     from .connection_gateway_authentication_audience_sms import ConnectionGatewayAuthenticationAudienceSms
     from .connection_gateway_authentication_method_sms import ConnectionGatewayAuthenticationMethodSms
     from .connection_gateway_authentication_sms import ConnectionGatewayAuthenticationSms
@@ -446,7 +452,6 @@ if typing.TYPE_CHECKING:
     from .connection_id import ConnectionId
     from .connection_id_token_encryption_alg_values_supported import ConnectionIdTokenEncryptionAlgValuesSupported
     from .connection_id_token_encryption_enc_values_supported import ConnectionIdTokenEncryptionEncValuesSupported
-    from .connection_id_token_session_expiry_supported import ConnectionIdTokenSessionExpirySupported
     from .connection_id_token_signed_response_alg_enum import ConnectionIdTokenSignedResponseAlgEnum
     from .connection_id_token_signed_response_algs import ConnectionIdTokenSignedResponseAlgs
     from .connection_id_token_signing_alg_values_supported import ConnectionIdTokenSigningAlgValuesSupported
@@ -454,7 +459,6 @@ if typing.TYPE_CHECKING:
     from .connection_identifier_precedence_enum import ConnectionIdentifierPrecedenceEnum
     from .connection_identity_api_azure_ad import ConnectionIdentityApiAzureAd
     from .connection_identity_api_enum_azure_ad import ConnectionIdentityApiEnumAzureAd
-    from .connection_identity_provider_enum import ConnectionIdentityProviderEnum
     from .connection_import_mode import ConnectionImportMode
     from .connection_ips_ad import ConnectionIpsAd
     from .connection_is_domain_connection import ConnectionIsDomainConnection
@@ -476,7 +480,6 @@ if typing.TYPE_CHECKING:
     from .connection_non_persistent_attrs import ConnectionNonPersistentAttrs
     from .connection_op_policy_uri import ConnectionOpPolicyUri
     from .connection_op_tos_uri import ConnectionOpTosUri
-    from .connection_options import ConnectionOptions
     from .connection_options_ad import ConnectionOptionsAd
     from .connection_options_adfs import ConnectionOptionsAdfs
     from .connection_options_amazon import ConnectionOptionsAmazon
@@ -562,6 +565,7 @@ if typing.TYPE_CHECKING:
     from .connection_password_options_history import ConnectionPasswordOptionsHistory
     from .connection_password_options_profile_data import ConnectionPasswordOptionsProfileData
     from .connection_password_policy_enum import ConnectionPasswordPolicyEnum
+    from .connection_phone_attribute_identifier import ConnectionPhoneAttributeIdentifier
     from .connection_phone_otp_authentication_method import ConnectionPhoneOtpAuthenticationMethod
     from .connection_ping_federate_base_url import ConnectionPingFederateBaseUrl
     from .connection_ping_federate_base_url_ping_federate import ConnectionPingFederateBaseUrlPingFederate
@@ -586,7 +590,6 @@ if typing.TYPE_CHECKING:
     )
     from .connection_profile_template import ConnectionProfileTemplate
     from .connection_profile_template_item import ConnectionProfileTemplateItem
-    from .connection_properties_options import ConnectionPropertiesOptions
     from .connection_protocol_binding_enum_saml import ConnectionProtocolBindingEnumSaml
     from .connection_protocol_binding_saml import ConnectionProtocolBindingSaml
     from .connection_provider_enum_sms import ConnectionProviderEnumSms
@@ -611,122 +614,119 @@ if typing.TYPE_CHECKING:
     from .connection_require_request_uri_registration import ConnectionRequireRequestUriRegistration
     from .connection_requires_username import ConnectionRequiresUsername
     from .connection_response_common import ConnectionResponseCommon
+    from .connection_response_content import (
+        ConnectionResponseContent,
+        ConnectionResponseContent_Ad,
+        ConnectionResponseContent_Adfs,
+        ConnectionResponseContent_Amazon,
+        ConnectionResponseContent_Apple,
+        ConnectionResponseContent_Auth0,
+        ConnectionResponseContent_Auth0Oidc,
+        ConnectionResponseContent_Baidu,
+        ConnectionResponseContent_Bitbucket,
+        ConnectionResponseContent_Bitly,
+        ConnectionResponseContent_Box,
+        ConnectionResponseContent_Custom,
+        ConnectionResponseContent_Daccount,
+        ConnectionResponseContent_Dropbox,
+        ConnectionResponseContent_Dwolla,
+        ConnectionResponseContent_Email,
+        ConnectionResponseContent_Evernote,
+        ConnectionResponseContent_EvernoteSandbox,
+        ConnectionResponseContent_Exact,
+        ConnectionResponseContent_Facebook,
+        ConnectionResponseContent_Fitbit,
+        ConnectionResponseContent_Github,
+        ConnectionResponseContent_GoogleApps,
+        ConnectionResponseContent_GoogleOauth2,
+        ConnectionResponseContent_Instagram,
+        ConnectionResponseContent_Ip,
+        ConnectionResponseContent_Line,
+        ConnectionResponseContent_Linkedin,
+        ConnectionResponseContent_Oauth1,
+        ConnectionResponseContent_Oauth2,
+        ConnectionResponseContent_Office365,
+        ConnectionResponseContent_Oidc,
+        ConnectionResponseContent_Okta,
+        ConnectionResponseContent_Paypal,
+        ConnectionResponseContent_PaypalSandbox,
+        ConnectionResponseContent_Pingfederate,
+        ConnectionResponseContent_Planningcenter,
+        ConnectionResponseContent_Salesforce,
+        ConnectionResponseContent_SalesforceCommunity,
+        ConnectionResponseContent_SalesforceSandbox,
+        ConnectionResponseContent_Samlp,
+        ConnectionResponseContent_Sharepoint,
+        ConnectionResponseContent_Shop,
+        ConnectionResponseContent_Shopify,
+        ConnectionResponseContent_Sms,
+        ConnectionResponseContent_Soundcloud,
+        ConnectionResponseContent_Thirtysevensignals,
+        ConnectionResponseContent_Twitter,
+        ConnectionResponseContent_Untappd,
+        ConnectionResponseContent_Vkontakte,
+        ConnectionResponseContent_Waad,
+        ConnectionResponseContent_Weibo,
+        ConnectionResponseContent_Windowslive,
+        ConnectionResponseContent_Wordpress,
+        ConnectionResponseContent_Yahoo,
+        ConnectionResponseContent_Yandex,
+    )
     from .connection_response_content_ad import ConnectionResponseContentAd
-    from .connection_response_content_ad_strategy import ConnectionResponseContentAdStrategy
     from .connection_response_content_adfs import ConnectionResponseContentAdfs
-    from .connection_response_content_adfs_strategy import ConnectionResponseContentAdfsStrategy
     from .connection_response_content_amazon import ConnectionResponseContentAmazon
-    from .connection_response_content_amazon_strategy import ConnectionResponseContentAmazonStrategy
     from .connection_response_content_apple import ConnectionResponseContentApple
-    from .connection_response_content_apple_strategy import ConnectionResponseContentAppleStrategy
     from .connection_response_content_auth_0 import ConnectionResponseContentAuth0
     from .connection_response_content_auth_0_oidc import ConnectionResponseContentAuth0Oidc
-    from .connection_response_content_auth_0_oidc_strategy import ConnectionResponseContentAuth0OidcStrategy
-    from .connection_response_content_auth_0_strategy import ConnectionResponseContentAuth0Strategy
     from .connection_response_content_azure_ad import ConnectionResponseContentAzureAd
-    from .connection_response_content_azure_ad_strategy import ConnectionResponseContentAzureAdStrategy
     from .connection_response_content_baidu import ConnectionResponseContentBaidu
-    from .connection_response_content_baidu_strategy import ConnectionResponseContentBaiduStrategy
     from .connection_response_content_bitbucket import ConnectionResponseContentBitbucket
-    from .connection_response_content_bitbucket_strategy import ConnectionResponseContentBitbucketStrategy
     from .connection_response_content_bitly import ConnectionResponseContentBitly
-    from .connection_response_content_bitly_strategy import ConnectionResponseContentBitlyStrategy
     from .connection_response_content_box import ConnectionResponseContentBox
-    from .connection_response_content_box_strategy import ConnectionResponseContentBoxStrategy
     from .connection_response_content_custom import ConnectionResponseContentCustom
-    from .connection_response_content_custom_strategy import ConnectionResponseContentCustomStrategy
     from .connection_response_content_daccount import ConnectionResponseContentDaccount
-    from .connection_response_content_daccount_strategy import ConnectionResponseContentDaccountStrategy
     from .connection_response_content_dropbox import ConnectionResponseContentDropbox
-    from .connection_response_content_dropbox_strategy import ConnectionResponseContentDropboxStrategy
     from .connection_response_content_dwolla import ConnectionResponseContentDwolla
-    from .connection_response_content_dwolla_strategy import ConnectionResponseContentDwollaStrategy
     from .connection_response_content_email import ConnectionResponseContentEmail
-    from .connection_response_content_email_strategy import ConnectionResponseContentEmailStrategy
     from .connection_response_content_evernote import ConnectionResponseContentEvernote
     from .connection_response_content_evernote_sandbox import ConnectionResponseContentEvernoteSandbox
-    from .connection_response_content_evernote_sandbox_strategy import ConnectionResponseContentEvernoteSandboxStrategy
-    from .connection_response_content_evernote_strategy import ConnectionResponseContentEvernoteStrategy
     from .connection_response_content_exact import ConnectionResponseContentExact
-    from .connection_response_content_exact_strategy import ConnectionResponseContentExactStrategy
     from .connection_response_content_facebook import ConnectionResponseContentFacebook
-    from .connection_response_content_facebook_strategy import ConnectionResponseContentFacebookStrategy
     from .connection_response_content_fitbit import ConnectionResponseContentFitbit
-    from .connection_response_content_fitbit_strategy import ConnectionResponseContentFitbitStrategy
     from .connection_response_content_git_hub import ConnectionResponseContentGitHub
-    from .connection_response_content_git_hub_strategy import ConnectionResponseContentGitHubStrategy
     from .connection_response_content_google_apps import ConnectionResponseContentGoogleApps
-    from .connection_response_content_google_apps_strategy import ConnectionResponseContentGoogleAppsStrategy
     from .connection_response_content_google_o_auth_2 import ConnectionResponseContentGoogleOAuth2
-    from .connection_response_content_google_o_auth_2_strategy import ConnectionResponseContentGoogleOAuth2Strategy
     from .connection_response_content_instagram import ConnectionResponseContentInstagram
-    from .connection_response_content_instagram_strategy import ConnectionResponseContentInstagramStrategy
     from .connection_response_content_ip import ConnectionResponseContentIp
-    from .connection_response_content_ip_strategy import ConnectionResponseContentIpStrategy
     from .connection_response_content_line import ConnectionResponseContentLine
-    from .connection_response_content_line_strategy import ConnectionResponseContentLineStrategy
     from .connection_response_content_linkedin import ConnectionResponseContentLinkedin
-    from .connection_response_content_linkedin_strategy import ConnectionResponseContentLinkedinStrategy
     from .connection_response_content_o_auth_1 import ConnectionResponseContentOAuth1
-    from .connection_response_content_o_auth_1_strategy import ConnectionResponseContentOAuth1Strategy
     from .connection_response_content_o_auth_2 import ConnectionResponseContentOAuth2
-    from .connection_response_content_o_auth_2_strategy import ConnectionResponseContentOAuth2Strategy
     from .connection_response_content_office_365 import ConnectionResponseContentOffice365
-    from .connection_response_content_office_365_strategy import ConnectionResponseContentOffice365Strategy
     from .connection_response_content_oidc import ConnectionResponseContentOidc
-    from .connection_response_content_oidc_strategy import ConnectionResponseContentOidcStrategy
     from .connection_response_content_okta import ConnectionResponseContentOkta
-    from .connection_response_content_okta_strategy import ConnectionResponseContentOktaStrategy
     from .connection_response_content_paypal import ConnectionResponseContentPaypal
     from .connection_response_content_paypal_sandbox import ConnectionResponseContentPaypalSandbox
-    from .connection_response_content_paypal_sandbox_strategy import ConnectionResponseContentPaypalSandboxStrategy
-    from .connection_response_content_paypal_strategy import ConnectionResponseContentPaypalStrategy
     from .connection_response_content_ping_federate import ConnectionResponseContentPingFederate
-    from .connection_response_content_ping_federate_strategy import ConnectionResponseContentPingFederateStrategy
     from .connection_response_content_planning_center import ConnectionResponseContentPlanningCenter
-    from .connection_response_content_planning_center_strategy import ConnectionResponseContentPlanningCenterStrategy
     from .connection_response_content_salesforce import ConnectionResponseContentSalesforce
     from .connection_response_content_salesforce_community import ConnectionResponseContentSalesforceCommunity
-    from .connection_response_content_salesforce_community_strategy import (
-        ConnectionResponseContentSalesforceCommunityStrategy,
-    )
     from .connection_response_content_salesforce_sandbox import ConnectionResponseContentSalesforceSandbox
-    from .connection_response_content_salesforce_sandbox_strategy import (
-        ConnectionResponseContentSalesforceSandboxStrategy,
-    )
-    from .connection_response_content_salesforce_strategy import ConnectionResponseContentSalesforceStrategy
     from .connection_response_content_saml import ConnectionResponseContentSaml
-    from .connection_response_content_saml_strategy import ConnectionResponseContentSamlStrategy
     from .connection_response_content_sharepoint import ConnectionResponseContentSharepoint
-    from .connection_response_content_sharepoint_strategy import ConnectionResponseContentSharepointStrategy
     from .connection_response_content_shop import ConnectionResponseContentShop
-    from .connection_response_content_shop_strategy import ConnectionResponseContentShopStrategy
     from .connection_response_content_shopify import ConnectionResponseContentShopify
-    from .connection_response_content_shopify_strategy import ConnectionResponseContentShopifyStrategy
     from .connection_response_content_sms import ConnectionResponseContentSms
-    from .connection_response_content_sms_strategy import ConnectionResponseContentSmsStrategy
     from .connection_response_content_soundcloud import ConnectionResponseContentSoundcloud
-    from .connection_response_content_soundcloud_strategy import ConnectionResponseContentSoundcloudStrategy
     from .connection_response_content_thirty_seven_signals import ConnectionResponseContentThirtySevenSignals
-    from .connection_response_content_thirty_seven_signals_strategy import (
-        ConnectionResponseContentThirtySevenSignalsStrategy,
-    )
     from .connection_response_content_twitter import ConnectionResponseContentTwitter
-    from .connection_response_content_twitter_strategy import ConnectionResponseContentTwitterStrategy
     from .connection_response_content_untappd import ConnectionResponseContentUntappd
-    from .connection_response_content_untappd_strategy import ConnectionResponseContentUntappdStrategy
     from .connection_response_content_vkontakte import ConnectionResponseContentVkontakte
-    from .connection_response_content_vkontakte_strategy import ConnectionResponseContentVkontakteStrategy
     from .connection_response_content_weibo import ConnectionResponseContentWeibo
-    from .connection_response_content_weibo_strategy import ConnectionResponseContentWeiboStrategy
     from .connection_response_content_windows_live import ConnectionResponseContentWindowsLive
-    from .connection_response_content_windows_live_strategy import ConnectionResponseContentWindowsLiveStrategy
     from .connection_response_content_wordpress import ConnectionResponseContentWordpress
-    from .connection_response_content_wordpress_strategy import ConnectionResponseContentWordpressStrategy
     from .connection_response_content_yahoo import ConnectionResponseContentYahoo
-    from .connection_response_content_yahoo_strategy import ConnectionResponseContentYahooStrategy
     from .connection_response_content_yandex import ConnectionResponseContentYandex
-    from .connection_response_content_yandex_strategy import ConnectionResponseContentYandexStrategy
     from .connection_response_modes_supported import ConnectionResponseModesSupported
     from .connection_response_types_supported import ConnectionResponseTypesSupported
     from .connection_scope_amazon import ConnectionScopeAmazon
@@ -818,14 +818,12 @@ if typing.TYPE_CHECKING:
     from .connection_userinfo_encryption_enc_values_supported import ConnectionUserinfoEncryptionEncValuesSupported
     from .connection_userinfo_endpoint import ConnectionUserinfoEndpoint
     from .connection_userinfo_signing_alg_values_supported import ConnectionUserinfoSigningAlgValuesSupported
+    from .connection_username_attribute_identifier import ConnectionUsernameAttributeIdentifier
     from .connection_username_validation_options import ConnectionUsernameValidationOptions
     from .connection_validation_options import ConnectionValidationOptions
     from .connection_waad_protocol import ConnectionWaadProtocol
     from .connection_waad_protocol_enum_azure_ad import ConnectionWaadProtocolEnumAzureAd
-    from .connections_discovery_url import ConnectionsDiscoveryUrl
     from .connections_metadata import ConnectionsMetadata
-    from .connections_oidc_metadata import ConnectionsOidcMetadata
-    from .content_security_policy_config import ContentSecurityPolicyConfig
     from .create_action_module_response_content import CreateActionModuleResponseContent
     from .create_action_module_version_response_content import CreateActionModuleVersionResponseContent
     from .create_action_response_content import CreateActionResponseContent
@@ -841,137 +839,121 @@ if typing.TYPE_CHECKING:
     from .create_client_response_content import CreateClientResponseContent
     from .create_connection_common import CreateConnectionCommon
     from .create_connection_profile_response_content import CreateConnectionProfileResponseContent
+    from .create_connection_request_content import (
+        CreateConnectionRequestContent,
+        CreateConnectionRequestContent_Ad,
+        CreateConnectionRequestContent_Adfs,
+        CreateConnectionRequestContent_Amazon,
+        CreateConnectionRequestContent_Apple,
+        CreateConnectionRequestContent_Auth0,
+        CreateConnectionRequestContent_Auth0Oidc,
+        CreateConnectionRequestContent_Baidu,
+        CreateConnectionRequestContent_Bitbucket,
+        CreateConnectionRequestContent_Bitly,
+        CreateConnectionRequestContent_Box,
+        CreateConnectionRequestContent_Custom,
+        CreateConnectionRequestContent_Daccount,
+        CreateConnectionRequestContent_Dropbox,
+        CreateConnectionRequestContent_Dwolla,
+        CreateConnectionRequestContent_Email,
+        CreateConnectionRequestContent_Evernote,
+        CreateConnectionRequestContent_EvernoteSandbox,
+        CreateConnectionRequestContent_Exact,
+        CreateConnectionRequestContent_Facebook,
+        CreateConnectionRequestContent_Fitbit,
+        CreateConnectionRequestContent_Github,
+        CreateConnectionRequestContent_GoogleApps,
+        CreateConnectionRequestContent_GoogleOauth2,
+        CreateConnectionRequestContent_Instagram,
+        CreateConnectionRequestContent_Ip,
+        CreateConnectionRequestContent_Line,
+        CreateConnectionRequestContent_Linkedin,
+        CreateConnectionRequestContent_Oauth1,
+        CreateConnectionRequestContent_Oauth2,
+        CreateConnectionRequestContent_Office365,
+        CreateConnectionRequestContent_Oidc,
+        CreateConnectionRequestContent_Okta,
+        CreateConnectionRequestContent_Paypal,
+        CreateConnectionRequestContent_PaypalSandbox,
+        CreateConnectionRequestContent_Pingfederate,
+        CreateConnectionRequestContent_Planningcenter,
+        CreateConnectionRequestContent_Salesforce,
+        CreateConnectionRequestContent_SalesforceCommunity,
+        CreateConnectionRequestContent_SalesforceSandbox,
+        CreateConnectionRequestContent_Samlp,
+        CreateConnectionRequestContent_Sharepoint,
+        CreateConnectionRequestContent_Shop,
+        CreateConnectionRequestContent_Shopify,
+        CreateConnectionRequestContent_Sms,
+        CreateConnectionRequestContent_Soundcloud,
+        CreateConnectionRequestContent_Thirtysevensignals,
+        CreateConnectionRequestContent_Twitter,
+        CreateConnectionRequestContent_Untappd,
+        CreateConnectionRequestContent_Vkontakte,
+        CreateConnectionRequestContent_Waad,
+        CreateConnectionRequestContent_Weibo,
+        CreateConnectionRequestContent_Windowslive,
+        CreateConnectionRequestContent_Wordpress,
+        CreateConnectionRequestContent_Yahoo,
+        CreateConnectionRequestContent_Yandex,
+    )
     from .create_connection_request_content_ad import CreateConnectionRequestContentAd
-    from .create_connection_request_content_ad_strategy import CreateConnectionRequestContentAdStrategy
     from .create_connection_request_content_adfs import CreateConnectionRequestContentAdfs
-    from .create_connection_request_content_adfs_strategy import CreateConnectionRequestContentAdfsStrategy
     from .create_connection_request_content_amazon import CreateConnectionRequestContentAmazon
-    from .create_connection_request_content_amazon_strategy import CreateConnectionRequestContentAmazonStrategy
     from .create_connection_request_content_apple import CreateConnectionRequestContentApple
-    from .create_connection_request_content_apple_strategy import CreateConnectionRequestContentAppleStrategy
     from .create_connection_request_content_auth_0 import CreateConnectionRequestContentAuth0
     from .create_connection_request_content_auth_0_oidc import CreateConnectionRequestContentAuth0Oidc
-    from .create_connection_request_content_auth_0_oidc_strategy import CreateConnectionRequestContentAuth0OidcStrategy
-    from .create_connection_request_content_auth_0_strategy import CreateConnectionRequestContentAuth0Strategy
     from .create_connection_request_content_azure_ad import CreateConnectionRequestContentAzureAd
-    from .create_connection_request_content_azure_ad_strategy import CreateConnectionRequestContentAzureAdStrategy
     from .create_connection_request_content_baidu import CreateConnectionRequestContentBaidu
-    from .create_connection_request_content_baidu_strategy import CreateConnectionRequestContentBaiduStrategy
     from .create_connection_request_content_bitbucket import CreateConnectionRequestContentBitbucket
-    from .create_connection_request_content_bitbucket_strategy import CreateConnectionRequestContentBitbucketStrategy
     from .create_connection_request_content_bitly import CreateConnectionRequestContentBitly
-    from .create_connection_request_content_bitly_strategy import CreateConnectionRequestContentBitlyStrategy
     from .create_connection_request_content_box import CreateConnectionRequestContentBox
-    from .create_connection_request_content_box_strategy import CreateConnectionRequestContentBoxStrategy
     from .create_connection_request_content_custom import CreateConnectionRequestContentCustom
-    from .create_connection_request_content_custom_strategy import CreateConnectionRequestContentCustomStrategy
     from .create_connection_request_content_daccount import CreateConnectionRequestContentDaccount
-    from .create_connection_request_content_daccount_strategy import CreateConnectionRequestContentDaccountStrategy
     from .create_connection_request_content_dropbox import CreateConnectionRequestContentDropbox
-    from .create_connection_request_content_dropbox_strategy import CreateConnectionRequestContentDropboxStrategy
     from .create_connection_request_content_dwolla import CreateConnectionRequestContentDwolla
-    from .create_connection_request_content_dwolla_strategy import CreateConnectionRequestContentDwollaStrategy
     from .create_connection_request_content_email import CreateConnectionRequestContentEmail
-    from .create_connection_request_content_email_strategy import CreateConnectionRequestContentEmailStrategy
     from .create_connection_request_content_evernote import CreateConnectionRequestContentEvernote
     from .create_connection_request_content_evernote_sandbox import CreateConnectionRequestContentEvernoteSandbox
-    from .create_connection_request_content_evernote_sandbox_strategy import (
-        CreateConnectionRequestContentEvernoteSandboxStrategy,
-    )
-    from .create_connection_request_content_evernote_strategy import CreateConnectionRequestContentEvernoteStrategy
     from .create_connection_request_content_exact import CreateConnectionRequestContentExact
-    from .create_connection_request_content_exact_strategy import CreateConnectionRequestContentExactStrategy
     from .create_connection_request_content_facebook import CreateConnectionRequestContentFacebook
-    from .create_connection_request_content_facebook_strategy import CreateConnectionRequestContentFacebookStrategy
     from .create_connection_request_content_fitbit import CreateConnectionRequestContentFitbit
-    from .create_connection_request_content_fitbit_strategy import CreateConnectionRequestContentFitbitStrategy
     from .create_connection_request_content_git_hub import CreateConnectionRequestContentGitHub
-    from .create_connection_request_content_git_hub_strategy import CreateConnectionRequestContentGitHubStrategy
     from .create_connection_request_content_google_apps import CreateConnectionRequestContentGoogleApps
-    from .create_connection_request_content_google_apps_strategy import CreateConnectionRequestContentGoogleAppsStrategy
     from .create_connection_request_content_google_o_auth_2 import CreateConnectionRequestContentGoogleOAuth2
-    from .create_connection_request_content_google_o_auth_2_strategy import (
-        CreateConnectionRequestContentGoogleOAuth2Strategy,
-    )
     from .create_connection_request_content_instagram import CreateConnectionRequestContentInstagram
-    from .create_connection_request_content_instagram_strategy import CreateConnectionRequestContentInstagramStrategy
     from .create_connection_request_content_ip import CreateConnectionRequestContentIp
-    from .create_connection_request_content_ip_strategy import CreateConnectionRequestContentIpStrategy
     from .create_connection_request_content_line import CreateConnectionRequestContentLine
-    from .create_connection_request_content_line_strategy import CreateConnectionRequestContentLineStrategy
     from .create_connection_request_content_linkedin import CreateConnectionRequestContentLinkedin
-    from .create_connection_request_content_linkedin_strategy import CreateConnectionRequestContentLinkedinStrategy
     from .create_connection_request_content_o_auth_1 import CreateConnectionRequestContentOAuth1
-    from .create_connection_request_content_o_auth_1_strategy import CreateConnectionRequestContentOAuth1Strategy
     from .create_connection_request_content_o_auth_2 import CreateConnectionRequestContentOAuth2
-    from .create_connection_request_content_o_auth_2_strategy import CreateConnectionRequestContentOAuth2Strategy
     from .create_connection_request_content_office_365 import CreateConnectionRequestContentOffice365
-    from .create_connection_request_content_office_365_strategy import CreateConnectionRequestContentOffice365Strategy
     from .create_connection_request_content_oidc import CreateConnectionRequestContentOidc
-    from .create_connection_request_content_oidc_strategy import CreateConnectionRequestContentOidcStrategy
     from .create_connection_request_content_okta import CreateConnectionRequestContentOkta
-    from .create_connection_request_content_okta_strategy import CreateConnectionRequestContentOktaStrategy
     from .create_connection_request_content_paypal import CreateConnectionRequestContentPaypal
     from .create_connection_request_content_paypal_sandbox import CreateConnectionRequestContentPaypalSandbox
-    from .create_connection_request_content_paypal_sandbox_strategy import (
-        CreateConnectionRequestContentPaypalSandboxStrategy,
-    )
-    from .create_connection_request_content_paypal_strategy import CreateConnectionRequestContentPaypalStrategy
     from .create_connection_request_content_ping_federate import CreateConnectionRequestContentPingFederate
-    from .create_connection_request_content_ping_federate_strategy import (
-        CreateConnectionRequestContentPingFederateStrategy,
-    )
     from .create_connection_request_content_planning_center import CreateConnectionRequestContentPlanningCenter
-    from .create_connection_request_content_planning_center_strategy import (
-        CreateConnectionRequestContentPlanningCenterStrategy,
-    )
     from .create_connection_request_content_salesforce import CreateConnectionRequestContentSalesforce
     from .create_connection_request_content_salesforce_community import (
         CreateConnectionRequestContentSalesforceCommunity,
     )
-    from .create_connection_request_content_salesforce_community_strategy import (
-        CreateConnectionRequestContentSalesforceCommunityStrategy,
-    )
     from .create_connection_request_content_salesforce_sandbox import CreateConnectionRequestContentSalesforceSandbox
-    from .create_connection_request_content_salesforce_sandbox_strategy import (
-        CreateConnectionRequestContentSalesforceSandboxStrategy,
-    )
-    from .create_connection_request_content_salesforce_strategy import CreateConnectionRequestContentSalesforceStrategy
     from .create_connection_request_content_saml import CreateConnectionRequestContentSaml
-    from .create_connection_request_content_saml_strategy import CreateConnectionRequestContentSamlStrategy
     from .create_connection_request_content_sharepoint import CreateConnectionRequestContentSharepoint
-    from .create_connection_request_content_sharepoint_strategy import CreateConnectionRequestContentSharepointStrategy
     from .create_connection_request_content_shop import CreateConnectionRequestContentShop
-    from .create_connection_request_content_shop_strategy import CreateConnectionRequestContentShopStrategy
     from .create_connection_request_content_shopify import CreateConnectionRequestContentShopify
-    from .create_connection_request_content_shopify_strategy import CreateConnectionRequestContentShopifyStrategy
     from .create_connection_request_content_sms import CreateConnectionRequestContentSms
-    from .create_connection_request_content_sms_strategy import CreateConnectionRequestContentSmsStrategy
     from .create_connection_request_content_soundcloud import CreateConnectionRequestContentSoundcloud
-    from .create_connection_request_content_soundcloud_strategy import CreateConnectionRequestContentSoundcloudStrategy
     from .create_connection_request_content_thirty_seven_signals import CreateConnectionRequestContentThirtySevenSignals
-    from .create_connection_request_content_thirty_seven_signals_strategy import (
-        CreateConnectionRequestContentThirtySevenSignalsStrategy,
-    )
     from .create_connection_request_content_twitter import CreateConnectionRequestContentTwitter
-    from .create_connection_request_content_twitter_strategy import CreateConnectionRequestContentTwitterStrategy
     from .create_connection_request_content_untappd import CreateConnectionRequestContentUntappd
-    from .create_connection_request_content_untappd_strategy import CreateConnectionRequestContentUntappdStrategy
     from .create_connection_request_content_vkontakte import CreateConnectionRequestContentVkontakte
-    from .create_connection_request_content_vkontakte_strategy import CreateConnectionRequestContentVkontakteStrategy
     from .create_connection_request_content_weibo import CreateConnectionRequestContentWeibo
-    from .create_connection_request_content_weibo_strategy import CreateConnectionRequestContentWeiboStrategy
     from .create_connection_request_content_windows_live import CreateConnectionRequestContentWindowsLive
-    from .create_connection_request_content_windows_live_strategy import (
-        CreateConnectionRequestContentWindowsLiveStrategy,
-    )
     from .create_connection_request_content_wordpress import CreateConnectionRequestContentWordpress
-    from .create_connection_request_content_wordpress_strategy import CreateConnectionRequestContentWordpressStrategy
     from .create_connection_request_content_yahoo import CreateConnectionRequestContentYahoo
-    from .create_connection_request_content_yahoo_strategy import CreateConnectionRequestContentYahooStrategy
     from .create_connection_request_content_yandex import CreateConnectionRequestContentYandex
-    from .create_connection_request_content_yandex_strategy import CreateConnectionRequestContentYandexStrategy
-    from .create_connection_response_content import CreateConnectionResponseContent
     from .create_custom_domain_response_content import CreateCustomDomainResponseContent
     from .create_directory_provisioning_request_content import CreateDirectoryProvisioningRequestContent
     from .create_directory_provisioning_response_content import CreateDirectoryProvisioningResponseContent
@@ -1096,7 +1078,6 @@ if typing.TYPE_CHECKING:
         CreatePhoneTemplateTestNotificationResponseContent,
     )
     from .create_public_key_device_credential_response_content import CreatePublicKeyDeviceCredentialResponseContent
-    from .create_rate_limit_policy_response_content import CreateRateLimitPolicyResponseContent
     from .create_resource_server_response_content import CreateResourceServerResponseContent
     from .create_role_response_content import CreateRoleResponseContent
     from .create_rule_response_content import CreateRuleResponseContent
@@ -1118,21 +1099,7 @@ if typing.TYPE_CHECKING:
     from .create_verification_email_response_content import CreateVerificationEmailResponseContent
     from .created_authentication_method_type_enum import CreatedAuthenticationMethodTypeEnum
     from .created_user_authentication_method_type_enum import CreatedUserAuthenticationMethodTypeEnum
-    from .credential_device_type_enum import CredentialDeviceTypeEnum
     from .credential_id import CredentialId
-    from .cross_app_access_requesting_app import CrossAppAccessRequestingApp
-    from .csp_directives import CspDirectives
-    from .csp_flag import CspFlag
-    from .csp_flags import CspFlags
-    from .csp_policies import CspPolicies
-    from .csp_policy import CspPolicy
-    from .csp_policy_mode import CspPolicyMode
-    from .csp_policy_reporting import CspPolicyReporting
-    from .csp_report_to import CspReportTo
-    from .csp_report_to_endpoint import CspReportToEndpoint
-    from .csp_report_to_endpoints import CspReportToEndpoints
-    from .csp_reporting_endpoints import CspReportingEndpoints
-    from .csp_reporting_infrastructure import CspReportingInfrastructure
     from .custom_domain import CustomDomain
     from .custom_domain_custom_client_ip_header import CustomDomainCustomClientIpHeader
     from .custom_domain_custom_client_ip_header_enum import CustomDomainCustomClientIpHeaderEnum
@@ -1174,7 +1141,6 @@ if typing.TYPE_CHECKING:
     from .domain_verification_method_name_enum import DomainVerificationMethodNameEnum
     from .domain_verification_status_enum import DomainVerificationStatusEnum
     from .email_attribute import EmailAttribute
-    from .email_attribute_identifier import EmailAttributeIdentifier
     from .email_mailgun_region_enum import EmailMailgunRegionEnum
     from .email_provider_credentials import EmailProviderCredentials
     from .email_provider_credentials_schema import EmailProviderCredentialsSchema
@@ -1204,1041 +1170,6 @@ if typing.TYPE_CHECKING:
     from .event_stream_action_response_content import EventStreamActionResponseContent
     from .event_stream_cloud_event import EventStreamCloudEvent
     from .event_stream_cloud_event_a_0_purpose_enum import EventStreamCloudEventA0PurposeEnum
-    from .event_stream_cloud_event_connection_created import EventStreamCloudEventConnectionCreated
-    from .event_stream_cloud_event_connection_created_cloud_event import (
-        EventStreamCloudEventConnectionCreatedCloudEvent,
-    )
-    from .event_stream_cloud_event_connection_created_cloud_event_type_enum import (
-        EventStreamCloudEventConnectionCreatedCloudEventTypeEnum,
-    )
-    from .event_stream_cloud_event_connection_created_data import EventStreamCloudEventConnectionCreatedData
-    from .event_stream_cloud_event_connection_created_object import EventStreamCloudEventConnectionCreatedObject
-    from .event_stream_cloud_event_connection_created_object_0 import EventStreamCloudEventConnectionCreatedObject0
-    from .event_stream_cloud_event_connection_created_object_0_authentication import (
-        EventStreamCloudEventConnectionCreatedObject0Authentication,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_connected_accounts import (
-        EventStreamCloudEventConnectionCreatedObject0ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_metadata import (
-        EventStreamCloudEventConnectionCreatedObject0Metadata,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options import (
-        EventStreamCloudEventConnectionCreatedObject0Options,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_attribute_map import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMap,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_attribute_map_attributes import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMapAttributes,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_attribute_map_mapping_mode_enum import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMapMappingModeEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_connection_settings import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsConnectionSettings,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_connection_settings_pkce_enum import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsConnectionSettingsPkceEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_dpop_signing_alg_enum import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsDpopSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_id_token_signed_response_algs_item_enum import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsIdTokenSignedResponseAlgsItemEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_oidc_metadata import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsOidcMetadata,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_schema_version_enum import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsSchemaVersionEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_token_endpoint_auth_method_enum import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthMethodEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_token_endpoint_auth_signing_alg_enum import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_token_endpoint_jwtca_aud_format_enum import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointJwtcaAudFormatEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_type_enum import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsTypeEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_options_upstream_params import (
-        EventStreamCloudEventConnectionCreatedObject0OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_created_object_0_strategy_enum import (
-        EventStreamCloudEventConnectionCreatedObject0StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_1 import EventStreamCloudEventConnectionCreatedObject1
-    from .event_stream_cloud_event_connection_created_object_1_authentication import (
-        EventStreamCloudEventConnectionCreatedObject1Authentication,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_connected_accounts import (
-        EventStreamCloudEventConnectionCreatedObject1ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_metadata import (
-        EventStreamCloudEventConnectionCreatedObject1Metadata,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options import (
-        EventStreamCloudEventConnectionCreatedObject1Options,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_attribute_map import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMap,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_attribute_map_attributes import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMapAttributes,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_attribute_map_mapping_mode_enum import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMapMappingModeEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_connection_settings import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsConnectionSettings,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_connection_settings_pkce_enum import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsConnectionSettingsPkceEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_dpop_signing_alg_enum import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsDpopSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_id_token_signed_response_algs_item_enum import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsIdTokenSignedResponseAlgsItemEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_oidc_metadata import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsOidcMetadata,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_schema_version_enum import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsSchemaVersionEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_token_endpoint_auth_method_enum import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthMethodEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_token_endpoint_auth_signing_alg_enum import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_token_endpoint_jwtca_aud_format_enum import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointJwtcaAudFormatEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_type_enum import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsTypeEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_options_upstream_params import (
-        EventStreamCloudEventConnectionCreatedObject1OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_created_object_1_strategy_enum import (
-        EventStreamCloudEventConnectionCreatedObject1StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_2 import EventStreamCloudEventConnectionCreatedObject2
-    from .event_stream_cloud_event_connection_created_object_2_authentication import (
-        EventStreamCloudEventConnectionCreatedObject2Authentication,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_connected_accounts import (
-        EventStreamCloudEventConnectionCreatedObject2ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_metadata import (
-        EventStreamCloudEventConnectionCreatedObject2Metadata,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options import (
-        EventStreamCloudEventConnectionCreatedObject2Options,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options_assertion_decryption_settings import (
-        EventStreamCloudEventConnectionCreatedObject2OptionsAssertionDecryptionSettings,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options_assertion_decryption_settings_algorithm_profile_enum import (
-        EventStreamCloudEventConnectionCreatedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options_digest_algorithm_enum import (
-        EventStreamCloudEventConnectionCreatedObject2OptionsDigestAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options_fields_map import (
-        EventStreamCloudEventConnectionCreatedObject2OptionsFieldsMap,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options_idpinitiated import (
-        EventStreamCloudEventConnectionCreatedObject2OptionsIdpinitiated,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options_idpinitiated_client_protocol_enum import (
-        EventStreamCloudEventConnectionCreatedObject2OptionsIdpinitiatedClientProtocolEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options_protocol_binding_enum import (
-        EventStreamCloudEventConnectionCreatedObject2OptionsProtocolBindingEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionCreatedObject2OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options_signature_algorithm_enum import (
-        EventStreamCloudEventConnectionCreatedObject2OptionsSignatureAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options_subject import (
-        EventStreamCloudEventConnectionCreatedObject2OptionsSubject,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_options_upstream_params import (
-        EventStreamCloudEventConnectionCreatedObject2OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_created_object_2_strategy_enum import (
-        EventStreamCloudEventConnectionCreatedObject2StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_3 import EventStreamCloudEventConnectionCreatedObject3
-    from .event_stream_cloud_event_connection_created_object_3_authentication import (
-        EventStreamCloudEventConnectionCreatedObject3Authentication,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_connected_accounts import (
-        EventStreamCloudEventConnectionCreatedObject3ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_metadata import (
-        EventStreamCloudEventConnectionCreatedObject3Metadata,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_options import (
-        EventStreamCloudEventConnectionCreatedObject3Options,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_options_assertion_decryption_settings import (
-        EventStreamCloudEventConnectionCreatedObject3OptionsAssertionDecryptionSettings,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_options_assertion_decryption_settings_algorithm_profile_enum import (
-        EventStreamCloudEventConnectionCreatedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_options_digest_algorithm_enum import (
-        EventStreamCloudEventConnectionCreatedObject3OptionsDigestAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_options_idpinitiated import (
-        EventStreamCloudEventConnectionCreatedObject3OptionsIdpinitiated,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_options_idpinitiated_client_protocol_enum import (
-        EventStreamCloudEventConnectionCreatedObject3OptionsIdpinitiatedClientProtocolEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_options_protocol_binding_enum import (
-        EventStreamCloudEventConnectionCreatedObject3OptionsProtocolBindingEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionCreatedObject3OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_options_signature_algorithm_enum import (
-        EventStreamCloudEventConnectionCreatedObject3OptionsSignatureAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_options_subject import (
-        EventStreamCloudEventConnectionCreatedObject3OptionsSubject,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_options_upstream_params import (
-        EventStreamCloudEventConnectionCreatedObject3OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_created_object_3_strategy_enum import (
-        EventStreamCloudEventConnectionCreatedObject3StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_4 import EventStreamCloudEventConnectionCreatedObject4
-    from .event_stream_cloud_event_connection_created_object_4_authentication import (
-        EventStreamCloudEventConnectionCreatedObject4Authentication,
-    )
-    from .event_stream_cloud_event_connection_created_object_4_connected_accounts import (
-        EventStreamCloudEventConnectionCreatedObject4ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_created_object_4_metadata import (
-        EventStreamCloudEventConnectionCreatedObject4Metadata,
-    )
-    from .event_stream_cloud_event_connection_created_object_4_options import (
-        EventStreamCloudEventConnectionCreatedObject4Options,
-    )
-    from .event_stream_cloud_event_connection_created_object_4_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionCreatedObject4OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_4_options_should_trust_email_verified_connection_enum import (
-        EventStreamCloudEventConnectionCreatedObject4OptionsShouldTrustEmailVerifiedConnectionEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_4_options_upstream_params import (
-        EventStreamCloudEventConnectionCreatedObject4OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_created_object_4_strategy_enum import (
-        EventStreamCloudEventConnectionCreatedObject4StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_5 import EventStreamCloudEventConnectionCreatedObject5
-    from .event_stream_cloud_event_connection_created_object_5_authentication import (
-        EventStreamCloudEventConnectionCreatedObject5Authentication,
-    )
-    from .event_stream_cloud_event_connection_created_object_5_connected_accounts import (
-        EventStreamCloudEventConnectionCreatedObject5ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_created_object_5_metadata import (
-        EventStreamCloudEventConnectionCreatedObject5Metadata,
-    )
-    from .event_stream_cloud_event_connection_created_object_5_options import (
-        EventStreamCloudEventConnectionCreatedObject5Options,
-    )
-    from .event_stream_cloud_event_connection_created_object_5_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionCreatedObject5OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_5_options_upstream_params import (
-        EventStreamCloudEventConnectionCreatedObject5OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_created_object_5_strategy_enum import (
-        EventStreamCloudEventConnectionCreatedObject5StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_6 import EventStreamCloudEventConnectionCreatedObject6
-    from .event_stream_cloud_event_connection_created_object_6_authentication import (
-        EventStreamCloudEventConnectionCreatedObject6Authentication,
-    )
-    from .event_stream_cloud_event_connection_created_object_6_connected_accounts import (
-        EventStreamCloudEventConnectionCreatedObject6ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_created_object_6_metadata import (
-        EventStreamCloudEventConnectionCreatedObject6Metadata,
-    )
-    from .event_stream_cloud_event_connection_created_object_6_options import (
-        EventStreamCloudEventConnectionCreatedObject6Options,
-    )
-    from .event_stream_cloud_event_connection_created_object_6_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionCreatedObject6OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_created_object_6_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionCreatedObject6OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_6_options_upstream_params import (
-        EventStreamCloudEventConnectionCreatedObject6OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_created_object_6_strategy_enum import (
-        EventStreamCloudEventConnectionCreatedObject6StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_7 import EventStreamCloudEventConnectionCreatedObject7
-    from .event_stream_cloud_event_connection_created_object_7_authentication import (
-        EventStreamCloudEventConnectionCreatedObject7Authentication,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_connected_accounts import (
-        EventStreamCloudEventConnectionCreatedObject7ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_metadata import (
-        EventStreamCloudEventConnectionCreatedObject7Metadata,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_options import (
-        EventStreamCloudEventConnectionCreatedObject7Options,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionCreatedObject7OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_options_identity_api_enum import (
-        EventStreamCloudEventConnectionCreatedObject7OptionsIdentityApiEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionCreatedObject7OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_options_should_trust_email_verified_connection_enum import (
-        EventStreamCloudEventConnectionCreatedObject7OptionsShouldTrustEmailVerifiedConnectionEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_options_tenant_domain_one import (
-        EventStreamCloudEventConnectionCreatedObject7OptionsTenantDomainOne,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_options_upstream_params import (
-        EventStreamCloudEventConnectionCreatedObject7OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_options_userid_attribute_enum import (
-        EventStreamCloudEventConnectionCreatedObject7OptionsUseridAttributeEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_options_waad_protocol_enum import (
-        EventStreamCloudEventConnectionCreatedObject7OptionsWaadProtocolEnum,
-    )
-    from .event_stream_cloud_event_connection_created_object_7_strategy_enum import (
-        EventStreamCloudEventConnectionCreatedObject7StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_created_type_enum import EventStreamCloudEventConnectionCreatedTypeEnum
-    from .event_stream_cloud_event_connection_deleted import EventStreamCloudEventConnectionDeleted
-    from .event_stream_cloud_event_connection_deleted_cloud_event import (
-        EventStreamCloudEventConnectionDeletedCloudEvent,
-    )
-    from .event_stream_cloud_event_connection_deleted_cloud_event_type_enum import (
-        EventStreamCloudEventConnectionDeletedCloudEventTypeEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_data import EventStreamCloudEventConnectionDeletedData
-    from .event_stream_cloud_event_connection_deleted_object import EventStreamCloudEventConnectionDeletedObject
-    from .event_stream_cloud_event_connection_deleted_object_0 import EventStreamCloudEventConnectionDeletedObject0
-    from .event_stream_cloud_event_connection_deleted_object_0_authentication import (
-        EventStreamCloudEventConnectionDeletedObject0Authentication,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_connected_accounts import (
-        EventStreamCloudEventConnectionDeletedObject0ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_metadata import (
-        EventStreamCloudEventConnectionDeletedObject0Metadata,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options import (
-        EventStreamCloudEventConnectionDeletedObject0Options,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_attribute_map import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMap,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_attribute_map_attributes import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMapAttributes,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_attribute_map_mapping_mode_enum import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMapMappingModeEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_connection_settings import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsConnectionSettings,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_connection_settings_pkce_enum import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsConnectionSettingsPkceEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_dpop_signing_alg_enum import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsDpopSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_id_token_signed_response_algs_item_enum import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsIdTokenSignedResponseAlgsItemEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_oidc_metadata import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsOidcMetadata,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_schema_version_enum import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsSchemaVersionEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_token_endpoint_auth_method_enum import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthMethodEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_token_endpoint_auth_signing_alg_enum import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_token_endpoint_jwtca_aud_format_enum import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointJwtcaAudFormatEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_type_enum import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsTypeEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_options_upstream_params import (
-        EventStreamCloudEventConnectionDeletedObject0OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_0_strategy_enum import (
-        EventStreamCloudEventConnectionDeletedObject0StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1 import EventStreamCloudEventConnectionDeletedObject1
-    from .event_stream_cloud_event_connection_deleted_object_1_authentication import (
-        EventStreamCloudEventConnectionDeletedObject1Authentication,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_connected_accounts import (
-        EventStreamCloudEventConnectionDeletedObject1ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_metadata import (
-        EventStreamCloudEventConnectionDeletedObject1Metadata,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options import (
-        EventStreamCloudEventConnectionDeletedObject1Options,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_attribute_map import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMap,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_attribute_map_attributes import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMapAttributes,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_attribute_map_mapping_mode_enum import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMapMappingModeEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_connection_settings import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsConnectionSettings,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_connection_settings_pkce_enum import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsConnectionSettingsPkceEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_dpop_signing_alg_enum import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsDpopSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_id_token_signed_response_algs_item_enum import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsIdTokenSignedResponseAlgsItemEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_oidc_metadata import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsOidcMetadata,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_schema_version_enum import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsSchemaVersionEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_token_endpoint_auth_method_enum import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthMethodEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_token_endpoint_auth_signing_alg_enum import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_token_endpoint_jwtca_aud_format_enum import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointJwtcaAudFormatEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_type_enum import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsTypeEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_options_upstream_params import (
-        EventStreamCloudEventConnectionDeletedObject1OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_1_strategy_enum import (
-        EventStreamCloudEventConnectionDeletedObject1StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2 import EventStreamCloudEventConnectionDeletedObject2
-    from .event_stream_cloud_event_connection_deleted_object_2_authentication import (
-        EventStreamCloudEventConnectionDeletedObject2Authentication,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_connected_accounts import (
-        EventStreamCloudEventConnectionDeletedObject2ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_metadata import (
-        EventStreamCloudEventConnectionDeletedObject2Metadata,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options import (
-        EventStreamCloudEventConnectionDeletedObject2Options,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options_assertion_decryption_settings import (
-        EventStreamCloudEventConnectionDeletedObject2OptionsAssertionDecryptionSettings,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options_assertion_decryption_settings_algorithm_profile_enum import (
-        EventStreamCloudEventConnectionDeletedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options_digest_algorithm_enum import (
-        EventStreamCloudEventConnectionDeletedObject2OptionsDigestAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options_fields_map import (
-        EventStreamCloudEventConnectionDeletedObject2OptionsFieldsMap,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options_idpinitiated import (
-        EventStreamCloudEventConnectionDeletedObject2OptionsIdpinitiated,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options_idpinitiated_client_protocol_enum import (
-        EventStreamCloudEventConnectionDeletedObject2OptionsIdpinitiatedClientProtocolEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options_protocol_binding_enum import (
-        EventStreamCloudEventConnectionDeletedObject2OptionsProtocolBindingEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionDeletedObject2OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options_signature_algorithm_enum import (
-        EventStreamCloudEventConnectionDeletedObject2OptionsSignatureAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options_subject import (
-        EventStreamCloudEventConnectionDeletedObject2OptionsSubject,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_options_upstream_params import (
-        EventStreamCloudEventConnectionDeletedObject2OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_2_strategy_enum import (
-        EventStreamCloudEventConnectionDeletedObject2StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3 import EventStreamCloudEventConnectionDeletedObject3
-    from .event_stream_cloud_event_connection_deleted_object_3_authentication import (
-        EventStreamCloudEventConnectionDeletedObject3Authentication,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_connected_accounts import (
-        EventStreamCloudEventConnectionDeletedObject3ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_metadata import (
-        EventStreamCloudEventConnectionDeletedObject3Metadata,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_options import (
-        EventStreamCloudEventConnectionDeletedObject3Options,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_options_assertion_decryption_settings import (
-        EventStreamCloudEventConnectionDeletedObject3OptionsAssertionDecryptionSettings,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_options_assertion_decryption_settings_algorithm_profile_enum import (
-        EventStreamCloudEventConnectionDeletedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_options_digest_algorithm_enum import (
-        EventStreamCloudEventConnectionDeletedObject3OptionsDigestAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_options_idpinitiated import (
-        EventStreamCloudEventConnectionDeletedObject3OptionsIdpinitiated,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_options_idpinitiated_client_protocol_enum import (
-        EventStreamCloudEventConnectionDeletedObject3OptionsIdpinitiatedClientProtocolEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_options_protocol_binding_enum import (
-        EventStreamCloudEventConnectionDeletedObject3OptionsProtocolBindingEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionDeletedObject3OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_options_signature_algorithm_enum import (
-        EventStreamCloudEventConnectionDeletedObject3OptionsSignatureAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_options_subject import (
-        EventStreamCloudEventConnectionDeletedObject3OptionsSubject,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_options_upstream_params import (
-        EventStreamCloudEventConnectionDeletedObject3OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_3_strategy_enum import (
-        EventStreamCloudEventConnectionDeletedObject3StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_4 import EventStreamCloudEventConnectionDeletedObject4
-    from .event_stream_cloud_event_connection_deleted_object_4_authentication import (
-        EventStreamCloudEventConnectionDeletedObject4Authentication,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_4_connected_accounts import (
-        EventStreamCloudEventConnectionDeletedObject4ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_4_metadata import (
-        EventStreamCloudEventConnectionDeletedObject4Metadata,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_4_options import (
-        EventStreamCloudEventConnectionDeletedObject4Options,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_4_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionDeletedObject4OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_4_options_should_trust_email_verified_connection_enum import (
-        EventStreamCloudEventConnectionDeletedObject4OptionsShouldTrustEmailVerifiedConnectionEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_4_options_upstream_params import (
-        EventStreamCloudEventConnectionDeletedObject4OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_4_strategy_enum import (
-        EventStreamCloudEventConnectionDeletedObject4StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_5 import EventStreamCloudEventConnectionDeletedObject5
-    from .event_stream_cloud_event_connection_deleted_object_5_authentication import (
-        EventStreamCloudEventConnectionDeletedObject5Authentication,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_5_connected_accounts import (
-        EventStreamCloudEventConnectionDeletedObject5ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_5_metadata import (
-        EventStreamCloudEventConnectionDeletedObject5Metadata,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_5_options import (
-        EventStreamCloudEventConnectionDeletedObject5Options,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_5_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionDeletedObject5OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_5_options_upstream_params import (
-        EventStreamCloudEventConnectionDeletedObject5OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_5_strategy_enum import (
-        EventStreamCloudEventConnectionDeletedObject5StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_6 import EventStreamCloudEventConnectionDeletedObject6
-    from .event_stream_cloud_event_connection_deleted_object_6_authentication import (
-        EventStreamCloudEventConnectionDeletedObject6Authentication,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_6_connected_accounts import (
-        EventStreamCloudEventConnectionDeletedObject6ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_6_metadata import (
-        EventStreamCloudEventConnectionDeletedObject6Metadata,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_6_options import (
-        EventStreamCloudEventConnectionDeletedObject6Options,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_6_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionDeletedObject6OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_6_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionDeletedObject6OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_6_options_upstream_params import (
-        EventStreamCloudEventConnectionDeletedObject6OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_6_strategy_enum import (
-        EventStreamCloudEventConnectionDeletedObject6StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7 import EventStreamCloudEventConnectionDeletedObject7
-    from .event_stream_cloud_event_connection_deleted_object_7_authentication import (
-        EventStreamCloudEventConnectionDeletedObject7Authentication,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_connected_accounts import (
-        EventStreamCloudEventConnectionDeletedObject7ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_metadata import (
-        EventStreamCloudEventConnectionDeletedObject7Metadata,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_options import (
-        EventStreamCloudEventConnectionDeletedObject7Options,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionDeletedObject7OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_options_identity_api_enum import (
-        EventStreamCloudEventConnectionDeletedObject7OptionsIdentityApiEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionDeletedObject7OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_options_should_trust_email_verified_connection_enum import (
-        EventStreamCloudEventConnectionDeletedObject7OptionsShouldTrustEmailVerifiedConnectionEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_options_tenant_domain_one import (
-        EventStreamCloudEventConnectionDeletedObject7OptionsTenantDomainOne,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_options_upstream_params import (
-        EventStreamCloudEventConnectionDeletedObject7OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_options_userid_attribute_enum import (
-        EventStreamCloudEventConnectionDeletedObject7OptionsUseridAttributeEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_options_waad_protocol_enum import (
-        EventStreamCloudEventConnectionDeletedObject7OptionsWaadProtocolEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_object_7_strategy_enum import (
-        EventStreamCloudEventConnectionDeletedObject7StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_deleted_type_enum import EventStreamCloudEventConnectionDeletedTypeEnum
-    from .event_stream_cloud_event_connection_updated import EventStreamCloudEventConnectionUpdated
-    from .event_stream_cloud_event_connection_updated_cloud_event import (
-        EventStreamCloudEventConnectionUpdatedCloudEvent,
-    )
-    from .event_stream_cloud_event_connection_updated_cloud_event_type_enum import (
-        EventStreamCloudEventConnectionUpdatedCloudEventTypeEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_data import EventStreamCloudEventConnectionUpdatedData
-    from .event_stream_cloud_event_connection_updated_object import EventStreamCloudEventConnectionUpdatedObject
-    from .event_stream_cloud_event_connection_updated_object_0 import EventStreamCloudEventConnectionUpdatedObject0
-    from .event_stream_cloud_event_connection_updated_object_0_authentication import (
-        EventStreamCloudEventConnectionUpdatedObject0Authentication,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_connected_accounts import (
-        EventStreamCloudEventConnectionUpdatedObject0ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_metadata import (
-        EventStreamCloudEventConnectionUpdatedObject0Metadata,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options import (
-        EventStreamCloudEventConnectionUpdatedObject0Options,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_attribute_map import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMap,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_attribute_map_attributes import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMapAttributes,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_attribute_map_mapping_mode_enum import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMapMappingModeEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_connection_settings import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsConnectionSettings,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_connection_settings_pkce_enum import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsConnectionSettingsPkceEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_dpop_signing_alg_enum import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsDpopSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_id_token_signed_response_algs_item_enum import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsIdTokenSignedResponseAlgsItemEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_oidc_metadata import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsOidcMetadata,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_schema_version_enum import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsSchemaVersionEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_token_endpoint_auth_method_enum import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthMethodEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_token_endpoint_auth_signing_alg_enum import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_token_endpoint_jwtca_aud_format_enum import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointJwtcaAudFormatEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_type_enum import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsTypeEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_options_upstream_params import (
-        EventStreamCloudEventConnectionUpdatedObject0OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_updated_object_0_strategy_enum import (
-        EventStreamCloudEventConnectionUpdatedObject0StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1 import EventStreamCloudEventConnectionUpdatedObject1
-    from .event_stream_cloud_event_connection_updated_object_1_authentication import (
-        EventStreamCloudEventConnectionUpdatedObject1Authentication,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_connected_accounts import (
-        EventStreamCloudEventConnectionUpdatedObject1ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_metadata import (
-        EventStreamCloudEventConnectionUpdatedObject1Metadata,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options import (
-        EventStreamCloudEventConnectionUpdatedObject1Options,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_attribute_map import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMap,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_attribute_map_attributes import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMapAttributes,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_attribute_map_mapping_mode_enum import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMapMappingModeEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_connection_settings import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsConnectionSettings,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_connection_settings_pkce_enum import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsConnectionSettingsPkceEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_dpop_signing_alg_enum import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsDpopSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_id_token_signed_response_algs_item_enum import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsIdTokenSignedResponseAlgsItemEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_oidc_metadata import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsOidcMetadata,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_schema_version_enum import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsSchemaVersionEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_token_endpoint_auth_method_enum import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthMethodEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_token_endpoint_auth_signing_alg_enum import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthSigningAlgEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_token_endpoint_jwtca_aud_format_enum import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointJwtcaAudFormatEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_type_enum import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsTypeEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_options_upstream_params import (
-        EventStreamCloudEventConnectionUpdatedObject1OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_updated_object_1_strategy_enum import (
-        EventStreamCloudEventConnectionUpdatedObject1StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2 import EventStreamCloudEventConnectionUpdatedObject2
-    from .event_stream_cloud_event_connection_updated_object_2_authentication import (
-        EventStreamCloudEventConnectionUpdatedObject2Authentication,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_connected_accounts import (
-        EventStreamCloudEventConnectionUpdatedObject2ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_metadata import (
-        EventStreamCloudEventConnectionUpdatedObject2Metadata,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options import (
-        EventStreamCloudEventConnectionUpdatedObject2Options,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options_assertion_decryption_settings import (
-        EventStreamCloudEventConnectionUpdatedObject2OptionsAssertionDecryptionSettings,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options_assertion_decryption_settings_algorithm_profile_enum import (
-        EventStreamCloudEventConnectionUpdatedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options_digest_algorithm_enum import (
-        EventStreamCloudEventConnectionUpdatedObject2OptionsDigestAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options_fields_map import (
-        EventStreamCloudEventConnectionUpdatedObject2OptionsFieldsMap,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options_idpinitiated import (
-        EventStreamCloudEventConnectionUpdatedObject2OptionsIdpinitiated,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options_idpinitiated_client_protocol_enum import (
-        EventStreamCloudEventConnectionUpdatedObject2OptionsIdpinitiatedClientProtocolEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options_protocol_binding_enum import (
-        EventStreamCloudEventConnectionUpdatedObject2OptionsProtocolBindingEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionUpdatedObject2OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options_signature_algorithm_enum import (
-        EventStreamCloudEventConnectionUpdatedObject2OptionsSignatureAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options_subject import (
-        EventStreamCloudEventConnectionUpdatedObject2OptionsSubject,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_options_upstream_params import (
-        EventStreamCloudEventConnectionUpdatedObject2OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_updated_object_2_strategy_enum import (
-        EventStreamCloudEventConnectionUpdatedObject2StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3 import EventStreamCloudEventConnectionUpdatedObject3
-    from .event_stream_cloud_event_connection_updated_object_3_authentication import (
-        EventStreamCloudEventConnectionUpdatedObject3Authentication,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_connected_accounts import (
-        EventStreamCloudEventConnectionUpdatedObject3ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_metadata import (
-        EventStreamCloudEventConnectionUpdatedObject3Metadata,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_options import (
-        EventStreamCloudEventConnectionUpdatedObject3Options,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_options_assertion_decryption_settings import (
-        EventStreamCloudEventConnectionUpdatedObject3OptionsAssertionDecryptionSettings,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_options_assertion_decryption_settings_algorithm_profile_enum import (
-        EventStreamCloudEventConnectionUpdatedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_options_digest_algorithm_enum import (
-        EventStreamCloudEventConnectionUpdatedObject3OptionsDigestAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_options_idpinitiated import (
-        EventStreamCloudEventConnectionUpdatedObject3OptionsIdpinitiated,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_options_idpinitiated_client_protocol_enum import (
-        EventStreamCloudEventConnectionUpdatedObject3OptionsIdpinitiatedClientProtocolEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_options_protocol_binding_enum import (
-        EventStreamCloudEventConnectionUpdatedObject3OptionsProtocolBindingEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionUpdatedObject3OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_options_signature_algorithm_enum import (
-        EventStreamCloudEventConnectionUpdatedObject3OptionsSignatureAlgorithmEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_options_subject import (
-        EventStreamCloudEventConnectionUpdatedObject3OptionsSubject,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_options_upstream_params import (
-        EventStreamCloudEventConnectionUpdatedObject3OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_updated_object_3_strategy_enum import (
-        EventStreamCloudEventConnectionUpdatedObject3StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_4 import EventStreamCloudEventConnectionUpdatedObject4
-    from .event_stream_cloud_event_connection_updated_object_4_authentication import (
-        EventStreamCloudEventConnectionUpdatedObject4Authentication,
-    )
-    from .event_stream_cloud_event_connection_updated_object_4_connected_accounts import (
-        EventStreamCloudEventConnectionUpdatedObject4ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_updated_object_4_metadata import (
-        EventStreamCloudEventConnectionUpdatedObject4Metadata,
-    )
-    from .event_stream_cloud_event_connection_updated_object_4_options import (
-        EventStreamCloudEventConnectionUpdatedObject4Options,
-    )
-    from .event_stream_cloud_event_connection_updated_object_4_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionUpdatedObject4OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_4_options_should_trust_email_verified_connection_enum import (
-        EventStreamCloudEventConnectionUpdatedObject4OptionsShouldTrustEmailVerifiedConnectionEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_4_options_upstream_params import (
-        EventStreamCloudEventConnectionUpdatedObject4OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_updated_object_4_strategy_enum import (
-        EventStreamCloudEventConnectionUpdatedObject4StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_5 import EventStreamCloudEventConnectionUpdatedObject5
-    from .event_stream_cloud_event_connection_updated_object_5_authentication import (
-        EventStreamCloudEventConnectionUpdatedObject5Authentication,
-    )
-    from .event_stream_cloud_event_connection_updated_object_5_connected_accounts import (
-        EventStreamCloudEventConnectionUpdatedObject5ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_updated_object_5_metadata import (
-        EventStreamCloudEventConnectionUpdatedObject5Metadata,
-    )
-    from .event_stream_cloud_event_connection_updated_object_5_options import (
-        EventStreamCloudEventConnectionUpdatedObject5Options,
-    )
-    from .event_stream_cloud_event_connection_updated_object_5_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionUpdatedObject5OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_5_options_upstream_params import (
-        EventStreamCloudEventConnectionUpdatedObject5OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_updated_object_5_strategy_enum import (
-        EventStreamCloudEventConnectionUpdatedObject5StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_6 import EventStreamCloudEventConnectionUpdatedObject6
-    from .event_stream_cloud_event_connection_updated_object_6_authentication import (
-        EventStreamCloudEventConnectionUpdatedObject6Authentication,
-    )
-    from .event_stream_cloud_event_connection_updated_object_6_connected_accounts import (
-        EventStreamCloudEventConnectionUpdatedObject6ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_updated_object_6_metadata import (
-        EventStreamCloudEventConnectionUpdatedObject6Metadata,
-    )
-    from .event_stream_cloud_event_connection_updated_object_6_options import (
-        EventStreamCloudEventConnectionUpdatedObject6Options,
-    )
-    from .event_stream_cloud_event_connection_updated_object_6_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionUpdatedObject6OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_updated_object_6_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionUpdatedObject6OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_6_options_upstream_params import (
-        EventStreamCloudEventConnectionUpdatedObject6OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_updated_object_6_strategy_enum import (
-        EventStreamCloudEventConnectionUpdatedObject6StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7 import EventStreamCloudEventConnectionUpdatedObject7
-    from .event_stream_cloud_event_connection_updated_object_7_authentication import (
-        EventStreamCloudEventConnectionUpdatedObject7Authentication,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_connected_accounts import (
-        EventStreamCloudEventConnectionUpdatedObject7ConnectedAccounts,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_metadata import (
-        EventStreamCloudEventConnectionUpdatedObject7Metadata,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_options import (
-        EventStreamCloudEventConnectionUpdatedObject7Options,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_options_federated_connections_access_tokens import (
-        EventStreamCloudEventConnectionUpdatedObject7OptionsFederatedConnectionsAccessTokens,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_options_identity_api_enum import (
-        EventStreamCloudEventConnectionUpdatedObject7OptionsIdentityApiEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_options_set_user_root_attributes_enum import (
-        EventStreamCloudEventConnectionUpdatedObject7OptionsSetUserRootAttributesEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_options_should_trust_email_verified_connection_enum import (
-        EventStreamCloudEventConnectionUpdatedObject7OptionsShouldTrustEmailVerifiedConnectionEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_options_tenant_domain_one import (
-        EventStreamCloudEventConnectionUpdatedObject7OptionsTenantDomainOne,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_options_upstream_params import (
-        EventStreamCloudEventConnectionUpdatedObject7OptionsUpstreamParams,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_options_userid_attribute_enum import (
-        EventStreamCloudEventConnectionUpdatedObject7OptionsUseridAttributeEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_options_waad_protocol_enum import (
-        EventStreamCloudEventConnectionUpdatedObject7OptionsWaadProtocolEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_object_7_strategy_enum import (
-        EventStreamCloudEventConnectionUpdatedObject7StrategyEnum,
-    )
-    from .event_stream_cloud_event_connection_updated_type_enum import EventStreamCloudEventConnectionUpdatedTypeEnum
     from .event_stream_cloud_event_context import EventStreamCloudEventContext
     from .event_stream_cloud_event_context_client import EventStreamCloudEventContextClient
     from .event_stream_cloud_event_context_client_metadata import EventStreamCloudEventContextClientMetadata
@@ -2699,7 +1630,6 @@ if typing.TYPE_CHECKING:
     )
     from .event_stream_cloud_event_org_updated_object_metadata import EventStreamCloudEventOrgUpdatedObjectMetadata
     from .event_stream_cloud_event_org_updated_type_enum import EventStreamCloudEventOrgUpdatedTypeEnum
-    from .event_stream_cloud_event_spec_version_enum import EventStreamCloudEventSpecVersionEnum
     from .event_stream_cloud_event_user_created import EventStreamCloudEventUserCreated
     from .event_stream_cloud_event_user_created_cloud_event import EventStreamCloudEventUserCreatedCloudEvent
     from .event_stream_cloud_event_user_created_cloud_event_type_enum import (
@@ -2993,9 +1923,6 @@ if typing.TYPE_CHECKING:
     from .event_stream_subscribe_events_event_type_param import EventStreamSubscribeEventsEventTypeParam
     from .event_stream_subscribe_events_response_content import (
         EventStreamSubscribeEventsResponseContent,
-        EventStreamSubscribeEventsResponseContent_ConnectionCreated,
-        EventStreamSubscribeEventsResponseContent_ConnectionDeleted,
-        EventStreamSubscribeEventsResponseContent_ConnectionUpdated,
         EventStreamSubscribeEventsResponseContent_Error,
         EventStreamSubscribeEventsResponseContent_GroupCreated,
         EventStreamSubscribeEventsResponseContent_GroupDeleted,
@@ -3037,10 +1964,7 @@ if typing.TYPE_CHECKING:
     from .express_configuration import ExpressConfiguration
     from .express_configuration_or_null import ExpressConfigurationOrNull
     from .extensibility_email_provider_credentials import ExtensibilityEmailProviderCredentials
-    from .fed_cm_login import FedCmLogin
-    from .fed_cm_login_google import FedCmLoginGoogle
-    from .fed_cm_login_google_patch import FedCmLoginGooglePatch
-    from .fed_cm_login_patch import FedCmLoginPatch
+    from .federated_connection_token_set import FederatedConnectionTokenSet
     from .flow_action import FlowAction
     from .flow_action_activecampaign import FlowActionActivecampaign
     from .flow_action_activecampaign_list_contacts import FlowActionActivecampaignListContacts
@@ -3643,7 +2567,6 @@ if typing.TYPE_CHECKING:
     from .get_connection_enabled_clients_response_content import GetConnectionEnabledClientsResponseContent
     from .get_connection_profile_response_content import GetConnectionProfileResponseContent
     from .get_connection_profile_template_response_content import GetConnectionProfileTemplateResponseContent
-    from .get_connection_response_content import GetConnectionResponseContent
     from .get_custom_domain_response_content import GetCustomDomainResponseContent
     from .get_custom_signing_keys_response_content import GetCustomSigningKeysResponseContent
     from .get_custom_texts_by_language_response_content import GetCustomTextsByLanguageResponseContent
@@ -3708,9 +2631,7 @@ if typing.TYPE_CHECKING:
     from .get_organization_invitation_response_content import GetOrganizationInvitationResponseContent
     from .get_organization_response_content import GetOrganizationResponseContent
     from .get_partials_response_content import GetPartialsResponseContent
-    from .get_phone_provider_protection_response_content import GetPhoneProviderProtectionResponseContent
     from .get_phone_template_response_content import GetPhoneTemplateResponseContent
-    from .get_rate_limit_policy_response_content import GetRateLimitPolicyResponseContent
     from .get_refresh_token_response_content import GetRefreshTokenResponseContent
     from .get_refresh_tokens_paginated_response_content import GetRefreshTokensPaginatedResponseContent
     from .get_resource_server_response_content import GetResourceServerResponseContent
@@ -3770,6 +2691,8 @@ if typing.TYPE_CHECKING:
     from .integration_required_param_option import IntegrationRequiredParamOption
     from .integration_required_param_type_enum import IntegrationRequiredParamTypeEnum
     from .integration_sem_ver import IntegrationSemVer
+    from .internal_server_error_body import InternalServerErrorBody
+    from .internal_server_error_body_error import InternalServerErrorBodyError
     from .job_file_format_enum import JobFileFormatEnum
     from .linked_client_configuration import LinkedClientConfiguration
     from .list_action_bindings_paginated_response_content import ListActionBindingsPaginatedResponseContent
@@ -3804,7 +2727,6 @@ if typing.TYPE_CHECKING:
         ListFlowsVaultConnectionsOffsetPaginatedResponseContent,
     )
     from .list_forms_offset_paginated_response_content import ListFormsOffsetPaginatedResponseContent
-    from .list_group_roles_response_content import ListGroupRolesResponseContent
     from .list_groups_paginated_response_content import ListGroupsPaginatedResponseContent
     from .list_guardian_policies_response_content import ListGuardianPoliciesResponseContent
     from .list_hooks_offset_paginated_response_content import ListHooksOffsetPaginatedResponseContent
@@ -3820,28 +2742,17 @@ if typing.TYPE_CHECKING:
         ListOrganizationConnectionsOffsetPaginatedResponseContent,
     )
     from .list_organization_discovery_domains_response_content import ListOrganizationDiscoveryDomainsResponseContent
-    from .list_organization_group_roles_response_content import ListOrganizationGroupRolesResponseContent
-    from .list_organization_groups_response_content import ListOrganizationGroupsResponseContent
     from .list_organization_invitations_offset_paginated_response_content import (
         ListOrganizationInvitationsOffsetPaginatedResponseContent,
-    )
-    from .list_organization_member_effective_roles_response_content import (
-        ListOrganizationMemberEffectiveRolesResponseContent,
-    )
-    from .list_organization_member_role_source_groups_response_content import (
-        ListOrganizationMemberRoleSourceGroupsResponseContent,
     )
     from .list_organization_member_roles_offset_paginated_response_content import (
         ListOrganizationMemberRolesOffsetPaginatedResponseContent,
     )
     from .list_organization_members_paginated_response_content import ListOrganizationMembersPaginatedResponseContent
-    from .list_organization_role_members_response_content import ListOrganizationRoleMembersResponseContent
     from .list_organizations_paginated_response_content import ListOrganizationsPaginatedResponseContent
     from .list_phone_templates_response_content import ListPhoneTemplatesResponseContent
-    from .list_rate_limit_policies_paginated_response_content import ListRateLimitPoliciesPaginatedResponseContent
     from .list_refresh_tokens_paginated_response_content import ListRefreshTokensPaginatedResponseContent
     from .list_resource_server_offset_paginated_response_content import ListResourceServerOffsetPaginatedResponseContent
-    from .list_role_groups_response_content import ListRoleGroupsResponseContent
     from .list_role_permissions_offset_paginated_response_content import (
         ListRolePermissionsOffsetPaginatedResponseContent,
     )
@@ -3863,11 +2774,6 @@ if typing.TYPE_CHECKING:
     from .list_user_blocks_by_identifier_response_content import ListUserBlocksByIdentifierResponseContent
     from .list_user_blocks_response_content import ListUserBlocksResponseContent
     from .list_user_connected_accounts_response_content import ListUserConnectedAccountsResponseContent
-    from .list_user_effective_permission_role_sources_response_content import (
-        ListUserEffectivePermissionRoleSourcesResponseContent,
-    )
-    from .list_user_effective_permissions_response_content import ListUserEffectivePermissionsResponseContent
-    from .list_user_effective_roles_response_content import ListUserEffectiveRolesResponseContent
     from .list_user_grants_offset_paginated_response_content import ListUserGrantsOffsetPaginatedResponseContent
     from .list_user_organizations_offset_paginated_response_content import (
         ListUserOrganizationsOffsetPaginatedResponseContent,
@@ -3875,7 +2781,6 @@ if typing.TYPE_CHECKING:
     from .list_user_permissions_offset_paginated_response_content import (
         ListUserPermissionsOffsetPaginatedResponseContent,
     )
-    from .list_user_role_source_groups_response_content import ListUserRoleSourceGroupsResponseContent
     from .list_user_roles_offset_paginated_response_content import ListUserRolesOffsetPaginatedResponseContent
     from .list_user_sessions_paginated_response_content import ListUserSessionsPaginatedResponseContent
     from .list_users_offset_paginated_response_content import ListUsersOffsetPaginatedResponseContent
@@ -3935,12 +2840,8 @@ if typing.TYPE_CHECKING:
     from .mfa_policy_enum import MfaPolicyEnum
     from .native_social_login import NativeSocialLogin
     from .native_social_login_apple import NativeSocialLoginApple
-    from .native_social_login_apple_patch import NativeSocialLoginApplePatch
     from .native_social_login_facebook import NativeSocialLoginFacebook
-    from .native_social_login_facebook_patch import NativeSocialLoginFacebookPatch
     from .native_social_login_google import NativeSocialLoginGoogle
-    from .native_social_login_google_patch import NativeSocialLoginGooglePatch
-    from .native_social_login_patch import NativeSocialLoginPatch
     from .network_acl_action import NetworkAclAction
     from .network_acl_action_allow_enum import NetworkAclActionAllowEnum
     from .network_acl_action_block_enum import NetworkAclActionBlockEnum
@@ -3973,11 +2874,8 @@ if typing.TYPE_CHECKING:
     from .organization_invitation_invitee import OrganizationInvitationInvitee
     from .organization_invitation_inviter import OrganizationInvitationInviter
     from .organization_member import OrganizationMember
-    from .organization_member_effective_role import OrganizationMemberEffectiveRole
-    from .organization_member_effective_role_source import OrganizationMemberEffectiveRoleSource
     from .organization_member_role import OrganizationMemberRole
     from .organization_metadata import OrganizationMetadata
-    from .organization_third_party_client_access_enum import OrganizationThirdPartyClientAccessEnum
     from .organization_usage_enum import OrganizationUsageEnum
     from .partial_groups_enum import PartialGroupsEnum
     from .partial_phone_template_content import PartialPhoneTemplateContent
@@ -3988,37 +2886,15 @@ if typing.TYPE_CHECKING:
     from .password_max_length_exceeded_policy_enum import PasswordMaxLengthExceededPolicyEnum
     from .password_sequential_characters_policy_enum import PasswordSequentialCharactersPolicyEnum
     from .patch_client_credential_response_content import PatchClientCredentialResponseContent
-    from .patch_phone_provider_protection_response_content import PatchPhoneProviderProtectionResponseContent
-    from .patch_rate_limit_policy_configuration_request_content import PatchRateLimitPolicyConfigurationRequestContent
-    from .patch_rate_limit_policy_configuration_request_content_action import (
-        PatchRateLimitPolicyConfigurationRequestContentAction,
-    )
-    from .patch_rate_limit_policy_configuration_request_content_action_action import (
-        PatchRateLimitPolicyConfigurationRequestContentActionAction,
-    )
-    from .patch_rate_limit_policy_configuration_request_content_one import (
-        PatchRateLimitPolicyConfigurationRequestContentOne,
-    )
-    from .patch_rate_limit_policy_configuration_request_content_one_action import (
-        PatchRateLimitPolicyConfigurationRequestContentOneAction,
-    )
-    from .patch_rate_limit_policy_configuration_request_content_zero import (
-        PatchRateLimitPolicyConfigurationRequestContentZero,
-    )
-    from .patch_rate_limit_policy_configuration_request_content_zero_action import (
-        PatchRateLimitPolicyConfigurationRequestContentZeroAction,
-    )
     from .patch_supplemental_signals_response_content import PatchSupplementalSignalsResponseContent
     from .permission_request_payload import PermissionRequestPayload
     from .permissions_response_payload import PermissionsResponsePayload
     from .phone_attribute import PhoneAttribute
-    from .phone_attribute_identifier import PhoneAttributeIdentifier
     from .phone_provider_channel_enum import PhoneProviderChannelEnum
     from .phone_provider_configuration import PhoneProviderConfiguration
     from .phone_provider_credentials import PhoneProviderCredentials
     from .phone_provider_delivery_method_enum import PhoneProviderDeliveryMethodEnum
     from .phone_provider_name_enum import PhoneProviderNameEnum
-    from .phone_provider_protection_backoff_strategy_enum import PhoneProviderProtectionBackoffStrategyEnum
     from .phone_provider_schema_masked import PhoneProviderSchemaMasked
     from .phone_template import PhoneTemplate
     from .phone_template_body import PhoneTemplateBody
@@ -4036,16 +2912,6 @@ if typing.TYPE_CHECKING:
     from .public_key_credential import PublicKeyCredential
     from .public_key_credential_algorithm_enum import PublicKeyCredentialAlgorithmEnum
     from .public_key_credential_type_enum import PublicKeyCredentialTypeEnum
-    from .rate_limit_policy import RateLimitPolicy
-    from .rate_limit_policy_configuration import RateLimitPolicyConfiguration
-    from .rate_limit_policy_configuration_action import RateLimitPolicyConfigurationAction
-    from .rate_limit_policy_configuration_action_action import RateLimitPolicyConfigurationActionAction
-    from .rate_limit_policy_configuration_one import RateLimitPolicyConfigurationOne
-    from .rate_limit_policy_configuration_one_action import RateLimitPolicyConfigurationOneAction
-    from .rate_limit_policy_configuration_zero import RateLimitPolicyConfigurationZero
-    from .rate_limit_policy_configuration_zero_action import RateLimitPolicyConfigurationZeroAction
-    from .rate_limit_policy_consumer_enum import RateLimitPolicyConsumerEnum
-    from .rate_limit_policy_resource_enum import RateLimitPolicyResourceEnum
     from .refresh_token_date import RefreshTokenDate
     from .refresh_token_date_object import RefreshTokenDateObject
     from .refresh_token_device import RefreshTokenDevice
@@ -4084,7 +2950,6 @@ if typing.TYPE_CHECKING:
     from .resource_server_verification_key_pem_certificate import ResourceServerVerificationKeyPemCertificate
     from .revoked_signing_keys_response_content import RevokedSigningKeysResponseContent
     from .role import Role
-    from .role_member import RoleMember
     from .role_user import RoleUser
     from .rollback_action_module_response_content import RollbackActionModuleResponseContent
     from .rotate_client_secret_response_content import RotateClientSecretResponseContent
@@ -4200,10 +3065,6 @@ if typing.TYPE_CHECKING:
     from .synchronize_groups_enum import SynchronizeGroupsEnum
     from .synchronized_group_payload import SynchronizedGroupPayload
     from .tenant_oidc_logout_settings import TenantOidcLogoutSettings
-    from .tenant_settings_country_codes import TenantSettingsCountryCodes
-    from .tenant_settings_country_codes_mode import TenantSettingsCountryCodesMode
-    from .tenant_settings_country_codes_mode_response import TenantSettingsCountryCodesModeResponse
-    from .tenant_settings_country_codes_response import TenantSettingsCountryCodesResponse
     from .tenant_settings_device_flow import TenantSettingsDeviceFlow
     from .tenant_settings_device_flow_charset import TenantSettingsDeviceFlowCharset
     from .tenant_settings_dynamic_client_registration_security_mode import (
@@ -4213,7 +3074,6 @@ if typing.TYPE_CHECKING:
     from .tenant_settings_flags import TenantSettingsFlags
     from .tenant_settings_guardian_page import TenantSettingsGuardianPage
     from .tenant_settings_mtls import TenantSettingsMtls
-    from .tenant_settings_nullable_security_headers import TenantSettingsNullableSecurityHeaders
     from .tenant_settings_password_page import TenantSettingsPasswordPage
     from .tenant_settings_resource_parameter_profile import TenantSettingsResourceParameterProfile
     from .tenant_settings_sessions import TenantSettingsSessions
@@ -4228,12 +3088,8 @@ if typing.TYPE_CHECKING:
     from .token_quota import TokenQuota
     from .token_quota_client_credentials import TokenQuotaClientCredentials
     from .token_quota_configuration import TokenQuotaConfiguration
-    from .token_vault_privileged_access_grant import TokenVaultPrivilegedAccessGrant
-    from .token_vault_privileged_access_ip_allowlist_entry import TokenVaultPrivilegedAccessIpAllowlistEntry
     from .too_many_requests_error_body import TooManyRequestsErrorBody
     from .too_many_requests_error_body_error import TooManyRequestsErrorBodyError
-    from .too_many_requests_schema import TooManyRequestsSchema
-    from .too_many_requests_schema_error import TooManyRequestsSchemaError
     from .twilio_provider_configuration import TwilioProviderConfiguration
     from .twilio_provider_credentials import TwilioProviderCredentials
     from .twilio_provider_delivery_method_enum import TwilioProviderDeliveryMethodEnum
@@ -4248,7 +3104,12 @@ if typing.TYPE_CHECKING:
     from .update_bot_detection_settings_response_content import UpdateBotDetectionSettingsResponseContent
     from .update_branding_colors import UpdateBrandingColors
     from .update_branding_font import UpdateBrandingFont
+    from .update_branding_identifiers import UpdateBrandingIdentifiers
+    from .update_branding_login_display_enum import UpdateBrandingLoginDisplayEnum
     from .update_branding_page_background import UpdateBrandingPageBackground
+    from .update_branding_phone_display import UpdateBrandingPhoneDisplay
+    from .update_branding_phone_formatting_enum import UpdateBrandingPhoneFormattingEnum
+    from .update_branding_phone_masking_enum import UpdateBrandingPhoneMaskingEnum
     from .update_branding_phone_provider_response_content import UpdateBrandingPhoneProviderResponseContent
     from .update_branding_response_content import UpdateBrandingResponseContent
     from .update_branding_theme_response_content import UpdateBrandingThemeResponseContent
@@ -4258,8 +3119,8 @@ if typing.TYPE_CHECKING:
     from .update_brute_force_settings_response_content import UpdateBruteForceSettingsResponseContent
     from .update_client_grant_response_content import UpdateClientGrantResponseContent
     from .update_client_response_content import UpdateClientResponseContent
-    from .update_connection_options import UpdateConnectionOptions
     from .update_connection_profile_response_content import UpdateConnectionProfileResponseContent
+    from .update_connection_request_content import UpdateConnectionRequestContent
     from .update_connection_request_content_ad import UpdateConnectionRequestContentAd
     from .update_connection_request_content_adfs import UpdateConnectionRequestContentAdfs
     from .update_connection_request_content_amazon import UpdateConnectionRequestContentAmazon
@@ -4317,7 +3178,6 @@ if typing.TYPE_CHECKING:
     from .update_connection_request_content_wordpress import UpdateConnectionRequestContentWordpress
     from .update_connection_request_content_yahoo import UpdateConnectionRequestContentYahoo
     from .update_connection_request_content_yandex import UpdateConnectionRequestContentYandex
-    from .update_connection_response_content import UpdateConnectionResponseContent
     from .update_custom_domain_response_content import UpdateCustomDomainResponseContent
     from .update_default_canonical_domain_response_content import UpdateDefaultCanonicalDomainResponseContent
     from .update_default_custom_domain_response_content import UpdateDefaultCustomDomainResponseContent
@@ -4355,7 +3215,6 @@ if typing.TYPE_CHECKING:
     from .update_organization_discovery_domain_response_content import UpdateOrganizationDiscoveryDomainResponseContent
     from .update_organization_response_content import UpdateOrganizationResponseContent
     from .update_phone_template_response_content import UpdatePhoneTemplateResponseContent
-    from .update_rate_limit_policy_response_content import UpdateRateLimitPolicyResponseContent
     from .update_refresh_token_response_content import UpdateRefreshTokenResponseContent
     from .update_resource_server_response_content import UpdateResourceServerResponseContent
     from .update_risk_assessments_settings_new_device_response_content import (
@@ -4412,12 +3271,7 @@ if typing.TYPE_CHECKING:
     from .user_authentication_method_properties import UserAuthenticationMethodProperties
     from .user_authentication_method_properties_enum import UserAuthenticationMethodPropertiesEnum
     from .user_block_identifier import UserBlockIdentifier
-    from .user_effective_permission_response_content import UserEffectivePermissionResponseContent
-    from .user_effective_permission_role_source_enum import UserEffectivePermissionRoleSourceEnum
-    from .user_effective_permission_role_source_response_content import UserEffectivePermissionRoleSourceResponseContent
-    from .user_effective_permission_source_enum import UserEffectivePermissionSourceEnum
-    from .user_effective_role import UserEffectiveRole
-    from .user_effective_role_source import UserEffectiveRoleSource
+    from .user_date_schema import UserDateSchema
     from .user_enrollment_auth_method_enum import UserEnrollmentAuthMethodEnum
     from .user_enrollment_status_enum import UserEnrollmentStatusEnum
     from .user_grant import UserGrant
@@ -4435,7 +3289,6 @@ if typing.TYPE_CHECKING:
     from .user_response_schema import UserResponseSchema
     from .username_allowed_types import UsernameAllowedTypes
     from .username_attribute import UsernameAttribute
-    from .username_attribute_identifier import UsernameAttributeIdentifier
     from .username_validation import UsernameValidation
     from .users_enrollment import UsersEnrollment
     from .verifiable_credential_template_response import VerifiableCredentialTemplateResponse
@@ -4444,8 +3297,6 @@ if typing.TYPE_CHECKING:
     from .verify_email_ticket_response_content import VerifyEmailTicketResponseContent
     from .x_509_certificate_credential import X509CertificateCredential
     from .x_509_certificate_credential_type_enum import X509CertificateCredentialTypeEnum
-    from .xss_protection_config import XssProtectionConfig
-    from .xss_protection_mode import XssProtectionMode
 _dynamic_imports: typing.Dict[str, str] = {
     "Action": ".action",
     "ActionBase": ".action_base",
@@ -4521,6 +3372,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AttackProtectionUpdateCaptchaRecaptchaV2": ".attack_protection_update_captcha_recaptcha_v_2",
     "AuthenticationMethodTypeEnum": ".authentication_method_type_enum",
     "AuthenticationTypeEnum": ".authentication_type_enum",
+    "BadRequestErrorBody": ".bad_request_error_body",
+    "BadRequestErrorBodyError": ".bad_request_error_body_error",
     "BadRequestSchema": ".bad_request_schema",
     "BadRequestSchemaError": ".bad_request_schema_error",
     "BotDetectionAllowlist": ".bot_detection_allowlist",
@@ -4536,7 +3389,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BotDetectionMonitoringModeEnabled": ".bot_detection_monitoring_mode_enabled",
     "BrandingColors": ".branding_colors",
     "BrandingFont": ".branding_font",
+    "BrandingIdentifiers": ".branding_identifiers",
+    "BrandingLoginDisplayEnum": ".branding_login_display_enum",
     "BrandingPageBackground": ".branding_page_background",
+    "BrandingPhoneDisplay": ".branding_phone_display",
+    "BrandingPhoneFormattingEnum": ".branding_phone_formatting_enum",
+    "BrandingPhoneMaskingEnum": ".branding_phone_masking_enum",
     "BrandingThemeBorders": ".branding_theme_borders",
     "BrandingThemeBordersButtonsStyleEnum": ".branding_theme_borders_buttons_style_enum",
     "BrandingThemeBordersInputsStyleEnum": ".branding_theme_borders_inputs_style_enum",
@@ -4679,8 +3537,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ClientTokenExchangeConfiguration": ".client_token_exchange_configuration",
     "ClientTokenExchangeConfigurationOrNull": ".client_token_exchange_configuration_or_null",
     "ClientTokenExchangeTypeEnum": ".client_token_exchange_type_enum",
-    "ClientTokenVaultPrivilegedAccessWithCredentialId": ".client_token_vault_privileged_access_with_credential_id",
-    "ClientTokenVaultPrivilegedAccessWithPublicKey": ".client_token_vault_privileged_access_with_public_key",
+    "ConflictSchema": ".conflict_schema",
+    "ConflictSchemaError": ".conflict_schema_error",
     "ConnectedAccount": ".connected_account",
     "ConnectedAccountAccessTypeEnum": ".connected_account_access_type_enum",
     "ConnectionAccessTokenUrloAuth1": ".connection_access_token_urlo_auth_1",
@@ -4700,6 +3558,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionAppDomainAzureAd": ".connection_app_domain_azure_ad",
     "ConnectionAssertionDecryptionAlgorithmProfileEnum": ".connection_assertion_decryption_algorithm_profile_enum",
     "ConnectionAssertionDecryptionSettings": ".connection_assertion_decryption_settings",
+    "ConnectionAttributeIdentifierActive": ".connection_attribute_identifier_active",
     "ConnectionAttributeMapAttributes": ".connection_attribute_map_attributes",
     "ConnectionAttributeMapOidc": ".connection_attribute_map_oidc",
     "ConnectionAttributeMapOkta": ".connection_attribute_map_okta",
@@ -4783,6 +3642,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionDomainOkta": ".connection_domain_okta",
     "ConnectionDpopSigningAlgEnum": ".connection_dpop_signing_alg_enum",
     "ConnectionDpopSigningAlgValuesSupported": ".connection_dpop_signing_alg_values_supported",
+    "ConnectionEmailAttributeIdentifier": ".connection_email_attribute_identifier",
     "ConnectionEmailBodyEmail": ".connection_email_body_email",
     "ConnectionEmailEmail": ".connection_email_email",
     "ConnectionEmailEmailSyntax": ".connection_email_email_syntax",
@@ -4806,10 +3666,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionExtIsSuspended": ".connection_ext_is_suspended",
     "ConnectionExtIsSuspendedGoogleApps": ".connection_ext_is_suspended_google_apps",
     "ConnectionExtProfile": ".connection_ext_profile",
+    "ConnectionFederatedConnectionsAccessTokens": ".connection_federated_connections_access_tokens",
     "ConnectionFieldsMap": ".connection_fields_map",
     "ConnectionFieldsMapSaml": ".connection_fields_map_saml",
     "ConnectionFieldsMapSamlValue": ".connection_fields_map_saml_value",
-    "ConnectionForList": ".connection_for_list",
     "ConnectionForOrganization": ".connection_for_organization",
     "ConnectionForwardReqInfoSms": ".connection_forward_req_info_sms",
     "ConnectionFreeformScopesAmazon": ".connection_freeform_scopes_amazon",
@@ -4819,7 +3679,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionFreeformScopesSalesforce": ".connection_freeform_scopes_salesforce",
     "ConnectionFreeformScopesWindowsLive": ".connection_freeform_scopes_windows_live",
     "ConnectionFromSms": ".connection_from_sms",
-    "ConnectionGatewayAuthentication": ".connection_gateway_authentication",
     "ConnectionGatewayAuthenticationAudienceSms": ".connection_gateway_authentication_audience_sms",
     "ConnectionGatewayAuthenticationMethodSms": ".connection_gateway_authentication_method_sms",
     "ConnectionGatewayAuthenticationSms": ".connection_gateway_authentication_sms",
@@ -4841,7 +3700,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionId": ".connection_id",
     "ConnectionIdTokenEncryptionAlgValuesSupported": ".connection_id_token_encryption_alg_values_supported",
     "ConnectionIdTokenEncryptionEncValuesSupported": ".connection_id_token_encryption_enc_values_supported",
-    "ConnectionIdTokenSessionExpirySupported": ".connection_id_token_session_expiry_supported",
     "ConnectionIdTokenSignedResponseAlgEnum": ".connection_id_token_signed_response_alg_enum",
     "ConnectionIdTokenSignedResponseAlgs": ".connection_id_token_signed_response_algs",
     "ConnectionIdTokenSigningAlgValuesSupported": ".connection_id_token_signing_alg_values_supported",
@@ -4849,7 +3707,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionIdentifierPrecedenceEnum": ".connection_identifier_precedence_enum",
     "ConnectionIdentityApiAzureAd": ".connection_identity_api_azure_ad",
     "ConnectionIdentityApiEnumAzureAd": ".connection_identity_api_enum_azure_ad",
-    "ConnectionIdentityProviderEnum": ".connection_identity_provider_enum",
     "ConnectionImportMode": ".connection_import_mode",
     "ConnectionIpsAd": ".connection_ips_ad",
     "ConnectionIsDomainConnection": ".connection_is_domain_connection",
@@ -4871,7 +3728,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionNonPersistentAttrs": ".connection_non_persistent_attrs",
     "ConnectionOpPolicyUri": ".connection_op_policy_uri",
     "ConnectionOpTosUri": ".connection_op_tos_uri",
-    "ConnectionOptions": ".connection_options",
     "ConnectionOptionsAd": ".connection_options_ad",
     "ConnectionOptionsAdfs": ".connection_options_adfs",
     "ConnectionOptionsAmazon": ".connection_options_amazon",
@@ -4955,6 +3811,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionPasswordOptionsHistory": ".connection_password_options_history",
     "ConnectionPasswordOptionsProfileData": ".connection_password_options_profile_data",
     "ConnectionPasswordPolicyEnum": ".connection_password_policy_enum",
+    "ConnectionPhoneAttributeIdentifier": ".connection_phone_attribute_identifier",
     "ConnectionPhoneOtpAuthenticationMethod": ".connection_phone_otp_authentication_method",
     "ConnectionPingFederateBaseUrl": ".connection_ping_federate_base_url",
     "ConnectionPingFederateBaseUrlPingFederate": ".connection_ping_federate_base_url_ping_federate",
@@ -4973,7 +3830,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionProfileStrategyOverridesEnabledFeatures": ".connection_profile_strategy_overrides_enabled_features",
     "ConnectionProfileTemplate": ".connection_profile_template",
     "ConnectionProfileTemplateItem": ".connection_profile_template_item",
-    "ConnectionPropertiesOptions": ".connection_properties_options",
     "ConnectionProtocolBindingEnumSaml": ".connection_protocol_binding_enum_saml",
     "ConnectionProtocolBindingSaml": ".connection_protocol_binding_saml",
     "ConnectionProviderEnumSms": ".connection_provider_enum_sms",
@@ -4994,116 +3850,117 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionRequireRequestUriRegistration": ".connection_require_request_uri_registration",
     "ConnectionRequiresUsername": ".connection_requires_username",
     "ConnectionResponseCommon": ".connection_response_common",
+    "ConnectionResponseContent": ".connection_response_content",
     "ConnectionResponseContentAd": ".connection_response_content_ad",
-    "ConnectionResponseContentAdStrategy": ".connection_response_content_ad_strategy",
     "ConnectionResponseContentAdfs": ".connection_response_content_adfs",
-    "ConnectionResponseContentAdfsStrategy": ".connection_response_content_adfs_strategy",
     "ConnectionResponseContentAmazon": ".connection_response_content_amazon",
-    "ConnectionResponseContentAmazonStrategy": ".connection_response_content_amazon_strategy",
     "ConnectionResponseContentApple": ".connection_response_content_apple",
-    "ConnectionResponseContentAppleStrategy": ".connection_response_content_apple_strategy",
     "ConnectionResponseContentAuth0": ".connection_response_content_auth_0",
     "ConnectionResponseContentAuth0Oidc": ".connection_response_content_auth_0_oidc",
-    "ConnectionResponseContentAuth0OidcStrategy": ".connection_response_content_auth_0_oidc_strategy",
-    "ConnectionResponseContentAuth0Strategy": ".connection_response_content_auth_0_strategy",
     "ConnectionResponseContentAzureAd": ".connection_response_content_azure_ad",
-    "ConnectionResponseContentAzureAdStrategy": ".connection_response_content_azure_ad_strategy",
     "ConnectionResponseContentBaidu": ".connection_response_content_baidu",
-    "ConnectionResponseContentBaiduStrategy": ".connection_response_content_baidu_strategy",
     "ConnectionResponseContentBitbucket": ".connection_response_content_bitbucket",
-    "ConnectionResponseContentBitbucketStrategy": ".connection_response_content_bitbucket_strategy",
     "ConnectionResponseContentBitly": ".connection_response_content_bitly",
-    "ConnectionResponseContentBitlyStrategy": ".connection_response_content_bitly_strategy",
     "ConnectionResponseContentBox": ".connection_response_content_box",
-    "ConnectionResponseContentBoxStrategy": ".connection_response_content_box_strategy",
     "ConnectionResponseContentCustom": ".connection_response_content_custom",
-    "ConnectionResponseContentCustomStrategy": ".connection_response_content_custom_strategy",
     "ConnectionResponseContentDaccount": ".connection_response_content_daccount",
-    "ConnectionResponseContentDaccountStrategy": ".connection_response_content_daccount_strategy",
     "ConnectionResponseContentDropbox": ".connection_response_content_dropbox",
-    "ConnectionResponseContentDropboxStrategy": ".connection_response_content_dropbox_strategy",
     "ConnectionResponseContentDwolla": ".connection_response_content_dwolla",
-    "ConnectionResponseContentDwollaStrategy": ".connection_response_content_dwolla_strategy",
     "ConnectionResponseContentEmail": ".connection_response_content_email",
-    "ConnectionResponseContentEmailStrategy": ".connection_response_content_email_strategy",
     "ConnectionResponseContentEvernote": ".connection_response_content_evernote",
     "ConnectionResponseContentEvernoteSandbox": ".connection_response_content_evernote_sandbox",
-    "ConnectionResponseContentEvernoteSandboxStrategy": ".connection_response_content_evernote_sandbox_strategy",
-    "ConnectionResponseContentEvernoteStrategy": ".connection_response_content_evernote_strategy",
     "ConnectionResponseContentExact": ".connection_response_content_exact",
-    "ConnectionResponseContentExactStrategy": ".connection_response_content_exact_strategy",
     "ConnectionResponseContentFacebook": ".connection_response_content_facebook",
-    "ConnectionResponseContentFacebookStrategy": ".connection_response_content_facebook_strategy",
     "ConnectionResponseContentFitbit": ".connection_response_content_fitbit",
-    "ConnectionResponseContentFitbitStrategy": ".connection_response_content_fitbit_strategy",
     "ConnectionResponseContentGitHub": ".connection_response_content_git_hub",
-    "ConnectionResponseContentGitHubStrategy": ".connection_response_content_git_hub_strategy",
     "ConnectionResponseContentGoogleApps": ".connection_response_content_google_apps",
-    "ConnectionResponseContentGoogleAppsStrategy": ".connection_response_content_google_apps_strategy",
     "ConnectionResponseContentGoogleOAuth2": ".connection_response_content_google_o_auth_2",
-    "ConnectionResponseContentGoogleOAuth2Strategy": ".connection_response_content_google_o_auth_2_strategy",
     "ConnectionResponseContentInstagram": ".connection_response_content_instagram",
-    "ConnectionResponseContentInstagramStrategy": ".connection_response_content_instagram_strategy",
     "ConnectionResponseContentIp": ".connection_response_content_ip",
-    "ConnectionResponseContentIpStrategy": ".connection_response_content_ip_strategy",
     "ConnectionResponseContentLine": ".connection_response_content_line",
-    "ConnectionResponseContentLineStrategy": ".connection_response_content_line_strategy",
     "ConnectionResponseContentLinkedin": ".connection_response_content_linkedin",
-    "ConnectionResponseContentLinkedinStrategy": ".connection_response_content_linkedin_strategy",
     "ConnectionResponseContentOAuth1": ".connection_response_content_o_auth_1",
-    "ConnectionResponseContentOAuth1Strategy": ".connection_response_content_o_auth_1_strategy",
     "ConnectionResponseContentOAuth2": ".connection_response_content_o_auth_2",
-    "ConnectionResponseContentOAuth2Strategy": ".connection_response_content_o_auth_2_strategy",
     "ConnectionResponseContentOffice365": ".connection_response_content_office_365",
-    "ConnectionResponseContentOffice365Strategy": ".connection_response_content_office_365_strategy",
     "ConnectionResponseContentOidc": ".connection_response_content_oidc",
-    "ConnectionResponseContentOidcStrategy": ".connection_response_content_oidc_strategy",
     "ConnectionResponseContentOkta": ".connection_response_content_okta",
-    "ConnectionResponseContentOktaStrategy": ".connection_response_content_okta_strategy",
     "ConnectionResponseContentPaypal": ".connection_response_content_paypal",
     "ConnectionResponseContentPaypalSandbox": ".connection_response_content_paypal_sandbox",
-    "ConnectionResponseContentPaypalSandboxStrategy": ".connection_response_content_paypal_sandbox_strategy",
-    "ConnectionResponseContentPaypalStrategy": ".connection_response_content_paypal_strategy",
     "ConnectionResponseContentPingFederate": ".connection_response_content_ping_federate",
-    "ConnectionResponseContentPingFederateStrategy": ".connection_response_content_ping_federate_strategy",
     "ConnectionResponseContentPlanningCenter": ".connection_response_content_planning_center",
-    "ConnectionResponseContentPlanningCenterStrategy": ".connection_response_content_planning_center_strategy",
     "ConnectionResponseContentSalesforce": ".connection_response_content_salesforce",
     "ConnectionResponseContentSalesforceCommunity": ".connection_response_content_salesforce_community",
-    "ConnectionResponseContentSalesforceCommunityStrategy": ".connection_response_content_salesforce_community_strategy",
     "ConnectionResponseContentSalesforceSandbox": ".connection_response_content_salesforce_sandbox",
-    "ConnectionResponseContentSalesforceSandboxStrategy": ".connection_response_content_salesforce_sandbox_strategy",
-    "ConnectionResponseContentSalesforceStrategy": ".connection_response_content_salesforce_strategy",
     "ConnectionResponseContentSaml": ".connection_response_content_saml",
-    "ConnectionResponseContentSamlStrategy": ".connection_response_content_saml_strategy",
     "ConnectionResponseContentSharepoint": ".connection_response_content_sharepoint",
-    "ConnectionResponseContentSharepointStrategy": ".connection_response_content_sharepoint_strategy",
     "ConnectionResponseContentShop": ".connection_response_content_shop",
-    "ConnectionResponseContentShopStrategy": ".connection_response_content_shop_strategy",
     "ConnectionResponseContentShopify": ".connection_response_content_shopify",
-    "ConnectionResponseContentShopifyStrategy": ".connection_response_content_shopify_strategy",
     "ConnectionResponseContentSms": ".connection_response_content_sms",
-    "ConnectionResponseContentSmsStrategy": ".connection_response_content_sms_strategy",
     "ConnectionResponseContentSoundcloud": ".connection_response_content_soundcloud",
-    "ConnectionResponseContentSoundcloudStrategy": ".connection_response_content_soundcloud_strategy",
     "ConnectionResponseContentThirtySevenSignals": ".connection_response_content_thirty_seven_signals",
-    "ConnectionResponseContentThirtySevenSignalsStrategy": ".connection_response_content_thirty_seven_signals_strategy",
     "ConnectionResponseContentTwitter": ".connection_response_content_twitter",
-    "ConnectionResponseContentTwitterStrategy": ".connection_response_content_twitter_strategy",
     "ConnectionResponseContentUntappd": ".connection_response_content_untappd",
-    "ConnectionResponseContentUntappdStrategy": ".connection_response_content_untappd_strategy",
     "ConnectionResponseContentVkontakte": ".connection_response_content_vkontakte",
-    "ConnectionResponseContentVkontakteStrategy": ".connection_response_content_vkontakte_strategy",
     "ConnectionResponseContentWeibo": ".connection_response_content_weibo",
-    "ConnectionResponseContentWeiboStrategy": ".connection_response_content_weibo_strategy",
     "ConnectionResponseContentWindowsLive": ".connection_response_content_windows_live",
-    "ConnectionResponseContentWindowsLiveStrategy": ".connection_response_content_windows_live_strategy",
     "ConnectionResponseContentWordpress": ".connection_response_content_wordpress",
-    "ConnectionResponseContentWordpressStrategy": ".connection_response_content_wordpress_strategy",
     "ConnectionResponseContentYahoo": ".connection_response_content_yahoo",
-    "ConnectionResponseContentYahooStrategy": ".connection_response_content_yahoo_strategy",
     "ConnectionResponseContentYandex": ".connection_response_content_yandex",
-    "ConnectionResponseContentYandexStrategy": ".connection_response_content_yandex_strategy",
+    "ConnectionResponseContent_Ad": ".connection_response_content",
+    "ConnectionResponseContent_Adfs": ".connection_response_content",
+    "ConnectionResponseContent_Amazon": ".connection_response_content",
+    "ConnectionResponseContent_Apple": ".connection_response_content",
+    "ConnectionResponseContent_Auth0": ".connection_response_content",
+    "ConnectionResponseContent_Auth0Oidc": ".connection_response_content",
+    "ConnectionResponseContent_Baidu": ".connection_response_content",
+    "ConnectionResponseContent_Bitbucket": ".connection_response_content",
+    "ConnectionResponseContent_Bitly": ".connection_response_content",
+    "ConnectionResponseContent_Box": ".connection_response_content",
+    "ConnectionResponseContent_Custom": ".connection_response_content",
+    "ConnectionResponseContent_Daccount": ".connection_response_content",
+    "ConnectionResponseContent_Dropbox": ".connection_response_content",
+    "ConnectionResponseContent_Dwolla": ".connection_response_content",
+    "ConnectionResponseContent_Email": ".connection_response_content",
+    "ConnectionResponseContent_Evernote": ".connection_response_content",
+    "ConnectionResponseContent_EvernoteSandbox": ".connection_response_content",
+    "ConnectionResponseContent_Exact": ".connection_response_content",
+    "ConnectionResponseContent_Facebook": ".connection_response_content",
+    "ConnectionResponseContent_Fitbit": ".connection_response_content",
+    "ConnectionResponseContent_Github": ".connection_response_content",
+    "ConnectionResponseContent_GoogleApps": ".connection_response_content",
+    "ConnectionResponseContent_GoogleOauth2": ".connection_response_content",
+    "ConnectionResponseContent_Instagram": ".connection_response_content",
+    "ConnectionResponseContent_Ip": ".connection_response_content",
+    "ConnectionResponseContent_Line": ".connection_response_content",
+    "ConnectionResponseContent_Linkedin": ".connection_response_content",
+    "ConnectionResponseContent_Oauth1": ".connection_response_content",
+    "ConnectionResponseContent_Oauth2": ".connection_response_content",
+    "ConnectionResponseContent_Office365": ".connection_response_content",
+    "ConnectionResponseContent_Oidc": ".connection_response_content",
+    "ConnectionResponseContent_Okta": ".connection_response_content",
+    "ConnectionResponseContent_Paypal": ".connection_response_content",
+    "ConnectionResponseContent_PaypalSandbox": ".connection_response_content",
+    "ConnectionResponseContent_Pingfederate": ".connection_response_content",
+    "ConnectionResponseContent_Planningcenter": ".connection_response_content",
+    "ConnectionResponseContent_Salesforce": ".connection_response_content",
+    "ConnectionResponseContent_SalesforceCommunity": ".connection_response_content",
+    "ConnectionResponseContent_SalesforceSandbox": ".connection_response_content",
+    "ConnectionResponseContent_Samlp": ".connection_response_content",
+    "ConnectionResponseContent_Sharepoint": ".connection_response_content",
+    "ConnectionResponseContent_Shop": ".connection_response_content",
+    "ConnectionResponseContent_Shopify": ".connection_response_content",
+    "ConnectionResponseContent_Sms": ".connection_response_content",
+    "ConnectionResponseContent_Soundcloud": ".connection_response_content",
+    "ConnectionResponseContent_Thirtysevensignals": ".connection_response_content",
+    "ConnectionResponseContent_Twitter": ".connection_response_content",
+    "ConnectionResponseContent_Untappd": ".connection_response_content",
+    "ConnectionResponseContent_Vkontakte": ".connection_response_content",
+    "ConnectionResponseContent_Waad": ".connection_response_content",
+    "ConnectionResponseContent_Weibo": ".connection_response_content",
+    "ConnectionResponseContent_Windowslive": ".connection_response_content",
+    "ConnectionResponseContent_Wordpress": ".connection_response_content",
+    "ConnectionResponseContent_Yahoo": ".connection_response_content",
+    "ConnectionResponseContent_Yandex": ".connection_response_content",
     "ConnectionResponseModesSupported": ".connection_response_modes_supported",
     "ConnectionResponseTypesSupported": ".connection_response_types_supported",
     "ConnectionScopeAmazon": ".connection_scope_amazon",
@@ -5193,14 +4050,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionUserinfoEncryptionEncValuesSupported": ".connection_userinfo_encryption_enc_values_supported",
     "ConnectionUserinfoEndpoint": ".connection_userinfo_endpoint",
     "ConnectionUserinfoSigningAlgValuesSupported": ".connection_userinfo_signing_alg_values_supported",
+    "ConnectionUsernameAttributeIdentifier": ".connection_username_attribute_identifier",
     "ConnectionUsernameValidationOptions": ".connection_username_validation_options",
     "ConnectionValidationOptions": ".connection_validation_options",
     "ConnectionWaadProtocol": ".connection_waad_protocol",
     "ConnectionWaadProtocolEnumAzureAd": ".connection_waad_protocol_enum_azure_ad",
-    "ConnectionsDiscoveryUrl": ".connections_discovery_url",
     "ConnectionsMetadata": ".connections_metadata",
-    "ConnectionsOidcMetadata": ".connections_oidc_metadata",
-    "ContentSecurityPolicyConfig": ".content_security_policy_config",
     "CreateActionModuleResponseContent": ".create_action_module_response_content",
     "CreateActionModuleVersionResponseContent": ".create_action_module_version_response_content",
     "CreateActionResponseContent": ".create_action_response_content",
@@ -5212,117 +4067,117 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateClientResponseContent": ".create_client_response_content",
     "CreateConnectionCommon": ".create_connection_common",
     "CreateConnectionProfileResponseContent": ".create_connection_profile_response_content",
+    "CreateConnectionRequestContent": ".create_connection_request_content",
     "CreateConnectionRequestContentAd": ".create_connection_request_content_ad",
-    "CreateConnectionRequestContentAdStrategy": ".create_connection_request_content_ad_strategy",
     "CreateConnectionRequestContentAdfs": ".create_connection_request_content_adfs",
-    "CreateConnectionRequestContentAdfsStrategy": ".create_connection_request_content_adfs_strategy",
     "CreateConnectionRequestContentAmazon": ".create_connection_request_content_amazon",
-    "CreateConnectionRequestContentAmazonStrategy": ".create_connection_request_content_amazon_strategy",
     "CreateConnectionRequestContentApple": ".create_connection_request_content_apple",
-    "CreateConnectionRequestContentAppleStrategy": ".create_connection_request_content_apple_strategy",
     "CreateConnectionRequestContentAuth0": ".create_connection_request_content_auth_0",
     "CreateConnectionRequestContentAuth0Oidc": ".create_connection_request_content_auth_0_oidc",
-    "CreateConnectionRequestContentAuth0OidcStrategy": ".create_connection_request_content_auth_0_oidc_strategy",
-    "CreateConnectionRequestContentAuth0Strategy": ".create_connection_request_content_auth_0_strategy",
     "CreateConnectionRequestContentAzureAd": ".create_connection_request_content_azure_ad",
-    "CreateConnectionRequestContentAzureAdStrategy": ".create_connection_request_content_azure_ad_strategy",
     "CreateConnectionRequestContentBaidu": ".create_connection_request_content_baidu",
-    "CreateConnectionRequestContentBaiduStrategy": ".create_connection_request_content_baidu_strategy",
     "CreateConnectionRequestContentBitbucket": ".create_connection_request_content_bitbucket",
-    "CreateConnectionRequestContentBitbucketStrategy": ".create_connection_request_content_bitbucket_strategy",
     "CreateConnectionRequestContentBitly": ".create_connection_request_content_bitly",
-    "CreateConnectionRequestContentBitlyStrategy": ".create_connection_request_content_bitly_strategy",
     "CreateConnectionRequestContentBox": ".create_connection_request_content_box",
-    "CreateConnectionRequestContentBoxStrategy": ".create_connection_request_content_box_strategy",
     "CreateConnectionRequestContentCustom": ".create_connection_request_content_custom",
-    "CreateConnectionRequestContentCustomStrategy": ".create_connection_request_content_custom_strategy",
     "CreateConnectionRequestContentDaccount": ".create_connection_request_content_daccount",
-    "CreateConnectionRequestContentDaccountStrategy": ".create_connection_request_content_daccount_strategy",
     "CreateConnectionRequestContentDropbox": ".create_connection_request_content_dropbox",
-    "CreateConnectionRequestContentDropboxStrategy": ".create_connection_request_content_dropbox_strategy",
     "CreateConnectionRequestContentDwolla": ".create_connection_request_content_dwolla",
-    "CreateConnectionRequestContentDwollaStrategy": ".create_connection_request_content_dwolla_strategy",
     "CreateConnectionRequestContentEmail": ".create_connection_request_content_email",
-    "CreateConnectionRequestContentEmailStrategy": ".create_connection_request_content_email_strategy",
     "CreateConnectionRequestContentEvernote": ".create_connection_request_content_evernote",
     "CreateConnectionRequestContentEvernoteSandbox": ".create_connection_request_content_evernote_sandbox",
-    "CreateConnectionRequestContentEvernoteSandboxStrategy": ".create_connection_request_content_evernote_sandbox_strategy",
-    "CreateConnectionRequestContentEvernoteStrategy": ".create_connection_request_content_evernote_strategy",
     "CreateConnectionRequestContentExact": ".create_connection_request_content_exact",
-    "CreateConnectionRequestContentExactStrategy": ".create_connection_request_content_exact_strategy",
     "CreateConnectionRequestContentFacebook": ".create_connection_request_content_facebook",
-    "CreateConnectionRequestContentFacebookStrategy": ".create_connection_request_content_facebook_strategy",
     "CreateConnectionRequestContentFitbit": ".create_connection_request_content_fitbit",
-    "CreateConnectionRequestContentFitbitStrategy": ".create_connection_request_content_fitbit_strategy",
     "CreateConnectionRequestContentGitHub": ".create_connection_request_content_git_hub",
-    "CreateConnectionRequestContentGitHubStrategy": ".create_connection_request_content_git_hub_strategy",
     "CreateConnectionRequestContentGoogleApps": ".create_connection_request_content_google_apps",
-    "CreateConnectionRequestContentGoogleAppsStrategy": ".create_connection_request_content_google_apps_strategy",
     "CreateConnectionRequestContentGoogleOAuth2": ".create_connection_request_content_google_o_auth_2",
-    "CreateConnectionRequestContentGoogleOAuth2Strategy": ".create_connection_request_content_google_o_auth_2_strategy",
     "CreateConnectionRequestContentInstagram": ".create_connection_request_content_instagram",
-    "CreateConnectionRequestContentInstagramStrategy": ".create_connection_request_content_instagram_strategy",
     "CreateConnectionRequestContentIp": ".create_connection_request_content_ip",
-    "CreateConnectionRequestContentIpStrategy": ".create_connection_request_content_ip_strategy",
     "CreateConnectionRequestContentLine": ".create_connection_request_content_line",
-    "CreateConnectionRequestContentLineStrategy": ".create_connection_request_content_line_strategy",
     "CreateConnectionRequestContentLinkedin": ".create_connection_request_content_linkedin",
-    "CreateConnectionRequestContentLinkedinStrategy": ".create_connection_request_content_linkedin_strategy",
     "CreateConnectionRequestContentOAuth1": ".create_connection_request_content_o_auth_1",
-    "CreateConnectionRequestContentOAuth1Strategy": ".create_connection_request_content_o_auth_1_strategy",
     "CreateConnectionRequestContentOAuth2": ".create_connection_request_content_o_auth_2",
-    "CreateConnectionRequestContentOAuth2Strategy": ".create_connection_request_content_o_auth_2_strategy",
     "CreateConnectionRequestContentOffice365": ".create_connection_request_content_office_365",
-    "CreateConnectionRequestContentOffice365Strategy": ".create_connection_request_content_office_365_strategy",
     "CreateConnectionRequestContentOidc": ".create_connection_request_content_oidc",
-    "CreateConnectionRequestContentOidcStrategy": ".create_connection_request_content_oidc_strategy",
     "CreateConnectionRequestContentOkta": ".create_connection_request_content_okta",
-    "CreateConnectionRequestContentOktaStrategy": ".create_connection_request_content_okta_strategy",
     "CreateConnectionRequestContentPaypal": ".create_connection_request_content_paypal",
     "CreateConnectionRequestContentPaypalSandbox": ".create_connection_request_content_paypal_sandbox",
-    "CreateConnectionRequestContentPaypalSandboxStrategy": ".create_connection_request_content_paypal_sandbox_strategy",
-    "CreateConnectionRequestContentPaypalStrategy": ".create_connection_request_content_paypal_strategy",
     "CreateConnectionRequestContentPingFederate": ".create_connection_request_content_ping_federate",
-    "CreateConnectionRequestContentPingFederateStrategy": ".create_connection_request_content_ping_federate_strategy",
     "CreateConnectionRequestContentPlanningCenter": ".create_connection_request_content_planning_center",
-    "CreateConnectionRequestContentPlanningCenterStrategy": ".create_connection_request_content_planning_center_strategy",
     "CreateConnectionRequestContentSalesforce": ".create_connection_request_content_salesforce",
     "CreateConnectionRequestContentSalesforceCommunity": ".create_connection_request_content_salesforce_community",
-    "CreateConnectionRequestContentSalesforceCommunityStrategy": ".create_connection_request_content_salesforce_community_strategy",
     "CreateConnectionRequestContentSalesforceSandbox": ".create_connection_request_content_salesforce_sandbox",
-    "CreateConnectionRequestContentSalesforceSandboxStrategy": ".create_connection_request_content_salesforce_sandbox_strategy",
-    "CreateConnectionRequestContentSalesforceStrategy": ".create_connection_request_content_salesforce_strategy",
     "CreateConnectionRequestContentSaml": ".create_connection_request_content_saml",
-    "CreateConnectionRequestContentSamlStrategy": ".create_connection_request_content_saml_strategy",
     "CreateConnectionRequestContentSharepoint": ".create_connection_request_content_sharepoint",
-    "CreateConnectionRequestContentSharepointStrategy": ".create_connection_request_content_sharepoint_strategy",
     "CreateConnectionRequestContentShop": ".create_connection_request_content_shop",
-    "CreateConnectionRequestContentShopStrategy": ".create_connection_request_content_shop_strategy",
     "CreateConnectionRequestContentShopify": ".create_connection_request_content_shopify",
-    "CreateConnectionRequestContentShopifyStrategy": ".create_connection_request_content_shopify_strategy",
     "CreateConnectionRequestContentSms": ".create_connection_request_content_sms",
-    "CreateConnectionRequestContentSmsStrategy": ".create_connection_request_content_sms_strategy",
     "CreateConnectionRequestContentSoundcloud": ".create_connection_request_content_soundcloud",
-    "CreateConnectionRequestContentSoundcloudStrategy": ".create_connection_request_content_soundcloud_strategy",
     "CreateConnectionRequestContentThirtySevenSignals": ".create_connection_request_content_thirty_seven_signals",
-    "CreateConnectionRequestContentThirtySevenSignalsStrategy": ".create_connection_request_content_thirty_seven_signals_strategy",
     "CreateConnectionRequestContentTwitter": ".create_connection_request_content_twitter",
-    "CreateConnectionRequestContentTwitterStrategy": ".create_connection_request_content_twitter_strategy",
     "CreateConnectionRequestContentUntappd": ".create_connection_request_content_untappd",
-    "CreateConnectionRequestContentUntappdStrategy": ".create_connection_request_content_untappd_strategy",
     "CreateConnectionRequestContentVkontakte": ".create_connection_request_content_vkontakte",
-    "CreateConnectionRequestContentVkontakteStrategy": ".create_connection_request_content_vkontakte_strategy",
     "CreateConnectionRequestContentWeibo": ".create_connection_request_content_weibo",
-    "CreateConnectionRequestContentWeiboStrategy": ".create_connection_request_content_weibo_strategy",
     "CreateConnectionRequestContentWindowsLive": ".create_connection_request_content_windows_live",
-    "CreateConnectionRequestContentWindowsLiveStrategy": ".create_connection_request_content_windows_live_strategy",
     "CreateConnectionRequestContentWordpress": ".create_connection_request_content_wordpress",
-    "CreateConnectionRequestContentWordpressStrategy": ".create_connection_request_content_wordpress_strategy",
     "CreateConnectionRequestContentYahoo": ".create_connection_request_content_yahoo",
-    "CreateConnectionRequestContentYahooStrategy": ".create_connection_request_content_yahoo_strategy",
     "CreateConnectionRequestContentYandex": ".create_connection_request_content_yandex",
-    "CreateConnectionRequestContentYandexStrategy": ".create_connection_request_content_yandex_strategy",
-    "CreateConnectionResponseContent": ".create_connection_response_content",
+    "CreateConnectionRequestContent_Ad": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Adfs": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Amazon": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Apple": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Auth0": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Auth0Oidc": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Baidu": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Bitbucket": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Bitly": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Box": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Custom": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Daccount": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Dropbox": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Dwolla": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Email": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Evernote": ".create_connection_request_content",
+    "CreateConnectionRequestContent_EvernoteSandbox": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Exact": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Facebook": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Fitbit": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Github": ".create_connection_request_content",
+    "CreateConnectionRequestContent_GoogleApps": ".create_connection_request_content",
+    "CreateConnectionRequestContent_GoogleOauth2": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Instagram": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Ip": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Line": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Linkedin": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Oauth1": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Oauth2": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Office365": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Oidc": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Okta": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Paypal": ".create_connection_request_content",
+    "CreateConnectionRequestContent_PaypalSandbox": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Pingfederate": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Planningcenter": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Salesforce": ".create_connection_request_content",
+    "CreateConnectionRequestContent_SalesforceCommunity": ".create_connection_request_content",
+    "CreateConnectionRequestContent_SalesforceSandbox": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Samlp": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Sharepoint": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Shop": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Shopify": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Sms": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Soundcloud": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Thirtysevensignals": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Twitter": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Untappd": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Vkontakte": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Waad": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Weibo": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Windowslive": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Wordpress": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Yahoo": ".create_connection_request_content",
+    "CreateConnectionRequestContent_Yandex": ".create_connection_request_content",
     "CreateCustomDomainResponseContent": ".create_custom_domain_response_content",
     "CreateDirectoryProvisioningRequestContent": ".create_directory_provisioning_request_content",
     "CreateDirectoryProvisioningResponseContent": ".create_directory_provisioning_response_content",
@@ -5437,7 +4292,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreatePhoneTemplateResponseContent": ".create_phone_template_response_content",
     "CreatePhoneTemplateTestNotificationResponseContent": ".create_phone_template_test_notification_response_content",
     "CreatePublicKeyDeviceCredentialResponseContent": ".create_public_key_device_credential_response_content",
-    "CreateRateLimitPolicyResponseContent": ".create_rate_limit_policy_response_content",
     "CreateResourceServerResponseContent": ".create_resource_server_response_content",
     "CreateRoleResponseContent": ".create_role_response_content",
     "CreateRuleResponseContent": ".create_rule_response_content",
@@ -5455,21 +4309,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateVerificationEmailResponseContent": ".create_verification_email_response_content",
     "CreatedAuthenticationMethodTypeEnum": ".created_authentication_method_type_enum",
     "CreatedUserAuthenticationMethodTypeEnum": ".created_user_authentication_method_type_enum",
-    "CredentialDeviceTypeEnum": ".credential_device_type_enum",
     "CredentialId": ".credential_id",
-    "CrossAppAccessRequestingApp": ".cross_app_access_requesting_app",
-    "CspDirectives": ".csp_directives",
-    "CspFlag": ".csp_flag",
-    "CspFlags": ".csp_flags",
-    "CspPolicies": ".csp_policies",
-    "CspPolicy": ".csp_policy",
-    "CspPolicyMode": ".csp_policy_mode",
-    "CspPolicyReporting": ".csp_policy_reporting",
-    "CspReportTo": ".csp_report_to",
-    "CspReportToEndpoint": ".csp_report_to_endpoint",
-    "CspReportToEndpoints": ".csp_report_to_endpoints",
-    "CspReportingEndpoints": ".csp_reporting_endpoints",
-    "CspReportingInfrastructure": ".csp_reporting_infrastructure",
     "CustomDomain": ".custom_domain",
     "CustomDomainCustomClientIpHeader": ".custom_domain_custom_client_ip_header",
     "CustomDomainCustomClientIpHeaderEnum": ".custom_domain_custom_client_ip_header_enum",
@@ -5511,7 +4351,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DomainVerificationMethodNameEnum": ".domain_verification_method_name_enum",
     "DomainVerificationStatusEnum": ".domain_verification_status_enum",
     "EmailAttribute": ".email_attribute",
-    "EmailAttributeIdentifier": ".email_attribute_identifier",
     "EmailMailgunRegionEnum": ".email_mailgun_region_enum",
     "EmailProviderCredentials": ".email_provider_credentials",
     "EmailProviderCredentialsSchema": ".email_provider_credentials_schema",
@@ -5539,375 +4378,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamActionResponseContent": ".event_stream_action_response_content",
     "EventStreamCloudEvent": ".event_stream_cloud_event",
     "EventStreamCloudEventA0PurposeEnum": ".event_stream_cloud_event_a_0_purpose_enum",
-    "EventStreamCloudEventConnectionCreated": ".event_stream_cloud_event_connection_created",
-    "EventStreamCloudEventConnectionCreatedCloudEvent": ".event_stream_cloud_event_connection_created_cloud_event",
-    "EventStreamCloudEventConnectionCreatedCloudEventTypeEnum": ".event_stream_cloud_event_connection_created_cloud_event_type_enum",
-    "EventStreamCloudEventConnectionCreatedData": ".event_stream_cloud_event_connection_created_data",
-    "EventStreamCloudEventConnectionCreatedObject": ".event_stream_cloud_event_connection_created_object",
-    "EventStreamCloudEventConnectionCreatedObject0": ".event_stream_cloud_event_connection_created_object_0",
-    "EventStreamCloudEventConnectionCreatedObject0Authentication": ".event_stream_cloud_event_connection_created_object_0_authentication",
-    "EventStreamCloudEventConnectionCreatedObject0ConnectedAccounts": ".event_stream_cloud_event_connection_created_object_0_connected_accounts",
-    "EventStreamCloudEventConnectionCreatedObject0Metadata": ".event_stream_cloud_event_connection_created_object_0_metadata",
-    "EventStreamCloudEventConnectionCreatedObject0Options": ".event_stream_cloud_event_connection_created_object_0_options",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMap": ".event_stream_cloud_event_connection_created_object_0_options_attribute_map",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMapAttributes": ".event_stream_cloud_event_connection_created_object_0_options_attribute_map_attributes",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMapMappingModeEnum": ".event_stream_cloud_event_connection_created_object_0_options_attribute_map_mapping_mode_enum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsConnectionSettings": ".event_stream_cloud_event_connection_created_object_0_options_connection_settings",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsConnectionSettingsPkceEnum": ".event_stream_cloud_event_connection_created_object_0_options_connection_settings_pkce_enum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsDpopSigningAlgEnum": ".event_stream_cloud_event_connection_created_object_0_options_dpop_signing_alg_enum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_created_object_0_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsIdTokenSignedResponseAlgsItemEnum": ".event_stream_cloud_event_connection_created_object_0_options_id_token_signed_response_algs_item_enum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsOidcMetadata": ".event_stream_cloud_event_connection_created_object_0_options_oidc_metadata",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsSchemaVersionEnum": ".event_stream_cloud_event_connection_created_object_0_options_schema_version_enum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_created_object_0_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthMethodEnum": ".event_stream_cloud_event_connection_created_object_0_options_token_endpoint_auth_method_enum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthSigningAlgEnum": ".event_stream_cloud_event_connection_created_object_0_options_token_endpoint_auth_signing_alg_enum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointJwtcaAudFormatEnum": ".event_stream_cloud_event_connection_created_object_0_options_token_endpoint_jwtca_aud_format_enum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsTypeEnum": ".event_stream_cloud_event_connection_created_object_0_options_type_enum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsUpstreamParams": ".event_stream_cloud_event_connection_created_object_0_options_upstream_params",
-    "EventStreamCloudEventConnectionCreatedObject0StrategyEnum": ".event_stream_cloud_event_connection_created_object_0_strategy_enum",
-    "EventStreamCloudEventConnectionCreatedObject1": ".event_stream_cloud_event_connection_created_object_1",
-    "EventStreamCloudEventConnectionCreatedObject1Authentication": ".event_stream_cloud_event_connection_created_object_1_authentication",
-    "EventStreamCloudEventConnectionCreatedObject1ConnectedAccounts": ".event_stream_cloud_event_connection_created_object_1_connected_accounts",
-    "EventStreamCloudEventConnectionCreatedObject1Metadata": ".event_stream_cloud_event_connection_created_object_1_metadata",
-    "EventStreamCloudEventConnectionCreatedObject1Options": ".event_stream_cloud_event_connection_created_object_1_options",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMap": ".event_stream_cloud_event_connection_created_object_1_options_attribute_map",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMapAttributes": ".event_stream_cloud_event_connection_created_object_1_options_attribute_map_attributes",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMapMappingModeEnum": ".event_stream_cloud_event_connection_created_object_1_options_attribute_map_mapping_mode_enum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsConnectionSettings": ".event_stream_cloud_event_connection_created_object_1_options_connection_settings",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsConnectionSettingsPkceEnum": ".event_stream_cloud_event_connection_created_object_1_options_connection_settings_pkce_enum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsDpopSigningAlgEnum": ".event_stream_cloud_event_connection_created_object_1_options_dpop_signing_alg_enum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_created_object_1_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsIdTokenSignedResponseAlgsItemEnum": ".event_stream_cloud_event_connection_created_object_1_options_id_token_signed_response_algs_item_enum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsOidcMetadata": ".event_stream_cloud_event_connection_created_object_1_options_oidc_metadata",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsSchemaVersionEnum": ".event_stream_cloud_event_connection_created_object_1_options_schema_version_enum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_created_object_1_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthMethodEnum": ".event_stream_cloud_event_connection_created_object_1_options_token_endpoint_auth_method_enum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthSigningAlgEnum": ".event_stream_cloud_event_connection_created_object_1_options_token_endpoint_auth_signing_alg_enum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointJwtcaAudFormatEnum": ".event_stream_cloud_event_connection_created_object_1_options_token_endpoint_jwtca_aud_format_enum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsTypeEnum": ".event_stream_cloud_event_connection_created_object_1_options_type_enum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsUpstreamParams": ".event_stream_cloud_event_connection_created_object_1_options_upstream_params",
-    "EventStreamCloudEventConnectionCreatedObject1StrategyEnum": ".event_stream_cloud_event_connection_created_object_1_strategy_enum",
-    "EventStreamCloudEventConnectionCreatedObject2": ".event_stream_cloud_event_connection_created_object_2",
-    "EventStreamCloudEventConnectionCreatedObject2Authentication": ".event_stream_cloud_event_connection_created_object_2_authentication",
-    "EventStreamCloudEventConnectionCreatedObject2ConnectedAccounts": ".event_stream_cloud_event_connection_created_object_2_connected_accounts",
-    "EventStreamCloudEventConnectionCreatedObject2Metadata": ".event_stream_cloud_event_connection_created_object_2_metadata",
-    "EventStreamCloudEventConnectionCreatedObject2Options": ".event_stream_cloud_event_connection_created_object_2_options",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsAssertionDecryptionSettings": ".event_stream_cloud_event_connection_created_object_2_options_assertion_decryption_settings",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum": ".event_stream_cloud_event_connection_created_object_2_options_assertion_decryption_settings_algorithm_profile_enum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsDigestAlgorithmEnum": ".event_stream_cloud_event_connection_created_object_2_options_digest_algorithm_enum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsFieldsMap": ".event_stream_cloud_event_connection_created_object_2_options_fields_map",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsIdpinitiated": ".event_stream_cloud_event_connection_created_object_2_options_idpinitiated",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsIdpinitiatedClientProtocolEnum": ".event_stream_cloud_event_connection_created_object_2_options_idpinitiated_client_protocol_enum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsProtocolBindingEnum": ".event_stream_cloud_event_connection_created_object_2_options_protocol_binding_enum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_created_object_2_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsSignatureAlgorithmEnum": ".event_stream_cloud_event_connection_created_object_2_options_signature_algorithm_enum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsSubject": ".event_stream_cloud_event_connection_created_object_2_options_subject",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsUpstreamParams": ".event_stream_cloud_event_connection_created_object_2_options_upstream_params",
-    "EventStreamCloudEventConnectionCreatedObject2StrategyEnum": ".event_stream_cloud_event_connection_created_object_2_strategy_enum",
-    "EventStreamCloudEventConnectionCreatedObject3": ".event_stream_cloud_event_connection_created_object_3",
-    "EventStreamCloudEventConnectionCreatedObject3Authentication": ".event_stream_cloud_event_connection_created_object_3_authentication",
-    "EventStreamCloudEventConnectionCreatedObject3ConnectedAccounts": ".event_stream_cloud_event_connection_created_object_3_connected_accounts",
-    "EventStreamCloudEventConnectionCreatedObject3Metadata": ".event_stream_cloud_event_connection_created_object_3_metadata",
-    "EventStreamCloudEventConnectionCreatedObject3Options": ".event_stream_cloud_event_connection_created_object_3_options",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsAssertionDecryptionSettings": ".event_stream_cloud_event_connection_created_object_3_options_assertion_decryption_settings",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum": ".event_stream_cloud_event_connection_created_object_3_options_assertion_decryption_settings_algorithm_profile_enum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsDigestAlgorithmEnum": ".event_stream_cloud_event_connection_created_object_3_options_digest_algorithm_enum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsIdpinitiated": ".event_stream_cloud_event_connection_created_object_3_options_idpinitiated",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsIdpinitiatedClientProtocolEnum": ".event_stream_cloud_event_connection_created_object_3_options_idpinitiated_client_protocol_enum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsProtocolBindingEnum": ".event_stream_cloud_event_connection_created_object_3_options_protocol_binding_enum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_created_object_3_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsSignatureAlgorithmEnum": ".event_stream_cloud_event_connection_created_object_3_options_signature_algorithm_enum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsSubject": ".event_stream_cloud_event_connection_created_object_3_options_subject",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsUpstreamParams": ".event_stream_cloud_event_connection_created_object_3_options_upstream_params",
-    "EventStreamCloudEventConnectionCreatedObject3StrategyEnum": ".event_stream_cloud_event_connection_created_object_3_strategy_enum",
-    "EventStreamCloudEventConnectionCreatedObject4": ".event_stream_cloud_event_connection_created_object_4",
-    "EventStreamCloudEventConnectionCreatedObject4Authentication": ".event_stream_cloud_event_connection_created_object_4_authentication",
-    "EventStreamCloudEventConnectionCreatedObject4ConnectedAccounts": ".event_stream_cloud_event_connection_created_object_4_connected_accounts",
-    "EventStreamCloudEventConnectionCreatedObject4Metadata": ".event_stream_cloud_event_connection_created_object_4_metadata",
-    "EventStreamCloudEventConnectionCreatedObject4Options": ".event_stream_cloud_event_connection_created_object_4_options",
-    "EventStreamCloudEventConnectionCreatedObject4OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_created_object_4_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionCreatedObject4OptionsShouldTrustEmailVerifiedConnectionEnum": ".event_stream_cloud_event_connection_created_object_4_options_should_trust_email_verified_connection_enum",
-    "EventStreamCloudEventConnectionCreatedObject4OptionsUpstreamParams": ".event_stream_cloud_event_connection_created_object_4_options_upstream_params",
-    "EventStreamCloudEventConnectionCreatedObject4StrategyEnum": ".event_stream_cloud_event_connection_created_object_4_strategy_enum",
-    "EventStreamCloudEventConnectionCreatedObject5": ".event_stream_cloud_event_connection_created_object_5",
-    "EventStreamCloudEventConnectionCreatedObject5Authentication": ".event_stream_cloud_event_connection_created_object_5_authentication",
-    "EventStreamCloudEventConnectionCreatedObject5ConnectedAccounts": ".event_stream_cloud_event_connection_created_object_5_connected_accounts",
-    "EventStreamCloudEventConnectionCreatedObject5Metadata": ".event_stream_cloud_event_connection_created_object_5_metadata",
-    "EventStreamCloudEventConnectionCreatedObject5Options": ".event_stream_cloud_event_connection_created_object_5_options",
-    "EventStreamCloudEventConnectionCreatedObject5OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_created_object_5_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionCreatedObject5OptionsUpstreamParams": ".event_stream_cloud_event_connection_created_object_5_options_upstream_params",
-    "EventStreamCloudEventConnectionCreatedObject5StrategyEnum": ".event_stream_cloud_event_connection_created_object_5_strategy_enum",
-    "EventStreamCloudEventConnectionCreatedObject6": ".event_stream_cloud_event_connection_created_object_6",
-    "EventStreamCloudEventConnectionCreatedObject6Authentication": ".event_stream_cloud_event_connection_created_object_6_authentication",
-    "EventStreamCloudEventConnectionCreatedObject6ConnectedAccounts": ".event_stream_cloud_event_connection_created_object_6_connected_accounts",
-    "EventStreamCloudEventConnectionCreatedObject6Metadata": ".event_stream_cloud_event_connection_created_object_6_metadata",
-    "EventStreamCloudEventConnectionCreatedObject6Options": ".event_stream_cloud_event_connection_created_object_6_options",
-    "EventStreamCloudEventConnectionCreatedObject6OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_created_object_6_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionCreatedObject6OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_created_object_6_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionCreatedObject6OptionsUpstreamParams": ".event_stream_cloud_event_connection_created_object_6_options_upstream_params",
-    "EventStreamCloudEventConnectionCreatedObject6StrategyEnum": ".event_stream_cloud_event_connection_created_object_6_strategy_enum",
-    "EventStreamCloudEventConnectionCreatedObject7": ".event_stream_cloud_event_connection_created_object_7",
-    "EventStreamCloudEventConnectionCreatedObject7Authentication": ".event_stream_cloud_event_connection_created_object_7_authentication",
-    "EventStreamCloudEventConnectionCreatedObject7ConnectedAccounts": ".event_stream_cloud_event_connection_created_object_7_connected_accounts",
-    "EventStreamCloudEventConnectionCreatedObject7Metadata": ".event_stream_cloud_event_connection_created_object_7_metadata",
-    "EventStreamCloudEventConnectionCreatedObject7Options": ".event_stream_cloud_event_connection_created_object_7_options",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_created_object_7_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsIdentityApiEnum": ".event_stream_cloud_event_connection_created_object_7_options_identity_api_enum",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_created_object_7_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsShouldTrustEmailVerifiedConnectionEnum": ".event_stream_cloud_event_connection_created_object_7_options_should_trust_email_verified_connection_enum",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsTenantDomainOne": ".event_stream_cloud_event_connection_created_object_7_options_tenant_domain_one",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsUpstreamParams": ".event_stream_cloud_event_connection_created_object_7_options_upstream_params",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsUseridAttributeEnum": ".event_stream_cloud_event_connection_created_object_7_options_userid_attribute_enum",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsWaadProtocolEnum": ".event_stream_cloud_event_connection_created_object_7_options_waad_protocol_enum",
-    "EventStreamCloudEventConnectionCreatedObject7StrategyEnum": ".event_stream_cloud_event_connection_created_object_7_strategy_enum",
-    "EventStreamCloudEventConnectionCreatedTypeEnum": ".event_stream_cloud_event_connection_created_type_enum",
-    "EventStreamCloudEventConnectionDeleted": ".event_stream_cloud_event_connection_deleted",
-    "EventStreamCloudEventConnectionDeletedCloudEvent": ".event_stream_cloud_event_connection_deleted_cloud_event",
-    "EventStreamCloudEventConnectionDeletedCloudEventTypeEnum": ".event_stream_cloud_event_connection_deleted_cloud_event_type_enum",
-    "EventStreamCloudEventConnectionDeletedData": ".event_stream_cloud_event_connection_deleted_data",
-    "EventStreamCloudEventConnectionDeletedObject": ".event_stream_cloud_event_connection_deleted_object",
-    "EventStreamCloudEventConnectionDeletedObject0": ".event_stream_cloud_event_connection_deleted_object_0",
-    "EventStreamCloudEventConnectionDeletedObject0Authentication": ".event_stream_cloud_event_connection_deleted_object_0_authentication",
-    "EventStreamCloudEventConnectionDeletedObject0ConnectedAccounts": ".event_stream_cloud_event_connection_deleted_object_0_connected_accounts",
-    "EventStreamCloudEventConnectionDeletedObject0Metadata": ".event_stream_cloud_event_connection_deleted_object_0_metadata",
-    "EventStreamCloudEventConnectionDeletedObject0Options": ".event_stream_cloud_event_connection_deleted_object_0_options",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMap": ".event_stream_cloud_event_connection_deleted_object_0_options_attribute_map",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMapAttributes": ".event_stream_cloud_event_connection_deleted_object_0_options_attribute_map_attributes",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMapMappingModeEnum": ".event_stream_cloud_event_connection_deleted_object_0_options_attribute_map_mapping_mode_enum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsConnectionSettings": ".event_stream_cloud_event_connection_deleted_object_0_options_connection_settings",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsConnectionSettingsPkceEnum": ".event_stream_cloud_event_connection_deleted_object_0_options_connection_settings_pkce_enum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsDpopSigningAlgEnum": ".event_stream_cloud_event_connection_deleted_object_0_options_dpop_signing_alg_enum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_deleted_object_0_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsIdTokenSignedResponseAlgsItemEnum": ".event_stream_cloud_event_connection_deleted_object_0_options_id_token_signed_response_algs_item_enum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsOidcMetadata": ".event_stream_cloud_event_connection_deleted_object_0_options_oidc_metadata",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsSchemaVersionEnum": ".event_stream_cloud_event_connection_deleted_object_0_options_schema_version_enum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_deleted_object_0_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthMethodEnum": ".event_stream_cloud_event_connection_deleted_object_0_options_token_endpoint_auth_method_enum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthSigningAlgEnum": ".event_stream_cloud_event_connection_deleted_object_0_options_token_endpoint_auth_signing_alg_enum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointJwtcaAudFormatEnum": ".event_stream_cloud_event_connection_deleted_object_0_options_token_endpoint_jwtca_aud_format_enum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsTypeEnum": ".event_stream_cloud_event_connection_deleted_object_0_options_type_enum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsUpstreamParams": ".event_stream_cloud_event_connection_deleted_object_0_options_upstream_params",
-    "EventStreamCloudEventConnectionDeletedObject0StrategyEnum": ".event_stream_cloud_event_connection_deleted_object_0_strategy_enum",
-    "EventStreamCloudEventConnectionDeletedObject1": ".event_stream_cloud_event_connection_deleted_object_1",
-    "EventStreamCloudEventConnectionDeletedObject1Authentication": ".event_stream_cloud_event_connection_deleted_object_1_authentication",
-    "EventStreamCloudEventConnectionDeletedObject1ConnectedAccounts": ".event_stream_cloud_event_connection_deleted_object_1_connected_accounts",
-    "EventStreamCloudEventConnectionDeletedObject1Metadata": ".event_stream_cloud_event_connection_deleted_object_1_metadata",
-    "EventStreamCloudEventConnectionDeletedObject1Options": ".event_stream_cloud_event_connection_deleted_object_1_options",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMap": ".event_stream_cloud_event_connection_deleted_object_1_options_attribute_map",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMapAttributes": ".event_stream_cloud_event_connection_deleted_object_1_options_attribute_map_attributes",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMapMappingModeEnum": ".event_stream_cloud_event_connection_deleted_object_1_options_attribute_map_mapping_mode_enum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsConnectionSettings": ".event_stream_cloud_event_connection_deleted_object_1_options_connection_settings",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsConnectionSettingsPkceEnum": ".event_stream_cloud_event_connection_deleted_object_1_options_connection_settings_pkce_enum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsDpopSigningAlgEnum": ".event_stream_cloud_event_connection_deleted_object_1_options_dpop_signing_alg_enum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_deleted_object_1_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsIdTokenSignedResponseAlgsItemEnum": ".event_stream_cloud_event_connection_deleted_object_1_options_id_token_signed_response_algs_item_enum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsOidcMetadata": ".event_stream_cloud_event_connection_deleted_object_1_options_oidc_metadata",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsSchemaVersionEnum": ".event_stream_cloud_event_connection_deleted_object_1_options_schema_version_enum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_deleted_object_1_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthMethodEnum": ".event_stream_cloud_event_connection_deleted_object_1_options_token_endpoint_auth_method_enum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthSigningAlgEnum": ".event_stream_cloud_event_connection_deleted_object_1_options_token_endpoint_auth_signing_alg_enum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointJwtcaAudFormatEnum": ".event_stream_cloud_event_connection_deleted_object_1_options_token_endpoint_jwtca_aud_format_enum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsTypeEnum": ".event_stream_cloud_event_connection_deleted_object_1_options_type_enum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsUpstreamParams": ".event_stream_cloud_event_connection_deleted_object_1_options_upstream_params",
-    "EventStreamCloudEventConnectionDeletedObject1StrategyEnum": ".event_stream_cloud_event_connection_deleted_object_1_strategy_enum",
-    "EventStreamCloudEventConnectionDeletedObject2": ".event_stream_cloud_event_connection_deleted_object_2",
-    "EventStreamCloudEventConnectionDeletedObject2Authentication": ".event_stream_cloud_event_connection_deleted_object_2_authentication",
-    "EventStreamCloudEventConnectionDeletedObject2ConnectedAccounts": ".event_stream_cloud_event_connection_deleted_object_2_connected_accounts",
-    "EventStreamCloudEventConnectionDeletedObject2Metadata": ".event_stream_cloud_event_connection_deleted_object_2_metadata",
-    "EventStreamCloudEventConnectionDeletedObject2Options": ".event_stream_cloud_event_connection_deleted_object_2_options",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsAssertionDecryptionSettings": ".event_stream_cloud_event_connection_deleted_object_2_options_assertion_decryption_settings",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum": ".event_stream_cloud_event_connection_deleted_object_2_options_assertion_decryption_settings_algorithm_profile_enum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsDigestAlgorithmEnum": ".event_stream_cloud_event_connection_deleted_object_2_options_digest_algorithm_enum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsFieldsMap": ".event_stream_cloud_event_connection_deleted_object_2_options_fields_map",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsIdpinitiated": ".event_stream_cloud_event_connection_deleted_object_2_options_idpinitiated",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsIdpinitiatedClientProtocolEnum": ".event_stream_cloud_event_connection_deleted_object_2_options_idpinitiated_client_protocol_enum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsProtocolBindingEnum": ".event_stream_cloud_event_connection_deleted_object_2_options_protocol_binding_enum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_deleted_object_2_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsSignatureAlgorithmEnum": ".event_stream_cloud_event_connection_deleted_object_2_options_signature_algorithm_enum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsSubject": ".event_stream_cloud_event_connection_deleted_object_2_options_subject",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsUpstreamParams": ".event_stream_cloud_event_connection_deleted_object_2_options_upstream_params",
-    "EventStreamCloudEventConnectionDeletedObject2StrategyEnum": ".event_stream_cloud_event_connection_deleted_object_2_strategy_enum",
-    "EventStreamCloudEventConnectionDeletedObject3": ".event_stream_cloud_event_connection_deleted_object_3",
-    "EventStreamCloudEventConnectionDeletedObject3Authentication": ".event_stream_cloud_event_connection_deleted_object_3_authentication",
-    "EventStreamCloudEventConnectionDeletedObject3ConnectedAccounts": ".event_stream_cloud_event_connection_deleted_object_3_connected_accounts",
-    "EventStreamCloudEventConnectionDeletedObject3Metadata": ".event_stream_cloud_event_connection_deleted_object_3_metadata",
-    "EventStreamCloudEventConnectionDeletedObject3Options": ".event_stream_cloud_event_connection_deleted_object_3_options",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsAssertionDecryptionSettings": ".event_stream_cloud_event_connection_deleted_object_3_options_assertion_decryption_settings",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum": ".event_stream_cloud_event_connection_deleted_object_3_options_assertion_decryption_settings_algorithm_profile_enum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsDigestAlgorithmEnum": ".event_stream_cloud_event_connection_deleted_object_3_options_digest_algorithm_enum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsIdpinitiated": ".event_stream_cloud_event_connection_deleted_object_3_options_idpinitiated",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsIdpinitiatedClientProtocolEnum": ".event_stream_cloud_event_connection_deleted_object_3_options_idpinitiated_client_protocol_enum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsProtocolBindingEnum": ".event_stream_cloud_event_connection_deleted_object_3_options_protocol_binding_enum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_deleted_object_3_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsSignatureAlgorithmEnum": ".event_stream_cloud_event_connection_deleted_object_3_options_signature_algorithm_enum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsSubject": ".event_stream_cloud_event_connection_deleted_object_3_options_subject",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsUpstreamParams": ".event_stream_cloud_event_connection_deleted_object_3_options_upstream_params",
-    "EventStreamCloudEventConnectionDeletedObject3StrategyEnum": ".event_stream_cloud_event_connection_deleted_object_3_strategy_enum",
-    "EventStreamCloudEventConnectionDeletedObject4": ".event_stream_cloud_event_connection_deleted_object_4",
-    "EventStreamCloudEventConnectionDeletedObject4Authentication": ".event_stream_cloud_event_connection_deleted_object_4_authentication",
-    "EventStreamCloudEventConnectionDeletedObject4ConnectedAccounts": ".event_stream_cloud_event_connection_deleted_object_4_connected_accounts",
-    "EventStreamCloudEventConnectionDeletedObject4Metadata": ".event_stream_cloud_event_connection_deleted_object_4_metadata",
-    "EventStreamCloudEventConnectionDeletedObject4Options": ".event_stream_cloud_event_connection_deleted_object_4_options",
-    "EventStreamCloudEventConnectionDeletedObject4OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_deleted_object_4_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionDeletedObject4OptionsShouldTrustEmailVerifiedConnectionEnum": ".event_stream_cloud_event_connection_deleted_object_4_options_should_trust_email_verified_connection_enum",
-    "EventStreamCloudEventConnectionDeletedObject4OptionsUpstreamParams": ".event_stream_cloud_event_connection_deleted_object_4_options_upstream_params",
-    "EventStreamCloudEventConnectionDeletedObject4StrategyEnum": ".event_stream_cloud_event_connection_deleted_object_4_strategy_enum",
-    "EventStreamCloudEventConnectionDeletedObject5": ".event_stream_cloud_event_connection_deleted_object_5",
-    "EventStreamCloudEventConnectionDeletedObject5Authentication": ".event_stream_cloud_event_connection_deleted_object_5_authentication",
-    "EventStreamCloudEventConnectionDeletedObject5ConnectedAccounts": ".event_stream_cloud_event_connection_deleted_object_5_connected_accounts",
-    "EventStreamCloudEventConnectionDeletedObject5Metadata": ".event_stream_cloud_event_connection_deleted_object_5_metadata",
-    "EventStreamCloudEventConnectionDeletedObject5Options": ".event_stream_cloud_event_connection_deleted_object_5_options",
-    "EventStreamCloudEventConnectionDeletedObject5OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_deleted_object_5_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionDeletedObject5OptionsUpstreamParams": ".event_stream_cloud_event_connection_deleted_object_5_options_upstream_params",
-    "EventStreamCloudEventConnectionDeletedObject5StrategyEnum": ".event_stream_cloud_event_connection_deleted_object_5_strategy_enum",
-    "EventStreamCloudEventConnectionDeletedObject6": ".event_stream_cloud_event_connection_deleted_object_6",
-    "EventStreamCloudEventConnectionDeletedObject6Authentication": ".event_stream_cloud_event_connection_deleted_object_6_authentication",
-    "EventStreamCloudEventConnectionDeletedObject6ConnectedAccounts": ".event_stream_cloud_event_connection_deleted_object_6_connected_accounts",
-    "EventStreamCloudEventConnectionDeletedObject6Metadata": ".event_stream_cloud_event_connection_deleted_object_6_metadata",
-    "EventStreamCloudEventConnectionDeletedObject6Options": ".event_stream_cloud_event_connection_deleted_object_6_options",
-    "EventStreamCloudEventConnectionDeletedObject6OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_deleted_object_6_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionDeletedObject6OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_deleted_object_6_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionDeletedObject6OptionsUpstreamParams": ".event_stream_cloud_event_connection_deleted_object_6_options_upstream_params",
-    "EventStreamCloudEventConnectionDeletedObject6StrategyEnum": ".event_stream_cloud_event_connection_deleted_object_6_strategy_enum",
-    "EventStreamCloudEventConnectionDeletedObject7": ".event_stream_cloud_event_connection_deleted_object_7",
-    "EventStreamCloudEventConnectionDeletedObject7Authentication": ".event_stream_cloud_event_connection_deleted_object_7_authentication",
-    "EventStreamCloudEventConnectionDeletedObject7ConnectedAccounts": ".event_stream_cloud_event_connection_deleted_object_7_connected_accounts",
-    "EventStreamCloudEventConnectionDeletedObject7Metadata": ".event_stream_cloud_event_connection_deleted_object_7_metadata",
-    "EventStreamCloudEventConnectionDeletedObject7Options": ".event_stream_cloud_event_connection_deleted_object_7_options",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_deleted_object_7_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsIdentityApiEnum": ".event_stream_cloud_event_connection_deleted_object_7_options_identity_api_enum",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_deleted_object_7_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsShouldTrustEmailVerifiedConnectionEnum": ".event_stream_cloud_event_connection_deleted_object_7_options_should_trust_email_verified_connection_enum",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsTenantDomainOne": ".event_stream_cloud_event_connection_deleted_object_7_options_tenant_domain_one",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsUpstreamParams": ".event_stream_cloud_event_connection_deleted_object_7_options_upstream_params",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsUseridAttributeEnum": ".event_stream_cloud_event_connection_deleted_object_7_options_userid_attribute_enum",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsWaadProtocolEnum": ".event_stream_cloud_event_connection_deleted_object_7_options_waad_protocol_enum",
-    "EventStreamCloudEventConnectionDeletedObject7StrategyEnum": ".event_stream_cloud_event_connection_deleted_object_7_strategy_enum",
-    "EventStreamCloudEventConnectionDeletedTypeEnum": ".event_stream_cloud_event_connection_deleted_type_enum",
-    "EventStreamCloudEventConnectionUpdated": ".event_stream_cloud_event_connection_updated",
-    "EventStreamCloudEventConnectionUpdatedCloudEvent": ".event_stream_cloud_event_connection_updated_cloud_event",
-    "EventStreamCloudEventConnectionUpdatedCloudEventTypeEnum": ".event_stream_cloud_event_connection_updated_cloud_event_type_enum",
-    "EventStreamCloudEventConnectionUpdatedData": ".event_stream_cloud_event_connection_updated_data",
-    "EventStreamCloudEventConnectionUpdatedObject": ".event_stream_cloud_event_connection_updated_object",
-    "EventStreamCloudEventConnectionUpdatedObject0": ".event_stream_cloud_event_connection_updated_object_0",
-    "EventStreamCloudEventConnectionUpdatedObject0Authentication": ".event_stream_cloud_event_connection_updated_object_0_authentication",
-    "EventStreamCloudEventConnectionUpdatedObject0ConnectedAccounts": ".event_stream_cloud_event_connection_updated_object_0_connected_accounts",
-    "EventStreamCloudEventConnectionUpdatedObject0Metadata": ".event_stream_cloud_event_connection_updated_object_0_metadata",
-    "EventStreamCloudEventConnectionUpdatedObject0Options": ".event_stream_cloud_event_connection_updated_object_0_options",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMap": ".event_stream_cloud_event_connection_updated_object_0_options_attribute_map",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMapAttributes": ".event_stream_cloud_event_connection_updated_object_0_options_attribute_map_attributes",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMapMappingModeEnum": ".event_stream_cloud_event_connection_updated_object_0_options_attribute_map_mapping_mode_enum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsConnectionSettings": ".event_stream_cloud_event_connection_updated_object_0_options_connection_settings",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsConnectionSettingsPkceEnum": ".event_stream_cloud_event_connection_updated_object_0_options_connection_settings_pkce_enum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsDpopSigningAlgEnum": ".event_stream_cloud_event_connection_updated_object_0_options_dpop_signing_alg_enum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_updated_object_0_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsIdTokenSignedResponseAlgsItemEnum": ".event_stream_cloud_event_connection_updated_object_0_options_id_token_signed_response_algs_item_enum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsOidcMetadata": ".event_stream_cloud_event_connection_updated_object_0_options_oidc_metadata",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsSchemaVersionEnum": ".event_stream_cloud_event_connection_updated_object_0_options_schema_version_enum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_updated_object_0_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthMethodEnum": ".event_stream_cloud_event_connection_updated_object_0_options_token_endpoint_auth_method_enum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthSigningAlgEnum": ".event_stream_cloud_event_connection_updated_object_0_options_token_endpoint_auth_signing_alg_enum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointJwtcaAudFormatEnum": ".event_stream_cloud_event_connection_updated_object_0_options_token_endpoint_jwtca_aud_format_enum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsTypeEnum": ".event_stream_cloud_event_connection_updated_object_0_options_type_enum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsUpstreamParams": ".event_stream_cloud_event_connection_updated_object_0_options_upstream_params",
-    "EventStreamCloudEventConnectionUpdatedObject0StrategyEnum": ".event_stream_cloud_event_connection_updated_object_0_strategy_enum",
-    "EventStreamCloudEventConnectionUpdatedObject1": ".event_stream_cloud_event_connection_updated_object_1",
-    "EventStreamCloudEventConnectionUpdatedObject1Authentication": ".event_stream_cloud_event_connection_updated_object_1_authentication",
-    "EventStreamCloudEventConnectionUpdatedObject1ConnectedAccounts": ".event_stream_cloud_event_connection_updated_object_1_connected_accounts",
-    "EventStreamCloudEventConnectionUpdatedObject1Metadata": ".event_stream_cloud_event_connection_updated_object_1_metadata",
-    "EventStreamCloudEventConnectionUpdatedObject1Options": ".event_stream_cloud_event_connection_updated_object_1_options",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMap": ".event_stream_cloud_event_connection_updated_object_1_options_attribute_map",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMapAttributes": ".event_stream_cloud_event_connection_updated_object_1_options_attribute_map_attributes",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMapMappingModeEnum": ".event_stream_cloud_event_connection_updated_object_1_options_attribute_map_mapping_mode_enum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsConnectionSettings": ".event_stream_cloud_event_connection_updated_object_1_options_connection_settings",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsConnectionSettingsPkceEnum": ".event_stream_cloud_event_connection_updated_object_1_options_connection_settings_pkce_enum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsDpopSigningAlgEnum": ".event_stream_cloud_event_connection_updated_object_1_options_dpop_signing_alg_enum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_updated_object_1_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsIdTokenSignedResponseAlgsItemEnum": ".event_stream_cloud_event_connection_updated_object_1_options_id_token_signed_response_algs_item_enum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsOidcMetadata": ".event_stream_cloud_event_connection_updated_object_1_options_oidc_metadata",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsSchemaVersionEnum": ".event_stream_cloud_event_connection_updated_object_1_options_schema_version_enum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_updated_object_1_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthMethodEnum": ".event_stream_cloud_event_connection_updated_object_1_options_token_endpoint_auth_method_enum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthSigningAlgEnum": ".event_stream_cloud_event_connection_updated_object_1_options_token_endpoint_auth_signing_alg_enum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointJwtcaAudFormatEnum": ".event_stream_cloud_event_connection_updated_object_1_options_token_endpoint_jwtca_aud_format_enum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsTypeEnum": ".event_stream_cloud_event_connection_updated_object_1_options_type_enum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsUpstreamParams": ".event_stream_cloud_event_connection_updated_object_1_options_upstream_params",
-    "EventStreamCloudEventConnectionUpdatedObject1StrategyEnum": ".event_stream_cloud_event_connection_updated_object_1_strategy_enum",
-    "EventStreamCloudEventConnectionUpdatedObject2": ".event_stream_cloud_event_connection_updated_object_2",
-    "EventStreamCloudEventConnectionUpdatedObject2Authentication": ".event_stream_cloud_event_connection_updated_object_2_authentication",
-    "EventStreamCloudEventConnectionUpdatedObject2ConnectedAccounts": ".event_stream_cloud_event_connection_updated_object_2_connected_accounts",
-    "EventStreamCloudEventConnectionUpdatedObject2Metadata": ".event_stream_cloud_event_connection_updated_object_2_metadata",
-    "EventStreamCloudEventConnectionUpdatedObject2Options": ".event_stream_cloud_event_connection_updated_object_2_options",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsAssertionDecryptionSettings": ".event_stream_cloud_event_connection_updated_object_2_options_assertion_decryption_settings",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum": ".event_stream_cloud_event_connection_updated_object_2_options_assertion_decryption_settings_algorithm_profile_enum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsDigestAlgorithmEnum": ".event_stream_cloud_event_connection_updated_object_2_options_digest_algorithm_enum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsFieldsMap": ".event_stream_cloud_event_connection_updated_object_2_options_fields_map",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsIdpinitiated": ".event_stream_cloud_event_connection_updated_object_2_options_idpinitiated",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsIdpinitiatedClientProtocolEnum": ".event_stream_cloud_event_connection_updated_object_2_options_idpinitiated_client_protocol_enum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsProtocolBindingEnum": ".event_stream_cloud_event_connection_updated_object_2_options_protocol_binding_enum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_updated_object_2_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsSignatureAlgorithmEnum": ".event_stream_cloud_event_connection_updated_object_2_options_signature_algorithm_enum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsSubject": ".event_stream_cloud_event_connection_updated_object_2_options_subject",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsUpstreamParams": ".event_stream_cloud_event_connection_updated_object_2_options_upstream_params",
-    "EventStreamCloudEventConnectionUpdatedObject2StrategyEnum": ".event_stream_cloud_event_connection_updated_object_2_strategy_enum",
-    "EventStreamCloudEventConnectionUpdatedObject3": ".event_stream_cloud_event_connection_updated_object_3",
-    "EventStreamCloudEventConnectionUpdatedObject3Authentication": ".event_stream_cloud_event_connection_updated_object_3_authentication",
-    "EventStreamCloudEventConnectionUpdatedObject3ConnectedAccounts": ".event_stream_cloud_event_connection_updated_object_3_connected_accounts",
-    "EventStreamCloudEventConnectionUpdatedObject3Metadata": ".event_stream_cloud_event_connection_updated_object_3_metadata",
-    "EventStreamCloudEventConnectionUpdatedObject3Options": ".event_stream_cloud_event_connection_updated_object_3_options",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsAssertionDecryptionSettings": ".event_stream_cloud_event_connection_updated_object_3_options_assertion_decryption_settings",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum": ".event_stream_cloud_event_connection_updated_object_3_options_assertion_decryption_settings_algorithm_profile_enum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsDigestAlgorithmEnum": ".event_stream_cloud_event_connection_updated_object_3_options_digest_algorithm_enum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsIdpinitiated": ".event_stream_cloud_event_connection_updated_object_3_options_idpinitiated",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsIdpinitiatedClientProtocolEnum": ".event_stream_cloud_event_connection_updated_object_3_options_idpinitiated_client_protocol_enum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsProtocolBindingEnum": ".event_stream_cloud_event_connection_updated_object_3_options_protocol_binding_enum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_updated_object_3_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsSignatureAlgorithmEnum": ".event_stream_cloud_event_connection_updated_object_3_options_signature_algorithm_enum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsSubject": ".event_stream_cloud_event_connection_updated_object_3_options_subject",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsUpstreamParams": ".event_stream_cloud_event_connection_updated_object_3_options_upstream_params",
-    "EventStreamCloudEventConnectionUpdatedObject3StrategyEnum": ".event_stream_cloud_event_connection_updated_object_3_strategy_enum",
-    "EventStreamCloudEventConnectionUpdatedObject4": ".event_stream_cloud_event_connection_updated_object_4",
-    "EventStreamCloudEventConnectionUpdatedObject4Authentication": ".event_stream_cloud_event_connection_updated_object_4_authentication",
-    "EventStreamCloudEventConnectionUpdatedObject4ConnectedAccounts": ".event_stream_cloud_event_connection_updated_object_4_connected_accounts",
-    "EventStreamCloudEventConnectionUpdatedObject4Metadata": ".event_stream_cloud_event_connection_updated_object_4_metadata",
-    "EventStreamCloudEventConnectionUpdatedObject4Options": ".event_stream_cloud_event_connection_updated_object_4_options",
-    "EventStreamCloudEventConnectionUpdatedObject4OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_updated_object_4_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionUpdatedObject4OptionsShouldTrustEmailVerifiedConnectionEnum": ".event_stream_cloud_event_connection_updated_object_4_options_should_trust_email_verified_connection_enum",
-    "EventStreamCloudEventConnectionUpdatedObject4OptionsUpstreamParams": ".event_stream_cloud_event_connection_updated_object_4_options_upstream_params",
-    "EventStreamCloudEventConnectionUpdatedObject4StrategyEnum": ".event_stream_cloud_event_connection_updated_object_4_strategy_enum",
-    "EventStreamCloudEventConnectionUpdatedObject5": ".event_stream_cloud_event_connection_updated_object_5",
-    "EventStreamCloudEventConnectionUpdatedObject5Authentication": ".event_stream_cloud_event_connection_updated_object_5_authentication",
-    "EventStreamCloudEventConnectionUpdatedObject5ConnectedAccounts": ".event_stream_cloud_event_connection_updated_object_5_connected_accounts",
-    "EventStreamCloudEventConnectionUpdatedObject5Metadata": ".event_stream_cloud_event_connection_updated_object_5_metadata",
-    "EventStreamCloudEventConnectionUpdatedObject5Options": ".event_stream_cloud_event_connection_updated_object_5_options",
-    "EventStreamCloudEventConnectionUpdatedObject5OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_updated_object_5_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionUpdatedObject5OptionsUpstreamParams": ".event_stream_cloud_event_connection_updated_object_5_options_upstream_params",
-    "EventStreamCloudEventConnectionUpdatedObject5StrategyEnum": ".event_stream_cloud_event_connection_updated_object_5_strategy_enum",
-    "EventStreamCloudEventConnectionUpdatedObject6": ".event_stream_cloud_event_connection_updated_object_6",
-    "EventStreamCloudEventConnectionUpdatedObject6Authentication": ".event_stream_cloud_event_connection_updated_object_6_authentication",
-    "EventStreamCloudEventConnectionUpdatedObject6ConnectedAccounts": ".event_stream_cloud_event_connection_updated_object_6_connected_accounts",
-    "EventStreamCloudEventConnectionUpdatedObject6Metadata": ".event_stream_cloud_event_connection_updated_object_6_metadata",
-    "EventStreamCloudEventConnectionUpdatedObject6Options": ".event_stream_cloud_event_connection_updated_object_6_options",
-    "EventStreamCloudEventConnectionUpdatedObject6OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_updated_object_6_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionUpdatedObject6OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_updated_object_6_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionUpdatedObject6OptionsUpstreamParams": ".event_stream_cloud_event_connection_updated_object_6_options_upstream_params",
-    "EventStreamCloudEventConnectionUpdatedObject6StrategyEnum": ".event_stream_cloud_event_connection_updated_object_6_strategy_enum",
-    "EventStreamCloudEventConnectionUpdatedObject7": ".event_stream_cloud_event_connection_updated_object_7",
-    "EventStreamCloudEventConnectionUpdatedObject7Authentication": ".event_stream_cloud_event_connection_updated_object_7_authentication",
-    "EventStreamCloudEventConnectionUpdatedObject7ConnectedAccounts": ".event_stream_cloud_event_connection_updated_object_7_connected_accounts",
-    "EventStreamCloudEventConnectionUpdatedObject7Metadata": ".event_stream_cloud_event_connection_updated_object_7_metadata",
-    "EventStreamCloudEventConnectionUpdatedObject7Options": ".event_stream_cloud_event_connection_updated_object_7_options",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsFederatedConnectionsAccessTokens": ".event_stream_cloud_event_connection_updated_object_7_options_federated_connections_access_tokens",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsIdentityApiEnum": ".event_stream_cloud_event_connection_updated_object_7_options_identity_api_enum",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsSetUserRootAttributesEnum": ".event_stream_cloud_event_connection_updated_object_7_options_set_user_root_attributes_enum",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsShouldTrustEmailVerifiedConnectionEnum": ".event_stream_cloud_event_connection_updated_object_7_options_should_trust_email_verified_connection_enum",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsTenantDomainOne": ".event_stream_cloud_event_connection_updated_object_7_options_tenant_domain_one",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsUpstreamParams": ".event_stream_cloud_event_connection_updated_object_7_options_upstream_params",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsUseridAttributeEnum": ".event_stream_cloud_event_connection_updated_object_7_options_userid_attribute_enum",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsWaadProtocolEnum": ".event_stream_cloud_event_connection_updated_object_7_options_waad_protocol_enum",
-    "EventStreamCloudEventConnectionUpdatedObject7StrategyEnum": ".event_stream_cloud_event_connection_updated_object_7_strategy_enum",
-    "EventStreamCloudEventConnectionUpdatedTypeEnum": ".event_stream_cloud_event_connection_updated_type_enum",
     "EventStreamCloudEventContext": ".event_stream_cloud_event_context",
     "EventStreamCloudEventContextClient": ".event_stream_cloud_event_context_client",
     "EventStreamCloudEventContextClientMetadata": ".event_stream_cloud_event_context_client_metadata",
@@ -6134,7 +4604,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventOrgUpdatedObjectBrandingColors": ".event_stream_cloud_event_org_updated_object_branding_colors",
     "EventStreamCloudEventOrgUpdatedObjectMetadata": ".event_stream_cloud_event_org_updated_object_metadata",
     "EventStreamCloudEventOrgUpdatedTypeEnum": ".event_stream_cloud_event_org_updated_type_enum",
-    "EventStreamCloudEventSpecVersionEnum": ".event_stream_cloud_event_spec_version_enum",
     "EventStreamCloudEventUserCreated": ".event_stream_cloud_event_user_created",
     "EventStreamCloudEventUserCreatedCloudEvent": ".event_stream_cloud_event_user_created_cloud_event",
     "EventStreamCloudEventUserCreatedCloudEventTypeEnum": ".event_stream_cloud_event_user_created_cloud_event_type_enum",
@@ -6253,9 +4722,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamSubscribeEventsEventTypeEnum": ".event_stream_subscribe_events_event_type_enum",
     "EventStreamSubscribeEventsEventTypeParam": ".event_stream_subscribe_events_event_type_param",
     "EventStreamSubscribeEventsResponseContent": ".event_stream_subscribe_events_response_content",
-    "EventStreamSubscribeEventsResponseContent_ConnectionCreated": ".event_stream_subscribe_events_response_content",
-    "EventStreamSubscribeEventsResponseContent_ConnectionDeleted": ".event_stream_subscribe_events_response_content",
-    "EventStreamSubscribeEventsResponseContent_ConnectionUpdated": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_Error": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_GroupCreated": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_GroupDeleted": ".event_stream_subscribe_events_response_content",
@@ -6296,10 +4762,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExpressConfiguration": ".express_configuration",
     "ExpressConfigurationOrNull": ".express_configuration_or_null",
     "ExtensibilityEmailProviderCredentials": ".extensibility_email_provider_credentials",
-    "FedCmLogin": ".fed_cm_login",
-    "FedCmLoginGoogle": ".fed_cm_login_google",
-    "FedCmLoginGooglePatch": ".fed_cm_login_google_patch",
-    "FedCmLoginPatch": ".fed_cm_login_patch",
+    "FederatedConnectionTokenSet": ".federated_connection_token_set",
     "FlowAction": ".flow_action",
     "FlowActionActivecampaign": ".flow_action_activecampaign",
     "FlowActionActivecampaignListContacts": ".flow_action_activecampaign_list_contacts",
@@ -6882,7 +5345,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetConnectionEnabledClientsResponseContent": ".get_connection_enabled_clients_response_content",
     "GetConnectionProfileResponseContent": ".get_connection_profile_response_content",
     "GetConnectionProfileTemplateResponseContent": ".get_connection_profile_template_response_content",
-    "GetConnectionResponseContent": ".get_connection_response_content",
     "GetCustomDomainResponseContent": ".get_custom_domain_response_content",
     "GetCustomSigningKeysResponseContent": ".get_custom_signing_keys_response_content",
     "GetCustomTextsByLanguageResponseContent": ".get_custom_texts_by_language_response_content",
@@ -6935,9 +5397,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetOrganizationInvitationResponseContent": ".get_organization_invitation_response_content",
     "GetOrganizationResponseContent": ".get_organization_response_content",
     "GetPartialsResponseContent": ".get_partials_response_content",
-    "GetPhoneProviderProtectionResponseContent": ".get_phone_provider_protection_response_content",
     "GetPhoneTemplateResponseContent": ".get_phone_template_response_content",
-    "GetRateLimitPolicyResponseContent": ".get_rate_limit_policy_response_content",
     "GetRefreshTokenResponseContent": ".get_refresh_token_response_content",
     "GetRefreshTokensPaginatedResponseContent": ".get_refresh_tokens_paginated_response_content",
     "GetResourceServerResponseContent": ".get_resource_server_response_content",
@@ -6991,6 +5451,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IntegrationRequiredParamOption": ".integration_required_param_option",
     "IntegrationRequiredParamTypeEnum": ".integration_required_param_type_enum",
     "IntegrationSemVer": ".integration_sem_ver",
+    "InternalServerErrorBody": ".internal_server_error_body",
+    "InternalServerErrorBodyError": ".internal_server_error_body_error",
     "JobFileFormatEnum": ".job_file_format_enum",
     "LinkedClientConfiguration": ".linked_client_configuration",
     "ListActionBindingsPaginatedResponseContent": ".list_action_bindings_paginated_response_content",
@@ -7017,7 +5479,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListFlowsRequestParametersHydrateEnum": ".list_flows_request_parameters_hydrate_enum",
     "ListFlowsVaultConnectionsOffsetPaginatedResponseContent": ".list_flows_vault_connections_offset_paginated_response_content",
     "ListFormsOffsetPaginatedResponseContent": ".list_forms_offset_paginated_response_content",
-    "ListGroupRolesResponseContent": ".list_group_roles_response_content",
     "ListGroupsPaginatedResponseContent": ".list_groups_paginated_response_content",
     "ListGuardianPoliciesResponseContent": ".list_guardian_policies_response_content",
     "ListHooksOffsetPaginatedResponseContent": ".list_hooks_offset_paginated_response_content",
@@ -7027,20 +5488,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListOrganizationClientGrantsOffsetPaginatedResponseContent": ".list_organization_client_grants_offset_paginated_response_content",
     "ListOrganizationConnectionsOffsetPaginatedResponseContent": ".list_organization_connections_offset_paginated_response_content",
     "ListOrganizationDiscoveryDomainsResponseContent": ".list_organization_discovery_domains_response_content",
-    "ListOrganizationGroupRolesResponseContent": ".list_organization_group_roles_response_content",
-    "ListOrganizationGroupsResponseContent": ".list_organization_groups_response_content",
     "ListOrganizationInvitationsOffsetPaginatedResponseContent": ".list_organization_invitations_offset_paginated_response_content",
-    "ListOrganizationMemberEffectiveRolesResponseContent": ".list_organization_member_effective_roles_response_content",
-    "ListOrganizationMemberRoleSourceGroupsResponseContent": ".list_organization_member_role_source_groups_response_content",
     "ListOrganizationMemberRolesOffsetPaginatedResponseContent": ".list_organization_member_roles_offset_paginated_response_content",
     "ListOrganizationMembersPaginatedResponseContent": ".list_organization_members_paginated_response_content",
-    "ListOrganizationRoleMembersResponseContent": ".list_organization_role_members_response_content",
     "ListOrganizationsPaginatedResponseContent": ".list_organizations_paginated_response_content",
     "ListPhoneTemplatesResponseContent": ".list_phone_templates_response_content",
-    "ListRateLimitPoliciesPaginatedResponseContent": ".list_rate_limit_policies_paginated_response_content",
     "ListRefreshTokensPaginatedResponseContent": ".list_refresh_tokens_paginated_response_content",
     "ListResourceServerOffsetPaginatedResponseContent": ".list_resource_server_offset_paginated_response_content",
-    "ListRoleGroupsResponseContent": ".list_role_groups_response_content",
     "ListRolePermissionsOffsetPaginatedResponseContent": ".list_role_permissions_offset_paginated_response_content",
     "ListRoleUsersPaginatedResponseContent": ".list_role_users_paginated_response_content",
     "ListRolesOffsetPaginatedResponseContent": ".list_roles_offset_paginated_response_content",
@@ -7056,13 +5510,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListUserBlocksByIdentifierResponseContent": ".list_user_blocks_by_identifier_response_content",
     "ListUserBlocksResponseContent": ".list_user_blocks_response_content",
     "ListUserConnectedAccountsResponseContent": ".list_user_connected_accounts_response_content",
-    "ListUserEffectivePermissionRoleSourcesResponseContent": ".list_user_effective_permission_role_sources_response_content",
-    "ListUserEffectivePermissionsResponseContent": ".list_user_effective_permissions_response_content",
-    "ListUserEffectiveRolesResponseContent": ".list_user_effective_roles_response_content",
     "ListUserGrantsOffsetPaginatedResponseContent": ".list_user_grants_offset_paginated_response_content",
     "ListUserOrganizationsOffsetPaginatedResponseContent": ".list_user_organizations_offset_paginated_response_content",
     "ListUserPermissionsOffsetPaginatedResponseContent": ".list_user_permissions_offset_paginated_response_content",
-    "ListUserRoleSourceGroupsResponseContent": ".list_user_role_source_groups_response_content",
     "ListUserRolesOffsetPaginatedResponseContent": ".list_user_roles_offset_paginated_response_content",
     "ListUserSessionsPaginatedResponseContent": ".list_user_sessions_paginated_response_content",
     "ListUsersOffsetPaginatedResponseContent": ".list_users_offset_paginated_response_content",
@@ -7120,12 +5570,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MfaPolicyEnum": ".mfa_policy_enum",
     "NativeSocialLogin": ".native_social_login",
     "NativeSocialLoginApple": ".native_social_login_apple",
-    "NativeSocialLoginApplePatch": ".native_social_login_apple_patch",
     "NativeSocialLoginFacebook": ".native_social_login_facebook",
-    "NativeSocialLoginFacebookPatch": ".native_social_login_facebook_patch",
     "NativeSocialLoginGoogle": ".native_social_login_google",
-    "NativeSocialLoginGooglePatch": ".native_social_login_google_patch",
-    "NativeSocialLoginPatch": ".native_social_login_patch",
     "NetworkAclAction": ".network_acl_action",
     "NetworkAclActionAllowEnum": ".network_acl_action_allow_enum",
     "NetworkAclActionBlockEnum": ".network_acl_action_block_enum",
@@ -7158,11 +5604,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrganizationInvitationInvitee": ".organization_invitation_invitee",
     "OrganizationInvitationInviter": ".organization_invitation_inviter",
     "OrganizationMember": ".organization_member",
-    "OrganizationMemberEffectiveRole": ".organization_member_effective_role",
-    "OrganizationMemberEffectiveRoleSource": ".organization_member_effective_role_source",
     "OrganizationMemberRole": ".organization_member_role",
     "OrganizationMetadata": ".organization_metadata",
-    "OrganizationThirdPartyClientAccessEnum": ".organization_third_party_client_access_enum",
     "OrganizationUsageEnum": ".organization_usage_enum",
     "PartialGroupsEnum": ".partial_groups_enum",
     "PartialPhoneTemplateContent": ".partial_phone_template_content",
@@ -7173,25 +5616,15 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PasswordMaxLengthExceededPolicyEnum": ".password_max_length_exceeded_policy_enum",
     "PasswordSequentialCharactersPolicyEnum": ".password_sequential_characters_policy_enum",
     "PatchClientCredentialResponseContent": ".patch_client_credential_response_content",
-    "PatchPhoneProviderProtectionResponseContent": ".patch_phone_provider_protection_response_content",
-    "PatchRateLimitPolicyConfigurationRequestContent": ".patch_rate_limit_policy_configuration_request_content",
-    "PatchRateLimitPolicyConfigurationRequestContentAction": ".patch_rate_limit_policy_configuration_request_content_action",
-    "PatchRateLimitPolicyConfigurationRequestContentActionAction": ".patch_rate_limit_policy_configuration_request_content_action_action",
-    "PatchRateLimitPolicyConfigurationRequestContentOne": ".patch_rate_limit_policy_configuration_request_content_one",
-    "PatchRateLimitPolicyConfigurationRequestContentOneAction": ".patch_rate_limit_policy_configuration_request_content_one_action",
-    "PatchRateLimitPolicyConfigurationRequestContentZero": ".patch_rate_limit_policy_configuration_request_content_zero",
-    "PatchRateLimitPolicyConfigurationRequestContentZeroAction": ".patch_rate_limit_policy_configuration_request_content_zero_action",
     "PatchSupplementalSignalsResponseContent": ".patch_supplemental_signals_response_content",
     "PermissionRequestPayload": ".permission_request_payload",
     "PermissionsResponsePayload": ".permissions_response_payload",
     "PhoneAttribute": ".phone_attribute",
-    "PhoneAttributeIdentifier": ".phone_attribute_identifier",
     "PhoneProviderChannelEnum": ".phone_provider_channel_enum",
     "PhoneProviderConfiguration": ".phone_provider_configuration",
     "PhoneProviderCredentials": ".phone_provider_credentials",
     "PhoneProviderDeliveryMethodEnum": ".phone_provider_delivery_method_enum",
     "PhoneProviderNameEnum": ".phone_provider_name_enum",
-    "PhoneProviderProtectionBackoffStrategyEnum": ".phone_provider_protection_backoff_strategy_enum",
     "PhoneProviderSchemaMasked": ".phone_provider_schema_masked",
     "PhoneTemplate": ".phone_template",
     "PhoneTemplateBody": ".phone_template_body",
@@ -7209,16 +5642,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PublicKeyCredential": ".public_key_credential",
     "PublicKeyCredentialAlgorithmEnum": ".public_key_credential_algorithm_enum",
     "PublicKeyCredentialTypeEnum": ".public_key_credential_type_enum",
-    "RateLimitPolicy": ".rate_limit_policy",
-    "RateLimitPolicyConfiguration": ".rate_limit_policy_configuration",
-    "RateLimitPolicyConfigurationAction": ".rate_limit_policy_configuration_action",
-    "RateLimitPolicyConfigurationActionAction": ".rate_limit_policy_configuration_action_action",
-    "RateLimitPolicyConfigurationOne": ".rate_limit_policy_configuration_one",
-    "RateLimitPolicyConfigurationOneAction": ".rate_limit_policy_configuration_one_action",
-    "RateLimitPolicyConfigurationZero": ".rate_limit_policy_configuration_zero",
-    "RateLimitPolicyConfigurationZeroAction": ".rate_limit_policy_configuration_zero_action",
-    "RateLimitPolicyConsumerEnum": ".rate_limit_policy_consumer_enum",
-    "RateLimitPolicyResourceEnum": ".rate_limit_policy_resource_enum",
     "RefreshTokenDate": ".refresh_token_date",
     "RefreshTokenDateObject": ".refresh_token_date_object",
     "RefreshTokenDevice": ".refresh_token_device",
@@ -7253,7 +5676,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ResourceServerVerificationKeyPemCertificate": ".resource_server_verification_key_pem_certificate",
     "RevokedSigningKeysResponseContent": ".revoked_signing_keys_response_content",
     "Role": ".role",
-    "RoleMember": ".role_member",
     "RoleUser": ".role_user",
     "RollbackActionModuleResponseContent": ".rollback_action_module_response_content",
     "RotateClientSecretResponseContent": ".rotate_client_secret_response_content",
@@ -7345,10 +5767,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SynchronizeGroupsEnum": ".synchronize_groups_enum",
     "SynchronizedGroupPayload": ".synchronized_group_payload",
     "TenantOidcLogoutSettings": ".tenant_oidc_logout_settings",
-    "TenantSettingsCountryCodes": ".tenant_settings_country_codes",
-    "TenantSettingsCountryCodesMode": ".tenant_settings_country_codes_mode",
-    "TenantSettingsCountryCodesModeResponse": ".tenant_settings_country_codes_mode_response",
-    "TenantSettingsCountryCodesResponse": ".tenant_settings_country_codes_response",
     "TenantSettingsDeviceFlow": ".tenant_settings_device_flow",
     "TenantSettingsDeviceFlowCharset": ".tenant_settings_device_flow_charset",
     "TenantSettingsDynamicClientRegistrationSecurityMode": ".tenant_settings_dynamic_client_registration_security_mode",
@@ -7356,7 +5774,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TenantSettingsFlags": ".tenant_settings_flags",
     "TenantSettingsGuardianPage": ".tenant_settings_guardian_page",
     "TenantSettingsMtls": ".tenant_settings_mtls",
-    "TenantSettingsNullableSecurityHeaders": ".tenant_settings_nullable_security_headers",
     "TenantSettingsPasswordPage": ".tenant_settings_password_page",
     "TenantSettingsResourceParameterProfile": ".tenant_settings_resource_parameter_profile",
     "TenantSettingsSessions": ".tenant_settings_sessions",
@@ -7371,12 +5788,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TokenQuota": ".token_quota",
     "TokenQuotaClientCredentials": ".token_quota_client_credentials",
     "TokenQuotaConfiguration": ".token_quota_configuration",
-    "TokenVaultPrivilegedAccessGrant": ".token_vault_privileged_access_grant",
-    "TokenVaultPrivilegedAccessIpAllowlistEntry": ".token_vault_privileged_access_ip_allowlist_entry",
     "TooManyRequestsErrorBody": ".too_many_requests_error_body",
     "TooManyRequestsErrorBodyError": ".too_many_requests_error_body_error",
-    "TooManyRequestsSchema": ".too_many_requests_schema",
-    "TooManyRequestsSchemaError": ".too_many_requests_schema_error",
     "TwilioProviderConfiguration": ".twilio_provider_configuration",
     "TwilioProviderCredentials": ".twilio_provider_credentials",
     "TwilioProviderDeliveryMethodEnum": ".twilio_provider_delivery_method_enum",
@@ -7391,7 +5804,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateBotDetectionSettingsResponseContent": ".update_bot_detection_settings_response_content",
     "UpdateBrandingColors": ".update_branding_colors",
     "UpdateBrandingFont": ".update_branding_font",
+    "UpdateBrandingIdentifiers": ".update_branding_identifiers",
+    "UpdateBrandingLoginDisplayEnum": ".update_branding_login_display_enum",
     "UpdateBrandingPageBackground": ".update_branding_page_background",
+    "UpdateBrandingPhoneDisplay": ".update_branding_phone_display",
+    "UpdateBrandingPhoneFormattingEnum": ".update_branding_phone_formatting_enum",
+    "UpdateBrandingPhoneMaskingEnum": ".update_branding_phone_masking_enum",
     "UpdateBrandingPhoneProviderResponseContent": ".update_branding_phone_provider_response_content",
     "UpdateBrandingResponseContent": ".update_branding_response_content",
     "UpdateBrandingThemeResponseContent": ".update_branding_theme_response_content",
@@ -7399,8 +5817,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateBruteForceSettingsResponseContent": ".update_brute_force_settings_response_content",
     "UpdateClientGrantResponseContent": ".update_client_grant_response_content",
     "UpdateClientResponseContent": ".update_client_response_content",
-    "UpdateConnectionOptions": ".update_connection_options",
     "UpdateConnectionProfileResponseContent": ".update_connection_profile_response_content",
+    "UpdateConnectionRequestContent": ".update_connection_request_content",
     "UpdateConnectionRequestContentAd": ".update_connection_request_content_ad",
     "UpdateConnectionRequestContentAdfs": ".update_connection_request_content_adfs",
     "UpdateConnectionRequestContentAmazon": ".update_connection_request_content_amazon",
@@ -7456,7 +5874,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateConnectionRequestContentWordpress": ".update_connection_request_content_wordpress",
     "UpdateConnectionRequestContentYahoo": ".update_connection_request_content_yahoo",
     "UpdateConnectionRequestContentYandex": ".update_connection_request_content_yandex",
-    "UpdateConnectionResponseContent": ".update_connection_response_content",
     "UpdateCustomDomainResponseContent": ".update_custom_domain_response_content",
     "UpdateDefaultCanonicalDomainResponseContent": ".update_default_canonical_domain_response_content",
     "UpdateDefaultCustomDomainResponseContent": ".update_default_custom_domain_response_content",
@@ -7486,7 +5903,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateOrganizationDiscoveryDomainResponseContent": ".update_organization_discovery_domain_response_content",
     "UpdateOrganizationResponseContent": ".update_organization_response_content",
     "UpdatePhoneTemplateResponseContent": ".update_phone_template_response_content",
-    "UpdateRateLimitPolicyResponseContent": ".update_rate_limit_policy_response_content",
     "UpdateRefreshTokenResponseContent": ".update_refresh_token_response_content",
     "UpdateResourceServerResponseContent": ".update_resource_server_response_content",
     "UpdateRiskAssessmentsSettingsNewDeviceResponseContent": ".update_risk_assessments_settings_new_device_response_content",
@@ -7529,12 +5945,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UserAuthenticationMethodProperties": ".user_authentication_method_properties",
     "UserAuthenticationMethodPropertiesEnum": ".user_authentication_method_properties_enum",
     "UserBlockIdentifier": ".user_block_identifier",
-    "UserEffectivePermissionResponseContent": ".user_effective_permission_response_content",
-    "UserEffectivePermissionRoleSourceEnum": ".user_effective_permission_role_source_enum",
-    "UserEffectivePermissionRoleSourceResponseContent": ".user_effective_permission_role_source_response_content",
-    "UserEffectivePermissionSourceEnum": ".user_effective_permission_source_enum",
-    "UserEffectiveRole": ".user_effective_role",
-    "UserEffectiveRoleSource": ".user_effective_role_source",
+    "UserDateSchema": ".user_date_schema",
     "UserEnrollmentAuthMethodEnum": ".user_enrollment_auth_method_enum",
     "UserEnrollmentStatusEnum": ".user_enrollment_status_enum",
     "UserGrant": ".user_grant",
@@ -7552,7 +5963,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UserResponseSchema": ".user_response_schema",
     "UsernameAllowedTypes": ".username_allowed_types",
     "UsernameAttribute": ".username_attribute",
-    "UsernameAttributeIdentifier": ".username_attribute_identifier",
     "UsernameValidation": ".username_validation",
     "UsersEnrollment": ".users_enrollment",
     "VerifiableCredentialTemplateResponse": ".verifiable_credential_template_response",
@@ -7561,8 +5971,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "VerifyEmailTicketResponseContent": ".verify_email_ticket_response_content",
     "X509CertificateCredential": ".x_509_certificate_credential",
     "X509CertificateCredentialTypeEnum": ".x_509_certificate_credential_type_enum",
-    "XssProtectionConfig": ".xss_protection_config",
-    "XssProtectionMode": ".xss_protection_mode",
 }
 
 
@@ -7662,6 +6070,8 @@ __all__ = [
     "AttackProtectionUpdateCaptchaRecaptchaV2",
     "AuthenticationMethodTypeEnum",
     "AuthenticationTypeEnum",
+    "BadRequestErrorBody",
+    "BadRequestErrorBodyError",
     "BadRequestSchema",
     "BadRequestSchemaError",
     "BotDetectionAllowlist",
@@ -7677,7 +6087,12 @@ __all__ = [
     "BotDetectionMonitoringModeEnabled",
     "BrandingColors",
     "BrandingFont",
+    "BrandingIdentifiers",
+    "BrandingLoginDisplayEnum",
     "BrandingPageBackground",
+    "BrandingPhoneDisplay",
+    "BrandingPhoneFormattingEnum",
+    "BrandingPhoneMaskingEnum",
     "BrandingThemeBorders",
     "BrandingThemeBordersButtonsStyleEnum",
     "BrandingThemeBordersInputsStyleEnum",
@@ -7820,8 +6235,8 @@ __all__ = [
     "ClientTokenExchangeConfiguration",
     "ClientTokenExchangeConfigurationOrNull",
     "ClientTokenExchangeTypeEnum",
-    "ClientTokenVaultPrivilegedAccessWithCredentialId",
-    "ClientTokenVaultPrivilegedAccessWithPublicKey",
+    "ConflictSchema",
+    "ConflictSchemaError",
     "ConnectedAccount",
     "ConnectedAccountAccessTypeEnum",
     "ConnectionAccessTokenUrloAuth1",
@@ -7841,6 +6256,7 @@ __all__ = [
     "ConnectionAppDomainAzureAd",
     "ConnectionAssertionDecryptionAlgorithmProfileEnum",
     "ConnectionAssertionDecryptionSettings",
+    "ConnectionAttributeIdentifierActive",
     "ConnectionAttributeMapAttributes",
     "ConnectionAttributeMapOidc",
     "ConnectionAttributeMapOkta",
@@ -7924,6 +6340,7 @@ __all__ = [
     "ConnectionDomainOkta",
     "ConnectionDpopSigningAlgEnum",
     "ConnectionDpopSigningAlgValuesSupported",
+    "ConnectionEmailAttributeIdentifier",
     "ConnectionEmailBodyEmail",
     "ConnectionEmailEmail",
     "ConnectionEmailEmailSyntax",
@@ -7947,10 +6364,10 @@ __all__ = [
     "ConnectionExtIsSuspended",
     "ConnectionExtIsSuspendedGoogleApps",
     "ConnectionExtProfile",
+    "ConnectionFederatedConnectionsAccessTokens",
     "ConnectionFieldsMap",
     "ConnectionFieldsMapSaml",
     "ConnectionFieldsMapSamlValue",
-    "ConnectionForList",
     "ConnectionForOrganization",
     "ConnectionForwardReqInfoSms",
     "ConnectionFreeformScopesAmazon",
@@ -7960,7 +6377,6 @@ __all__ = [
     "ConnectionFreeformScopesSalesforce",
     "ConnectionFreeformScopesWindowsLive",
     "ConnectionFromSms",
-    "ConnectionGatewayAuthentication",
     "ConnectionGatewayAuthenticationAudienceSms",
     "ConnectionGatewayAuthenticationMethodSms",
     "ConnectionGatewayAuthenticationSms",
@@ -7982,7 +6398,6 @@ __all__ = [
     "ConnectionId",
     "ConnectionIdTokenEncryptionAlgValuesSupported",
     "ConnectionIdTokenEncryptionEncValuesSupported",
-    "ConnectionIdTokenSessionExpirySupported",
     "ConnectionIdTokenSignedResponseAlgEnum",
     "ConnectionIdTokenSignedResponseAlgs",
     "ConnectionIdTokenSigningAlgValuesSupported",
@@ -7990,7 +6405,6 @@ __all__ = [
     "ConnectionIdentifierPrecedenceEnum",
     "ConnectionIdentityApiAzureAd",
     "ConnectionIdentityApiEnumAzureAd",
-    "ConnectionIdentityProviderEnum",
     "ConnectionImportMode",
     "ConnectionIpsAd",
     "ConnectionIsDomainConnection",
@@ -8012,7 +6426,6 @@ __all__ = [
     "ConnectionNonPersistentAttrs",
     "ConnectionOpPolicyUri",
     "ConnectionOpTosUri",
-    "ConnectionOptions",
     "ConnectionOptionsAd",
     "ConnectionOptionsAdfs",
     "ConnectionOptionsAmazon",
@@ -8096,6 +6509,7 @@ __all__ = [
     "ConnectionPasswordOptionsHistory",
     "ConnectionPasswordOptionsProfileData",
     "ConnectionPasswordPolicyEnum",
+    "ConnectionPhoneAttributeIdentifier",
     "ConnectionPhoneOtpAuthenticationMethod",
     "ConnectionPingFederateBaseUrl",
     "ConnectionPingFederateBaseUrlPingFederate",
@@ -8114,7 +6528,6 @@ __all__ = [
     "ConnectionProfileStrategyOverridesEnabledFeatures",
     "ConnectionProfileTemplate",
     "ConnectionProfileTemplateItem",
-    "ConnectionPropertiesOptions",
     "ConnectionProtocolBindingEnumSaml",
     "ConnectionProtocolBindingSaml",
     "ConnectionProviderEnumSms",
@@ -8135,116 +6548,117 @@ __all__ = [
     "ConnectionRequireRequestUriRegistration",
     "ConnectionRequiresUsername",
     "ConnectionResponseCommon",
+    "ConnectionResponseContent",
     "ConnectionResponseContentAd",
-    "ConnectionResponseContentAdStrategy",
     "ConnectionResponseContentAdfs",
-    "ConnectionResponseContentAdfsStrategy",
     "ConnectionResponseContentAmazon",
-    "ConnectionResponseContentAmazonStrategy",
     "ConnectionResponseContentApple",
-    "ConnectionResponseContentAppleStrategy",
     "ConnectionResponseContentAuth0",
     "ConnectionResponseContentAuth0Oidc",
-    "ConnectionResponseContentAuth0OidcStrategy",
-    "ConnectionResponseContentAuth0Strategy",
     "ConnectionResponseContentAzureAd",
-    "ConnectionResponseContentAzureAdStrategy",
     "ConnectionResponseContentBaidu",
-    "ConnectionResponseContentBaiduStrategy",
     "ConnectionResponseContentBitbucket",
-    "ConnectionResponseContentBitbucketStrategy",
     "ConnectionResponseContentBitly",
-    "ConnectionResponseContentBitlyStrategy",
     "ConnectionResponseContentBox",
-    "ConnectionResponseContentBoxStrategy",
     "ConnectionResponseContentCustom",
-    "ConnectionResponseContentCustomStrategy",
     "ConnectionResponseContentDaccount",
-    "ConnectionResponseContentDaccountStrategy",
     "ConnectionResponseContentDropbox",
-    "ConnectionResponseContentDropboxStrategy",
     "ConnectionResponseContentDwolla",
-    "ConnectionResponseContentDwollaStrategy",
     "ConnectionResponseContentEmail",
-    "ConnectionResponseContentEmailStrategy",
     "ConnectionResponseContentEvernote",
     "ConnectionResponseContentEvernoteSandbox",
-    "ConnectionResponseContentEvernoteSandboxStrategy",
-    "ConnectionResponseContentEvernoteStrategy",
     "ConnectionResponseContentExact",
-    "ConnectionResponseContentExactStrategy",
     "ConnectionResponseContentFacebook",
-    "ConnectionResponseContentFacebookStrategy",
     "ConnectionResponseContentFitbit",
-    "ConnectionResponseContentFitbitStrategy",
     "ConnectionResponseContentGitHub",
-    "ConnectionResponseContentGitHubStrategy",
     "ConnectionResponseContentGoogleApps",
-    "ConnectionResponseContentGoogleAppsStrategy",
     "ConnectionResponseContentGoogleOAuth2",
-    "ConnectionResponseContentGoogleOAuth2Strategy",
     "ConnectionResponseContentInstagram",
-    "ConnectionResponseContentInstagramStrategy",
     "ConnectionResponseContentIp",
-    "ConnectionResponseContentIpStrategy",
     "ConnectionResponseContentLine",
-    "ConnectionResponseContentLineStrategy",
     "ConnectionResponseContentLinkedin",
-    "ConnectionResponseContentLinkedinStrategy",
     "ConnectionResponseContentOAuth1",
-    "ConnectionResponseContentOAuth1Strategy",
     "ConnectionResponseContentOAuth2",
-    "ConnectionResponseContentOAuth2Strategy",
     "ConnectionResponseContentOffice365",
-    "ConnectionResponseContentOffice365Strategy",
     "ConnectionResponseContentOidc",
-    "ConnectionResponseContentOidcStrategy",
     "ConnectionResponseContentOkta",
-    "ConnectionResponseContentOktaStrategy",
     "ConnectionResponseContentPaypal",
     "ConnectionResponseContentPaypalSandbox",
-    "ConnectionResponseContentPaypalSandboxStrategy",
-    "ConnectionResponseContentPaypalStrategy",
     "ConnectionResponseContentPingFederate",
-    "ConnectionResponseContentPingFederateStrategy",
     "ConnectionResponseContentPlanningCenter",
-    "ConnectionResponseContentPlanningCenterStrategy",
     "ConnectionResponseContentSalesforce",
     "ConnectionResponseContentSalesforceCommunity",
-    "ConnectionResponseContentSalesforceCommunityStrategy",
     "ConnectionResponseContentSalesforceSandbox",
-    "ConnectionResponseContentSalesforceSandboxStrategy",
-    "ConnectionResponseContentSalesforceStrategy",
     "ConnectionResponseContentSaml",
-    "ConnectionResponseContentSamlStrategy",
     "ConnectionResponseContentSharepoint",
-    "ConnectionResponseContentSharepointStrategy",
     "ConnectionResponseContentShop",
-    "ConnectionResponseContentShopStrategy",
     "ConnectionResponseContentShopify",
-    "ConnectionResponseContentShopifyStrategy",
     "ConnectionResponseContentSms",
-    "ConnectionResponseContentSmsStrategy",
     "ConnectionResponseContentSoundcloud",
-    "ConnectionResponseContentSoundcloudStrategy",
     "ConnectionResponseContentThirtySevenSignals",
-    "ConnectionResponseContentThirtySevenSignalsStrategy",
     "ConnectionResponseContentTwitter",
-    "ConnectionResponseContentTwitterStrategy",
     "ConnectionResponseContentUntappd",
-    "ConnectionResponseContentUntappdStrategy",
     "ConnectionResponseContentVkontakte",
-    "ConnectionResponseContentVkontakteStrategy",
     "ConnectionResponseContentWeibo",
-    "ConnectionResponseContentWeiboStrategy",
     "ConnectionResponseContentWindowsLive",
-    "ConnectionResponseContentWindowsLiveStrategy",
     "ConnectionResponseContentWordpress",
-    "ConnectionResponseContentWordpressStrategy",
     "ConnectionResponseContentYahoo",
-    "ConnectionResponseContentYahooStrategy",
     "ConnectionResponseContentYandex",
-    "ConnectionResponseContentYandexStrategy",
+    "ConnectionResponseContent_Ad",
+    "ConnectionResponseContent_Adfs",
+    "ConnectionResponseContent_Amazon",
+    "ConnectionResponseContent_Apple",
+    "ConnectionResponseContent_Auth0",
+    "ConnectionResponseContent_Auth0Oidc",
+    "ConnectionResponseContent_Baidu",
+    "ConnectionResponseContent_Bitbucket",
+    "ConnectionResponseContent_Bitly",
+    "ConnectionResponseContent_Box",
+    "ConnectionResponseContent_Custom",
+    "ConnectionResponseContent_Daccount",
+    "ConnectionResponseContent_Dropbox",
+    "ConnectionResponseContent_Dwolla",
+    "ConnectionResponseContent_Email",
+    "ConnectionResponseContent_Evernote",
+    "ConnectionResponseContent_EvernoteSandbox",
+    "ConnectionResponseContent_Exact",
+    "ConnectionResponseContent_Facebook",
+    "ConnectionResponseContent_Fitbit",
+    "ConnectionResponseContent_Github",
+    "ConnectionResponseContent_GoogleApps",
+    "ConnectionResponseContent_GoogleOauth2",
+    "ConnectionResponseContent_Instagram",
+    "ConnectionResponseContent_Ip",
+    "ConnectionResponseContent_Line",
+    "ConnectionResponseContent_Linkedin",
+    "ConnectionResponseContent_Oauth1",
+    "ConnectionResponseContent_Oauth2",
+    "ConnectionResponseContent_Office365",
+    "ConnectionResponseContent_Oidc",
+    "ConnectionResponseContent_Okta",
+    "ConnectionResponseContent_Paypal",
+    "ConnectionResponseContent_PaypalSandbox",
+    "ConnectionResponseContent_Pingfederate",
+    "ConnectionResponseContent_Planningcenter",
+    "ConnectionResponseContent_Salesforce",
+    "ConnectionResponseContent_SalesforceCommunity",
+    "ConnectionResponseContent_SalesforceSandbox",
+    "ConnectionResponseContent_Samlp",
+    "ConnectionResponseContent_Sharepoint",
+    "ConnectionResponseContent_Shop",
+    "ConnectionResponseContent_Shopify",
+    "ConnectionResponseContent_Sms",
+    "ConnectionResponseContent_Soundcloud",
+    "ConnectionResponseContent_Thirtysevensignals",
+    "ConnectionResponseContent_Twitter",
+    "ConnectionResponseContent_Untappd",
+    "ConnectionResponseContent_Vkontakte",
+    "ConnectionResponseContent_Waad",
+    "ConnectionResponseContent_Weibo",
+    "ConnectionResponseContent_Windowslive",
+    "ConnectionResponseContent_Wordpress",
+    "ConnectionResponseContent_Yahoo",
+    "ConnectionResponseContent_Yandex",
     "ConnectionResponseModesSupported",
     "ConnectionResponseTypesSupported",
     "ConnectionScopeAmazon",
@@ -8334,14 +6748,12 @@ __all__ = [
     "ConnectionUserinfoEncryptionEncValuesSupported",
     "ConnectionUserinfoEndpoint",
     "ConnectionUserinfoSigningAlgValuesSupported",
+    "ConnectionUsernameAttributeIdentifier",
     "ConnectionUsernameValidationOptions",
     "ConnectionValidationOptions",
     "ConnectionWaadProtocol",
     "ConnectionWaadProtocolEnumAzureAd",
-    "ConnectionsDiscoveryUrl",
     "ConnectionsMetadata",
-    "ConnectionsOidcMetadata",
-    "ContentSecurityPolicyConfig",
     "CreateActionModuleResponseContent",
     "CreateActionModuleVersionResponseContent",
     "CreateActionResponseContent",
@@ -8353,117 +6765,117 @@ __all__ = [
     "CreateClientResponseContent",
     "CreateConnectionCommon",
     "CreateConnectionProfileResponseContent",
+    "CreateConnectionRequestContent",
     "CreateConnectionRequestContentAd",
-    "CreateConnectionRequestContentAdStrategy",
     "CreateConnectionRequestContentAdfs",
-    "CreateConnectionRequestContentAdfsStrategy",
     "CreateConnectionRequestContentAmazon",
-    "CreateConnectionRequestContentAmazonStrategy",
     "CreateConnectionRequestContentApple",
-    "CreateConnectionRequestContentAppleStrategy",
     "CreateConnectionRequestContentAuth0",
     "CreateConnectionRequestContentAuth0Oidc",
-    "CreateConnectionRequestContentAuth0OidcStrategy",
-    "CreateConnectionRequestContentAuth0Strategy",
     "CreateConnectionRequestContentAzureAd",
-    "CreateConnectionRequestContentAzureAdStrategy",
     "CreateConnectionRequestContentBaidu",
-    "CreateConnectionRequestContentBaiduStrategy",
     "CreateConnectionRequestContentBitbucket",
-    "CreateConnectionRequestContentBitbucketStrategy",
     "CreateConnectionRequestContentBitly",
-    "CreateConnectionRequestContentBitlyStrategy",
     "CreateConnectionRequestContentBox",
-    "CreateConnectionRequestContentBoxStrategy",
     "CreateConnectionRequestContentCustom",
-    "CreateConnectionRequestContentCustomStrategy",
     "CreateConnectionRequestContentDaccount",
-    "CreateConnectionRequestContentDaccountStrategy",
     "CreateConnectionRequestContentDropbox",
-    "CreateConnectionRequestContentDropboxStrategy",
     "CreateConnectionRequestContentDwolla",
-    "CreateConnectionRequestContentDwollaStrategy",
     "CreateConnectionRequestContentEmail",
-    "CreateConnectionRequestContentEmailStrategy",
     "CreateConnectionRequestContentEvernote",
     "CreateConnectionRequestContentEvernoteSandbox",
-    "CreateConnectionRequestContentEvernoteSandboxStrategy",
-    "CreateConnectionRequestContentEvernoteStrategy",
     "CreateConnectionRequestContentExact",
-    "CreateConnectionRequestContentExactStrategy",
     "CreateConnectionRequestContentFacebook",
-    "CreateConnectionRequestContentFacebookStrategy",
     "CreateConnectionRequestContentFitbit",
-    "CreateConnectionRequestContentFitbitStrategy",
     "CreateConnectionRequestContentGitHub",
-    "CreateConnectionRequestContentGitHubStrategy",
     "CreateConnectionRequestContentGoogleApps",
-    "CreateConnectionRequestContentGoogleAppsStrategy",
     "CreateConnectionRequestContentGoogleOAuth2",
-    "CreateConnectionRequestContentGoogleOAuth2Strategy",
     "CreateConnectionRequestContentInstagram",
-    "CreateConnectionRequestContentInstagramStrategy",
     "CreateConnectionRequestContentIp",
-    "CreateConnectionRequestContentIpStrategy",
     "CreateConnectionRequestContentLine",
-    "CreateConnectionRequestContentLineStrategy",
     "CreateConnectionRequestContentLinkedin",
-    "CreateConnectionRequestContentLinkedinStrategy",
     "CreateConnectionRequestContentOAuth1",
-    "CreateConnectionRequestContentOAuth1Strategy",
     "CreateConnectionRequestContentOAuth2",
-    "CreateConnectionRequestContentOAuth2Strategy",
     "CreateConnectionRequestContentOffice365",
-    "CreateConnectionRequestContentOffice365Strategy",
     "CreateConnectionRequestContentOidc",
-    "CreateConnectionRequestContentOidcStrategy",
     "CreateConnectionRequestContentOkta",
-    "CreateConnectionRequestContentOktaStrategy",
     "CreateConnectionRequestContentPaypal",
     "CreateConnectionRequestContentPaypalSandbox",
-    "CreateConnectionRequestContentPaypalSandboxStrategy",
-    "CreateConnectionRequestContentPaypalStrategy",
     "CreateConnectionRequestContentPingFederate",
-    "CreateConnectionRequestContentPingFederateStrategy",
     "CreateConnectionRequestContentPlanningCenter",
-    "CreateConnectionRequestContentPlanningCenterStrategy",
     "CreateConnectionRequestContentSalesforce",
     "CreateConnectionRequestContentSalesforceCommunity",
-    "CreateConnectionRequestContentSalesforceCommunityStrategy",
     "CreateConnectionRequestContentSalesforceSandbox",
-    "CreateConnectionRequestContentSalesforceSandboxStrategy",
-    "CreateConnectionRequestContentSalesforceStrategy",
     "CreateConnectionRequestContentSaml",
-    "CreateConnectionRequestContentSamlStrategy",
     "CreateConnectionRequestContentSharepoint",
-    "CreateConnectionRequestContentSharepointStrategy",
     "CreateConnectionRequestContentShop",
-    "CreateConnectionRequestContentShopStrategy",
     "CreateConnectionRequestContentShopify",
-    "CreateConnectionRequestContentShopifyStrategy",
     "CreateConnectionRequestContentSms",
-    "CreateConnectionRequestContentSmsStrategy",
     "CreateConnectionRequestContentSoundcloud",
-    "CreateConnectionRequestContentSoundcloudStrategy",
     "CreateConnectionRequestContentThirtySevenSignals",
-    "CreateConnectionRequestContentThirtySevenSignalsStrategy",
     "CreateConnectionRequestContentTwitter",
-    "CreateConnectionRequestContentTwitterStrategy",
     "CreateConnectionRequestContentUntappd",
-    "CreateConnectionRequestContentUntappdStrategy",
     "CreateConnectionRequestContentVkontakte",
-    "CreateConnectionRequestContentVkontakteStrategy",
     "CreateConnectionRequestContentWeibo",
-    "CreateConnectionRequestContentWeiboStrategy",
     "CreateConnectionRequestContentWindowsLive",
-    "CreateConnectionRequestContentWindowsLiveStrategy",
     "CreateConnectionRequestContentWordpress",
-    "CreateConnectionRequestContentWordpressStrategy",
     "CreateConnectionRequestContentYahoo",
-    "CreateConnectionRequestContentYahooStrategy",
     "CreateConnectionRequestContentYandex",
-    "CreateConnectionRequestContentYandexStrategy",
-    "CreateConnectionResponseContent",
+    "CreateConnectionRequestContent_Ad",
+    "CreateConnectionRequestContent_Adfs",
+    "CreateConnectionRequestContent_Amazon",
+    "CreateConnectionRequestContent_Apple",
+    "CreateConnectionRequestContent_Auth0",
+    "CreateConnectionRequestContent_Auth0Oidc",
+    "CreateConnectionRequestContent_Baidu",
+    "CreateConnectionRequestContent_Bitbucket",
+    "CreateConnectionRequestContent_Bitly",
+    "CreateConnectionRequestContent_Box",
+    "CreateConnectionRequestContent_Custom",
+    "CreateConnectionRequestContent_Daccount",
+    "CreateConnectionRequestContent_Dropbox",
+    "CreateConnectionRequestContent_Dwolla",
+    "CreateConnectionRequestContent_Email",
+    "CreateConnectionRequestContent_Evernote",
+    "CreateConnectionRequestContent_EvernoteSandbox",
+    "CreateConnectionRequestContent_Exact",
+    "CreateConnectionRequestContent_Facebook",
+    "CreateConnectionRequestContent_Fitbit",
+    "CreateConnectionRequestContent_Github",
+    "CreateConnectionRequestContent_GoogleApps",
+    "CreateConnectionRequestContent_GoogleOauth2",
+    "CreateConnectionRequestContent_Instagram",
+    "CreateConnectionRequestContent_Ip",
+    "CreateConnectionRequestContent_Line",
+    "CreateConnectionRequestContent_Linkedin",
+    "CreateConnectionRequestContent_Oauth1",
+    "CreateConnectionRequestContent_Oauth2",
+    "CreateConnectionRequestContent_Office365",
+    "CreateConnectionRequestContent_Oidc",
+    "CreateConnectionRequestContent_Okta",
+    "CreateConnectionRequestContent_Paypal",
+    "CreateConnectionRequestContent_PaypalSandbox",
+    "CreateConnectionRequestContent_Pingfederate",
+    "CreateConnectionRequestContent_Planningcenter",
+    "CreateConnectionRequestContent_Salesforce",
+    "CreateConnectionRequestContent_SalesforceCommunity",
+    "CreateConnectionRequestContent_SalesforceSandbox",
+    "CreateConnectionRequestContent_Samlp",
+    "CreateConnectionRequestContent_Sharepoint",
+    "CreateConnectionRequestContent_Shop",
+    "CreateConnectionRequestContent_Shopify",
+    "CreateConnectionRequestContent_Sms",
+    "CreateConnectionRequestContent_Soundcloud",
+    "CreateConnectionRequestContent_Thirtysevensignals",
+    "CreateConnectionRequestContent_Twitter",
+    "CreateConnectionRequestContent_Untappd",
+    "CreateConnectionRequestContent_Vkontakte",
+    "CreateConnectionRequestContent_Waad",
+    "CreateConnectionRequestContent_Weibo",
+    "CreateConnectionRequestContent_Windowslive",
+    "CreateConnectionRequestContent_Wordpress",
+    "CreateConnectionRequestContent_Yahoo",
+    "CreateConnectionRequestContent_Yandex",
     "CreateCustomDomainResponseContent",
     "CreateDirectoryProvisioningRequestContent",
     "CreateDirectoryProvisioningResponseContent",
@@ -8578,7 +6990,6 @@ __all__ = [
     "CreatePhoneTemplateResponseContent",
     "CreatePhoneTemplateTestNotificationResponseContent",
     "CreatePublicKeyDeviceCredentialResponseContent",
-    "CreateRateLimitPolicyResponseContent",
     "CreateResourceServerResponseContent",
     "CreateRoleResponseContent",
     "CreateRuleResponseContent",
@@ -8596,21 +7007,7 @@ __all__ = [
     "CreateVerificationEmailResponseContent",
     "CreatedAuthenticationMethodTypeEnum",
     "CreatedUserAuthenticationMethodTypeEnum",
-    "CredentialDeviceTypeEnum",
     "CredentialId",
-    "CrossAppAccessRequestingApp",
-    "CspDirectives",
-    "CspFlag",
-    "CspFlags",
-    "CspPolicies",
-    "CspPolicy",
-    "CspPolicyMode",
-    "CspPolicyReporting",
-    "CspReportTo",
-    "CspReportToEndpoint",
-    "CspReportToEndpoints",
-    "CspReportingEndpoints",
-    "CspReportingInfrastructure",
     "CustomDomain",
     "CustomDomainCustomClientIpHeader",
     "CustomDomainCustomClientIpHeaderEnum",
@@ -8652,7 +7049,6 @@ __all__ = [
     "DomainVerificationMethodNameEnum",
     "DomainVerificationStatusEnum",
     "EmailAttribute",
-    "EmailAttributeIdentifier",
     "EmailMailgunRegionEnum",
     "EmailProviderCredentials",
     "EmailProviderCredentialsSchema",
@@ -8680,375 +7076,6 @@ __all__ = [
     "EventStreamActionResponseContent",
     "EventStreamCloudEvent",
     "EventStreamCloudEventA0PurposeEnum",
-    "EventStreamCloudEventConnectionCreated",
-    "EventStreamCloudEventConnectionCreatedCloudEvent",
-    "EventStreamCloudEventConnectionCreatedCloudEventTypeEnum",
-    "EventStreamCloudEventConnectionCreatedData",
-    "EventStreamCloudEventConnectionCreatedObject",
-    "EventStreamCloudEventConnectionCreatedObject0",
-    "EventStreamCloudEventConnectionCreatedObject0Authentication",
-    "EventStreamCloudEventConnectionCreatedObject0ConnectedAccounts",
-    "EventStreamCloudEventConnectionCreatedObject0Metadata",
-    "EventStreamCloudEventConnectionCreatedObject0Options",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMap",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMapAttributes",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsAttributeMapMappingModeEnum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsConnectionSettings",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsConnectionSettingsPkceEnum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsDpopSigningAlgEnum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsIdTokenSignedResponseAlgsItemEnum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsOidcMetadata",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsSchemaVersionEnum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthMethodEnum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointAuthSigningAlgEnum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsTokenEndpointJwtcaAudFormatEnum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsTypeEnum",
-    "EventStreamCloudEventConnectionCreatedObject0OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionCreatedObject0StrategyEnum",
-    "EventStreamCloudEventConnectionCreatedObject1",
-    "EventStreamCloudEventConnectionCreatedObject1Authentication",
-    "EventStreamCloudEventConnectionCreatedObject1ConnectedAccounts",
-    "EventStreamCloudEventConnectionCreatedObject1Metadata",
-    "EventStreamCloudEventConnectionCreatedObject1Options",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMap",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMapAttributes",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsAttributeMapMappingModeEnum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsConnectionSettings",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsConnectionSettingsPkceEnum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsDpopSigningAlgEnum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsIdTokenSignedResponseAlgsItemEnum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsOidcMetadata",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsSchemaVersionEnum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthMethodEnum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointAuthSigningAlgEnum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsTokenEndpointJwtcaAudFormatEnum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsTypeEnum",
-    "EventStreamCloudEventConnectionCreatedObject1OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionCreatedObject1StrategyEnum",
-    "EventStreamCloudEventConnectionCreatedObject2",
-    "EventStreamCloudEventConnectionCreatedObject2Authentication",
-    "EventStreamCloudEventConnectionCreatedObject2ConnectedAccounts",
-    "EventStreamCloudEventConnectionCreatedObject2Metadata",
-    "EventStreamCloudEventConnectionCreatedObject2Options",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsAssertionDecryptionSettings",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsDigestAlgorithmEnum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsFieldsMap",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsIdpinitiated",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsIdpinitiatedClientProtocolEnum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsProtocolBindingEnum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsSignatureAlgorithmEnum",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsSubject",
-    "EventStreamCloudEventConnectionCreatedObject2OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionCreatedObject2StrategyEnum",
-    "EventStreamCloudEventConnectionCreatedObject3",
-    "EventStreamCloudEventConnectionCreatedObject3Authentication",
-    "EventStreamCloudEventConnectionCreatedObject3ConnectedAccounts",
-    "EventStreamCloudEventConnectionCreatedObject3Metadata",
-    "EventStreamCloudEventConnectionCreatedObject3Options",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsAssertionDecryptionSettings",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsDigestAlgorithmEnum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsIdpinitiated",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsIdpinitiatedClientProtocolEnum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsProtocolBindingEnum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsSignatureAlgorithmEnum",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsSubject",
-    "EventStreamCloudEventConnectionCreatedObject3OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionCreatedObject3StrategyEnum",
-    "EventStreamCloudEventConnectionCreatedObject4",
-    "EventStreamCloudEventConnectionCreatedObject4Authentication",
-    "EventStreamCloudEventConnectionCreatedObject4ConnectedAccounts",
-    "EventStreamCloudEventConnectionCreatedObject4Metadata",
-    "EventStreamCloudEventConnectionCreatedObject4Options",
-    "EventStreamCloudEventConnectionCreatedObject4OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionCreatedObject4OptionsShouldTrustEmailVerifiedConnectionEnum",
-    "EventStreamCloudEventConnectionCreatedObject4OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionCreatedObject4StrategyEnum",
-    "EventStreamCloudEventConnectionCreatedObject5",
-    "EventStreamCloudEventConnectionCreatedObject5Authentication",
-    "EventStreamCloudEventConnectionCreatedObject5ConnectedAccounts",
-    "EventStreamCloudEventConnectionCreatedObject5Metadata",
-    "EventStreamCloudEventConnectionCreatedObject5Options",
-    "EventStreamCloudEventConnectionCreatedObject5OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionCreatedObject5OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionCreatedObject5StrategyEnum",
-    "EventStreamCloudEventConnectionCreatedObject6",
-    "EventStreamCloudEventConnectionCreatedObject6Authentication",
-    "EventStreamCloudEventConnectionCreatedObject6ConnectedAccounts",
-    "EventStreamCloudEventConnectionCreatedObject6Metadata",
-    "EventStreamCloudEventConnectionCreatedObject6Options",
-    "EventStreamCloudEventConnectionCreatedObject6OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionCreatedObject6OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionCreatedObject6OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionCreatedObject6StrategyEnum",
-    "EventStreamCloudEventConnectionCreatedObject7",
-    "EventStreamCloudEventConnectionCreatedObject7Authentication",
-    "EventStreamCloudEventConnectionCreatedObject7ConnectedAccounts",
-    "EventStreamCloudEventConnectionCreatedObject7Metadata",
-    "EventStreamCloudEventConnectionCreatedObject7Options",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsIdentityApiEnum",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsShouldTrustEmailVerifiedConnectionEnum",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsTenantDomainOne",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsUseridAttributeEnum",
-    "EventStreamCloudEventConnectionCreatedObject7OptionsWaadProtocolEnum",
-    "EventStreamCloudEventConnectionCreatedObject7StrategyEnum",
-    "EventStreamCloudEventConnectionCreatedTypeEnum",
-    "EventStreamCloudEventConnectionDeleted",
-    "EventStreamCloudEventConnectionDeletedCloudEvent",
-    "EventStreamCloudEventConnectionDeletedCloudEventTypeEnum",
-    "EventStreamCloudEventConnectionDeletedData",
-    "EventStreamCloudEventConnectionDeletedObject",
-    "EventStreamCloudEventConnectionDeletedObject0",
-    "EventStreamCloudEventConnectionDeletedObject0Authentication",
-    "EventStreamCloudEventConnectionDeletedObject0ConnectedAccounts",
-    "EventStreamCloudEventConnectionDeletedObject0Metadata",
-    "EventStreamCloudEventConnectionDeletedObject0Options",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMap",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMapAttributes",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsAttributeMapMappingModeEnum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsConnectionSettings",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsConnectionSettingsPkceEnum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsDpopSigningAlgEnum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsIdTokenSignedResponseAlgsItemEnum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsOidcMetadata",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsSchemaVersionEnum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthMethodEnum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointAuthSigningAlgEnum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsTokenEndpointJwtcaAudFormatEnum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsTypeEnum",
-    "EventStreamCloudEventConnectionDeletedObject0OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionDeletedObject0StrategyEnum",
-    "EventStreamCloudEventConnectionDeletedObject1",
-    "EventStreamCloudEventConnectionDeletedObject1Authentication",
-    "EventStreamCloudEventConnectionDeletedObject1ConnectedAccounts",
-    "EventStreamCloudEventConnectionDeletedObject1Metadata",
-    "EventStreamCloudEventConnectionDeletedObject1Options",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMap",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMapAttributes",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsAttributeMapMappingModeEnum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsConnectionSettings",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsConnectionSettingsPkceEnum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsDpopSigningAlgEnum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsIdTokenSignedResponseAlgsItemEnum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsOidcMetadata",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsSchemaVersionEnum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthMethodEnum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointAuthSigningAlgEnum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsTokenEndpointJwtcaAudFormatEnum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsTypeEnum",
-    "EventStreamCloudEventConnectionDeletedObject1OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionDeletedObject1StrategyEnum",
-    "EventStreamCloudEventConnectionDeletedObject2",
-    "EventStreamCloudEventConnectionDeletedObject2Authentication",
-    "EventStreamCloudEventConnectionDeletedObject2ConnectedAccounts",
-    "EventStreamCloudEventConnectionDeletedObject2Metadata",
-    "EventStreamCloudEventConnectionDeletedObject2Options",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsAssertionDecryptionSettings",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsDigestAlgorithmEnum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsFieldsMap",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsIdpinitiated",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsIdpinitiatedClientProtocolEnum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsProtocolBindingEnum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsSignatureAlgorithmEnum",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsSubject",
-    "EventStreamCloudEventConnectionDeletedObject2OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionDeletedObject2StrategyEnum",
-    "EventStreamCloudEventConnectionDeletedObject3",
-    "EventStreamCloudEventConnectionDeletedObject3Authentication",
-    "EventStreamCloudEventConnectionDeletedObject3ConnectedAccounts",
-    "EventStreamCloudEventConnectionDeletedObject3Metadata",
-    "EventStreamCloudEventConnectionDeletedObject3Options",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsAssertionDecryptionSettings",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsDigestAlgorithmEnum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsIdpinitiated",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsIdpinitiatedClientProtocolEnum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsProtocolBindingEnum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsSignatureAlgorithmEnum",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsSubject",
-    "EventStreamCloudEventConnectionDeletedObject3OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionDeletedObject3StrategyEnum",
-    "EventStreamCloudEventConnectionDeletedObject4",
-    "EventStreamCloudEventConnectionDeletedObject4Authentication",
-    "EventStreamCloudEventConnectionDeletedObject4ConnectedAccounts",
-    "EventStreamCloudEventConnectionDeletedObject4Metadata",
-    "EventStreamCloudEventConnectionDeletedObject4Options",
-    "EventStreamCloudEventConnectionDeletedObject4OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionDeletedObject4OptionsShouldTrustEmailVerifiedConnectionEnum",
-    "EventStreamCloudEventConnectionDeletedObject4OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionDeletedObject4StrategyEnum",
-    "EventStreamCloudEventConnectionDeletedObject5",
-    "EventStreamCloudEventConnectionDeletedObject5Authentication",
-    "EventStreamCloudEventConnectionDeletedObject5ConnectedAccounts",
-    "EventStreamCloudEventConnectionDeletedObject5Metadata",
-    "EventStreamCloudEventConnectionDeletedObject5Options",
-    "EventStreamCloudEventConnectionDeletedObject5OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionDeletedObject5OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionDeletedObject5StrategyEnum",
-    "EventStreamCloudEventConnectionDeletedObject6",
-    "EventStreamCloudEventConnectionDeletedObject6Authentication",
-    "EventStreamCloudEventConnectionDeletedObject6ConnectedAccounts",
-    "EventStreamCloudEventConnectionDeletedObject6Metadata",
-    "EventStreamCloudEventConnectionDeletedObject6Options",
-    "EventStreamCloudEventConnectionDeletedObject6OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionDeletedObject6OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionDeletedObject6OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionDeletedObject6StrategyEnum",
-    "EventStreamCloudEventConnectionDeletedObject7",
-    "EventStreamCloudEventConnectionDeletedObject7Authentication",
-    "EventStreamCloudEventConnectionDeletedObject7ConnectedAccounts",
-    "EventStreamCloudEventConnectionDeletedObject7Metadata",
-    "EventStreamCloudEventConnectionDeletedObject7Options",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsIdentityApiEnum",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsShouldTrustEmailVerifiedConnectionEnum",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsTenantDomainOne",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsUseridAttributeEnum",
-    "EventStreamCloudEventConnectionDeletedObject7OptionsWaadProtocolEnum",
-    "EventStreamCloudEventConnectionDeletedObject7StrategyEnum",
-    "EventStreamCloudEventConnectionDeletedTypeEnum",
-    "EventStreamCloudEventConnectionUpdated",
-    "EventStreamCloudEventConnectionUpdatedCloudEvent",
-    "EventStreamCloudEventConnectionUpdatedCloudEventTypeEnum",
-    "EventStreamCloudEventConnectionUpdatedData",
-    "EventStreamCloudEventConnectionUpdatedObject",
-    "EventStreamCloudEventConnectionUpdatedObject0",
-    "EventStreamCloudEventConnectionUpdatedObject0Authentication",
-    "EventStreamCloudEventConnectionUpdatedObject0ConnectedAccounts",
-    "EventStreamCloudEventConnectionUpdatedObject0Metadata",
-    "EventStreamCloudEventConnectionUpdatedObject0Options",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMap",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMapAttributes",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsAttributeMapMappingModeEnum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsConnectionSettings",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsConnectionSettingsPkceEnum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsDpopSigningAlgEnum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsIdTokenSignedResponseAlgsItemEnum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsOidcMetadata",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsSchemaVersionEnum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthMethodEnum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointAuthSigningAlgEnum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsTokenEndpointJwtcaAudFormatEnum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsTypeEnum",
-    "EventStreamCloudEventConnectionUpdatedObject0OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionUpdatedObject0StrategyEnum",
-    "EventStreamCloudEventConnectionUpdatedObject1",
-    "EventStreamCloudEventConnectionUpdatedObject1Authentication",
-    "EventStreamCloudEventConnectionUpdatedObject1ConnectedAccounts",
-    "EventStreamCloudEventConnectionUpdatedObject1Metadata",
-    "EventStreamCloudEventConnectionUpdatedObject1Options",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMap",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMapAttributes",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsAttributeMapMappingModeEnum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsConnectionSettings",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsConnectionSettingsPkceEnum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsDpopSigningAlgEnum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsIdTokenSignedResponseAlgsItemEnum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsOidcMetadata",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsSchemaVersionEnum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthMethodEnum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointAuthSigningAlgEnum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsTokenEndpointJwtcaAudFormatEnum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsTypeEnum",
-    "EventStreamCloudEventConnectionUpdatedObject1OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionUpdatedObject1StrategyEnum",
-    "EventStreamCloudEventConnectionUpdatedObject2",
-    "EventStreamCloudEventConnectionUpdatedObject2Authentication",
-    "EventStreamCloudEventConnectionUpdatedObject2ConnectedAccounts",
-    "EventStreamCloudEventConnectionUpdatedObject2Metadata",
-    "EventStreamCloudEventConnectionUpdatedObject2Options",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsAssertionDecryptionSettings",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsAssertionDecryptionSettingsAlgorithmProfileEnum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsDigestAlgorithmEnum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsFieldsMap",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsIdpinitiated",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsIdpinitiatedClientProtocolEnum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsProtocolBindingEnum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsSignatureAlgorithmEnum",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsSubject",
-    "EventStreamCloudEventConnectionUpdatedObject2OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionUpdatedObject2StrategyEnum",
-    "EventStreamCloudEventConnectionUpdatedObject3",
-    "EventStreamCloudEventConnectionUpdatedObject3Authentication",
-    "EventStreamCloudEventConnectionUpdatedObject3ConnectedAccounts",
-    "EventStreamCloudEventConnectionUpdatedObject3Metadata",
-    "EventStreamCloudEventConnectionUpdatedObject3Options",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsAssertionDecryptionSettings",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsAssertionDecryptionSettingsAlgorithmProfileEnum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsDigestAlgorithmEnum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsIdpinitiated",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsIdpinitiatedClientProtocolEnum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsProtocolBindingEnum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsSignatureAlgorithmEnum",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsSubject",
-    "EventStreamCloudEventConnectionUpdatedObject3OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionUpdatedObject3StrategyEnum",
-    "EventStreamCloudEventConnectionUpdatedObject4",
-    "EventStreamCloudEventConnectionUpdatedObject4Authentication",
-    "EventStreamCloudEventConnectionUpdatedObject4ConnectedAccounts",
-    "EventStreamCloudEventConnectionUpdatedObject4Metadata",
-    "EventStreamCloudEventConnectionUpdatedObject4Options",
-    "EventStreamCloudEventConnectionUpdatedObject4OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionUpdatedObject4OptionsShouldTrustEmailVerifiedConnectionEnum",
-    "EventStreamCloudEventConnectionUpdatedObject4OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionUpdatedObject4StrategyEnum",
-    "EventStreamCloudEventConnectionUpdatedObject5",
-    "EventStreamCloudEventConnectionUpdatedObject5Authentication",
-    "EventStreamCloudEventConnectionUpdatedObject5ConnectedAccounts",
-    "EventStreamCloudEventConnectionUpdatedObject5Metadata",
-    "EventStreamCloudEventConnectionUpdatedObject5Options",
-    "EventStreamCloudEventConnectionUpdatedObject5OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionUpdatedObject5OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionUpdatedObject5StrategyEnum",
-    "EventStreamCloudEventConnectionUpdatedObject6",
-    "EventStreamCloudEventConnectionUpdatedObject6Authentication",
-    "EventStreamCloudEventConnectionUpdatedObject6ConnectedAccounts",
-    "EventStreamCloudEventConnectionUpdatedObject6Metadata",
-    "EventStreamCloudEventConnectionUpdatedObject6Options",
-    "EventStreamCloudEventConnectionUpdatedObject6OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionUpdatedObject6OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionUpdatedObject6OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionUpdatedObject6StrategyEnum",
-    "EventStreamCloudEventConnectionUpdatedObject7",
-    "EventStreamCloudEventConnectionUpdatedObject7Authentication",
-    "EventStreamCloudEventConnectionUpdatedObject7ConnectedAccounts",
-    "EventStreamCloudEventConnectionUpdatedObject7Metadata",
-    "EventStreamCloudEventConnectionUpdatedObject7Options",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsFederatedConnectionsAccessTokens",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsIdentityApiEnum",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsSetUserRootAttributesEnum",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsShouldTrustEmailVerifiedConnectionEnum",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsTenantDomainOne",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsUpstreamParams",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsUseridAttributeEnum",
-    "EventStreamCloudEventConnectionUpdatedObject7OptionsWaadProtocolEnum",
-    "EventStreamCloudEventConnectionUpdatedObject7StrategyEnum",
-    "EventStreamCloudEventConnectionUpdatedTypeEnum",
     "EventStreamCloudEventContext",
     "EventStreamCloudEventContextClient",
     "EventStreamCloudEventContextClientMetadata",
@@ -9275,7 +7302,6 @@ __all__ = [
     "EventStreamCloudEventOrgUpdatedObjectBrandingColors",
     "EventStreamCloudEventOrgUpdatedObjectMetadata",
     "EventStreamCloudEventOrgUpdatedTypeEnum",
-    "EventStreamCloudEventSpecVersionEnum",
     "EventStreamCloudEventUserCreated",
     "EventStreamCloudEventUserCreatedCloudEvent",
     "EventStreamCloudEventUserCreatedCloudEventTypeEnum",
@@ -9394,9 +7420,6 @@ __all__ = [
     "EventStreamSubscribeEventsEventTypeEnum",
     "EventStreamSubscribeEventsEventTypeParam",
     "EventStreamSubscribeEventsResponseContent",
-    "EventStreamSubscribeEventsResponseContent_ConnectionCreated",
-    "EventStreamSubscribeEventsResponseContent_ConnectionDeleted",
-    "EventStreamSubscribeEventsResponseContent_ConnectionUpdated",
     "EventStreamSubscribeEventsResponseContent_Error",
     "EventStreamSubscribeEventsResponseContent_GroupCreated",
     "EventStreamSubscribeEventsResponseContent_GroupDeleted",
@@ -9437,10 +7460,7 @@ __all__ = [
     "ExpressConfiguration",
     "ExpressConfigurationOrNull",
     "ExtensibilityEmailProviderCredentials",
-    "FedCmLogin",
-    "FedCmLoginGoogle",
-    "FedCmLoginGooglePatch",
-    "FedCmLoginPatch",
+    "FederatedConnectionTokenSet",
     "FlowAction",
     "FlowActionActivecampaign",
     "FlowActionActivecampaignListContacts",
@@ -10023,7 +8043,6 @@ __all__ = [
     "GetConnectionEnabledClientsResponseContent",
     "GetConnectionProfileResponseContent",
     "GetConnectionProfileTemplateResponseContent",
-    "GetConnectionResponseContent",
     "GetCustomDomainResponseContent",
     "GetCustomSigningKeysResponseContent",
     "GetCustomTextsByLanguageResponseContent",
@@ -10076,9 +8095,7 @@ __all__ = [
     "GetOrganizationInvitationResponseContent",
     "GetOrganizationResponseContent",
     "GetPartialsResponseContent",
-    "GetPhoneProviderProtectionResponseContent",
     "GetPhoneTemplateResponseContent",
-    "GetRateLimitPolicyResponseContent",
     "GetRefreshTokenResponseContent",
     "GetRefreshTokensPaginatedResponseContent",
     "GetResourceServerResponseContent",
@@ -10132,6 +8149,8 @@ __all__ = [
     "IntegrationRequiredParamOption",
     "IntegrationRequiredParamTypeEnum",
     "IntegrationSemVer",
+    "InternalServerErrorBody",
+    "InternalServerErrorBodyError",
     "JobFileFormatEnum",
     "LinkedClientConfiguration",
     "ListActionBindingsPaginatedResponseContent",
@@ -10158,7 +8177,6 @@ __all__ = [
     "ListFlowsRequestParametersHydrateEnum",
     "ListFlowsVaultConnectionsOffsetPaginatedResponseContent",
     "ListFormsOffsetPaginatedResponseContent",
-    "ListGroupRolesResponseContent",
     "ListGroupsPaginatedResponseContent",
     "ListGuardianPoliciesResponseContent",
     "ListHooksOffsetPaginatedResponseContent",
@@ -10168,20 +8186,13 @@ __all__ = [
     "ListOrganizationClientGrantsOffsetPaginatedResponseContent",
     "ListOrganizationConnectionsOffsetPaginatedResponseContent",
     "ListOrganizationDiscoveryDomainsResponseContent",
-    "ListOrganizationGroupRolesResponseContent",
-    "ListOrganizationGroupsResponseContent",
     "ListOrganizationInvitationsOffsetPaginatedResponseContent",
-    "ListOrganizationMemberEffectiveRolesResponseContent",
-    "ListOrganizationMemberRoleSourceGroupsResponseContent",
     "ListOrganizationMemberRolesOffsetPaginatedResponseContent",
     "ListOrganizationMembersPaginatedResponseContent",
-    "ListOrganizationRoleMembersResponseContent",
     "ListOrganizationsPaginatedResponseContent",
     "ListPhoneTemplatesResponseContent",
-    "ListRateLimitPoliciesPaginatedResponseContent",
     "ListRefreshTokensPaginatedResponseContent",
     "ListResourceServerOffsetPaginatedResponseContent",
-    "ListRoleGroupsResponseContent",
     "ListRolePermissionsOffsetPaginatedResponseContent",
     "ListRoleUsersPaginatedResponseContent",
     "ListRolesOffsetPaginatedResponseContent",
@@ -10197,13 +8208,9 @@ __all__ = [
     "ListUserBlocksByIdentifierResponseContent",
     "ListUserBlocksResponseContent",
     "ListUserConnectedAccountsResponseContent",
-    "ListUserEffectivePermissionRoleSourcesResponseContent",
-    "ListUserEffectivePermissionsResponseContent",
-    "ListUserEffectiveRolesResponseContent",
     "ListUserGrantsOffsetPaginatedResponseContent",
     "ListUserOrganizationsOffsetPaginatedResponseContent",
     "ListUserPermissionsOffsetPaginatedResponseContent",
-    "ListUserRoleSourceGroupsResponseContent",
     "ListUserRolesOffsetPaginatedResponseContent",
     "ListUserSessionsPaginatedResponseContent",
     "ListUsersOffsetPaginatedResponseContent",
@@ -10261,12 +8268,8 @@ __all__ = [
     "MfaPolicyEnum",
     "NativeSocialLogin",
     "NativeSocialLoginApple",
-    "NativeSocialLoginApplePatch",
     "NativeSocialLoginFacebook",
-    "NativeSocialLoginFacebookPatch",
     "NativeSocialLoginGoogle",
-    "NativeSocialLoginGooglePatch",
-    "NativeSocialLoginPatch",
     "NetworkAclAction",
     "NetworkAclActionAllowEnum",
     "NetworkAclActionBlockEnum",
@@ -10299,11 +8302,8 @@ __all__ = [
     "OrganizationInvitationInvitee",
     "OrganizationInvitationInviter",
     "OrganizationMember",
-    "OrganizationMemberEffectiveRole",
-    "OrganizationMemberEffectiveRoleSource",
     "OrganizationMemberRole",
     "OrganizationMetadata",
-    "OrganizationThirdPartyClientAccessEnum",
     "OrganizationUsageEnum",
     "PartialGroupsEnum",
     "PartialPhoneTemplateContent",
@@ -10314,25 +8314,15 @@ __all__ = [
     "PasswordMaxLengthExceededPolicyEnum",
     "PasswordSequentialCharactersPolicyEnum",
     "PatchClientCredentialResponseContent",
-    "PatchPhoneProviderProtectionResponseContent",
-    "PatchRateLimitPolicyConfigurationRequestContent",
-    "PatchRateLimitPolicyConfigurationRequestContentAction",
-    "PatchRateLimitPolicyConfigurationRequestContentActionAction",
-    "PatchRateLimitPolicyConfigurationRequestContentOne",
-    "PatchRateLimitPolicyConfigurationRequestContentOneAction",
-    "PatchRateLimitPolicyConfigurationRequestContentZero",
-    "PatchRateLimitPolicyConfigurationRequestContentZeroAction",
     "PatchSupplementalSignalsResponseContent",
     "PermissionRequestPayload",
     "PermissionsResponsePayload",
     "PhoneAttribute",
-    "PhoneAttributeIdentifier",
     "PhoneProviderChannelEnum",
     "PhoneProviderConfiguration",
     "PhoneProviderCredentials",
     "PhoneProviderDeliveryMethodEnum",
     "PhoneProviderNameEnum",
-    "PhoneProviderProtectionBackoffStrategyEnum",
     "PhoneProviderSchemaMasked",
     "PhoneTemplate",
     "PhoneTemplateBody",
@@ -10350,16 +8340,6 @@ __all__ = [
     "PublicKeyCredential",
     "PublicKeyCredentialAlgorithmEnum",
     "PublicKeyCredentialTypeEnum",
-    "RateLimitPolicy",
-    "RateLimitPolicyConfiguration",
-    "RateLimitPolicyConfigurationAction",
-    "RateLimitPolicyConfigurationActionAction",
-    "RateLimitPolicyConfigurationOne",
-    "RateLimitPolicyConfigurationOneAction",
-    "RateLimitPolicyConfigurationZero",
-    "RateLimitPolicyConfigurationZeroAction",
-    "RateLimitPolicyConsumerEnum",
-    "RateLimitPolicyResourceEnum",
     "RefreshTokenDate",
     "RefreshTokenDateObject",
     "RefreshTokenDevice",
@@ -10394,7 +8374,6 @@ __all__ = [
     "ResourceServerVerificationKeyPemCertificate",
     "RevokedSigningKeysResponseContent",
     "Role",
-    "RoleMember",
     "RoleUser",
     "RollbackActionModuleResponseContent",
     "RotateClientSecretResponseContent",
@@ -10486,10 +8465,6 @@ __all__ = [
     "SynchronizeGroupsEnum",
     "SynchronizedGroupPayload",
     "TenantOidcLogoutSettings",
-    "TenantSettingsCountryCodes",
-    "TenantSettingsCountryCodesMode",
-    "TenantSettingsCountryCodesModeResponse",
-    "TenantSettingsCountryCodesResponse",
     "TenantSettingsDeviceFlow",
     "TenantSettingsDeviceFlowCharset",
     "TenantSettingsDynamicClientRegistrationSecurityMode",
@@ -10497,7 +8472,6 @@ __all__ = [
     "TenantSettingsFlags",
     "TenantSettingsGuardianPage",
     "TenantSettingsMtls",
-    "TenantSettingsNullableSecurityHeaders",
     "TenantSettingsPasswordPage",
     "TenantSettingsResourceParameterProfile",
     "TenantSettingsSessions",
@@ -10512,12 +8486,8 @@ __all__ = [
     "TokenQuota",
     "TokenQuotaClientCredentials",
     "TokenQuotaConfiguration",
-    "TokenVaultPrivilegedAccessGrant",
-    "TokenVaultPrivilegedAccessIpAllowlistEntry",
     "TooManyRequestsErrorBody",
     "TooManyRequestsErrorBodyError",
-    "TooManyRequestsSchema",
-    "TooManyRequestsSchemaError",
     "TwilioProviderConfiguration",
     "TwilioProviderCredentials",
     "TwilioProviderDeliveryMethodEnum",
@@ -10532,7 +8502,12 @@ __all__ = [
     "UpdateBotDetectionSettingsResponseContent",
     "UpdateBrandingColors",
     "UpdateBrandingFont",
+    "UpdateBrandingIdentifiers",
+    "UpdateBrandingLoginDisplayEnum",
     "UpdateBrandingPageBackground",
+    "UpdateBrandingPhoneDisplay",
+    "UpdateBrandingPhoneFormattingEnum",
+    "UpdateBrandingPhoneMaskingEnum",
     "UpdateBrandingPhoneProviderResponseContent",
     "UpdateBrandingResponseContent",
     "UpdateBrandingThemeResponseContent",
@@ -10540,8 +8515,8 @@ __all__ = [
     "UpdateBruteForceSettingsResponseContent",
     "UpdateClientGrantResponseContent",
     "UpdateClientResponseContent",
-    "UpdateConnectionOptions",
     "UpdateConnectionProfileResponseContent",
+    "UpdateConnectionRequestContent",
     "UpdateConnectionRequestContentAd",
     "UpdateConnectionRequestContentAdfs",
     "UpdateConnectionRequestContentAmazon",
@@ -10597,7 +8572,6 @@ __all__ = [
     "UpdateConnectionRequestContentWordpress",
     "UpdateConnectionRequestContentYahoo",
     "UpdateConnectionRequestContentYandex",
-    "UpdateConnectionResponseContent",
     "UpdateCustomDomainResponseContent",
     "UpdateDefaultCanonicalDomainResponseContent",
     "UpdateDefaultCustomDomainResponseContent",
@@ -10627,7 +8601,6 @@ __all__ = [
     "UpdateOrganizationDiscoveryDomainResponseContent",
     "UpdateOrganizationResponseContent",
     "UpdatePhoneTemplateResponseContent",
-    "UpdateRateLimitPolicyResponseContent",
     "UpdateRefreshTokenResponseContent",
     "UpdateResourceServerResponseContent",
     "UpdateRiskAssessmentsSettingsNewDeviceResponseContent",
@@ -10670,12 +8643,7 @@ __all__ = [
     "UserAuthenticationMethodProperties",
     "UserAuthenticationMethodPropertiesEnum",
     "UserBlockIdentifier",
-    "UserEffectivePermissionResponseContent",
-    "UserEffectivePermissionRoleSourceEnum",
-    "UserEffectivePermissionRoleSourceResponseContent",
-    "UserEffectivePermissionSourceEnum",
-    "UserEffectiveRole",
-    "UserEffectiveRoleSource",
+    "UserDateSchema",
     "UserEnrollmentAuthMethodEnum",
     "UserEnrollmentStatusEnum",
     "UserGrant",
@@ -10693,7 +8661,6 @@ __all__ = [
     "UserResponseSchema",
     "UsernameAllowedTypes",
     "UsernameAttribute",
-    "UsernameAttributeIdentifier",
     "UsernameValidation",
     "UsersEnrollment",
     "VerifiableCredentialTemplateResponse",
@@ -10702,6 +8669,4 @@ __all__ = [
     "VerifyEmailTicketResponseContent",
     "X509CertificateCredential",
     "X509CertificateCredentialTypeEnum",
-    "XssProtectionConfig",
-    "XssProtectionMode",
 ]

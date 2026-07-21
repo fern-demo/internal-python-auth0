@@ -15,24 +15,17 @@ from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.bad_request_error import BadRequestError
 from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
+from ..errors.internal_server_error import InternalServerError
 from ..errors.not_found_error import NotFoundError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
-from ..types.connection_authentication_purpose import ConnectionAuthenticationPurpose
-from ..types.connection_connected_accounts_purpose import ConnectionConnectedAccountsPurpose
-from ..types.connection_for_list import ConnectionForList
-from ..types.connection_identity_provider_enum import ConnectionIdentityProviderEnum
-from ..types.connection_properties_options import ConnectionPropertiesOptions
+from ..types.connection_response_content import ConnectionResponseContent
 from ..types.connection_strategy_enum import ConnectionStrategyEnum
-from ..types.connections_metadata import ConnectionsMetadata
-from ..types.create_connection_response_content import CreateConnectionResponseContent
-from ..types.cross_app_access_requesting_app import CrossAppAccessRequestingApp
-from ..types.get_connection_response_content import GetConnectionResponseContent
+from ..types.create_connection_request_content import CreateConnectionRequestContent
 from ..types.list_connections_checkpoint_paginated_response_content import (
     ListConnectionsCheckpointPaginatedResponseContent,
 )
-from ..types.update_connection_options import UpdateConnectionOptions
-from ..types.update_connection_response_content import UpdateConnectionResponseContent
+from ..types.update_connection_request_content import UpdateConnectionRequestContent
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -51,27 +44,29 @@ class RawConnectionsClient:
         strategy: typing.Optional[typing.Union[ConnectionStrategyEnum, typing.Sequence[ConnectionStrategyEnum]]] = None,
         name: typing.Optional[str] = None,
         fields: typing.Optional[str] = None,
-        include_fields: typing.Optional[bool] = None,
+        include_fields: typing.Optional[bool] = True,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> SyncPager[ConnectionForList, ListConnectionsCheckpointPaginatedResponseContent]:
+    ) -> SyncPager[ConnectionResponseContent, ListConnectionsCheckpointPaginatedResponseContent]:
         """
-        Retrieves detailed list of all [connections](https://auth0.com/docs/authenticate/identity-providers) that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
+        Retrieves detailed list of all <a href="https://auth0.com/docs/authenticate/identity-providers">connections</a> that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
 
         This endpoint supports two types of pagination:
-
-        - Offset pagination
-        - Checkpoint pagination
+        <ul>
+        <li>Offset pagination</li>
+        <li>Checkpoint pagination</li>
+        </ul>
 
         Checkpoint pagination must be used if you need to retrieve more than 1000 connections.
 
-        **Checkpoint Pagination**
+        <h2>Checkpoint Pagination</h2>
 
         To search by checkpoint, use the following parameters:
+        <ul>
+        <li><code>from</code>: Optional id from which to start selection.</li>
+        <li><code>take</code>: The total amount of entries to retrieve when using the from parameter. Defaults to 50.</li>
+        </ul>
 
-        - `from`: Optional id from which to start selection.
-        - `take`: The total amount of entries to retrieve when using the from parameter. Defaults to 50.
-
-        **Note**: The first time you call this endpoint using checkpoint pagination, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no pages are remaining.
+        <b>Note</b>: The first time you call this endpoint using checkpoint pagination, omit the <code>from</code> parameter. If there are more results, a <code>next</code> value is included in the response. You can use this for subsequent API calls. When <code>next</code> is no longer included in the response, no pages are remaining.
 
         Parameters
         ----------
@@ -98,7 +93,7 @@ class RawConnectionsClient:
 
         Returns
         -------
-        SyncPager[ConnectionForList, ListConnectionsCheckpointPaginatedResponseContent]
+        SyncPager[ConnectionResponseContent, ListConnectionsCheckpointPaginatedResponseContent]
             The connections were retrieved.
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -180,6 +175,17 @@ class RawConnectionsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -190,104 +196,38 @@ class RawConnectionsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def create(
-        self,
-        *,
-        name: str,
-        strategy: ConnectionIdentityProviderEnum,
-        display_name: typing.Optional[str] = OMIT,
-        options: typing.Optional[ConnectionPropertiesOptions] = OMIT,
-        enabled_clients: typing.Optional[typing.Sequence[str]] = OMIT,
-        is_domain_connection: typing.Optional[bool] = OMIT,
-        show_as_button: typing.Optional[bool] = OMIT,
-        realms: typing.Optional[typing.Sequence[str]] = OMIT,
-        metadata: typing.Optional[ConnectionsMetadata] = OMIT,
-        authentication: typing.Optional[ConnectionAuthenticationPurpose] = OMIT,
-        connected_accounts: typing.Optional[ConnectionConnectedAccountsPurpose] = OMIT,
-        cross_app_access_requesting_app: typing.Optional[CrossAppAccessRequestingApp] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[CreateConnectionResponseContent]:
+        self, *, request: CreateConnectionRequestContent, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[ConnectionResponseContent]:
         """
-        Creates a new connection according to the JSON object received in `body`.
-
-        **Note:** If a connection with the same name was recently deleted and had a large number of associated users, the deletion may still be processing. Creating a new connection with that name before the deletion completes may fail or produce unexpected results.
+        Creates a new connection according to the JSON object received in <code>body</code>.<br/>
 
         Parameters
         ----------
-        name : str
-            The name of the connection. Must start and end with an alphanumeric character and can only contain alphanumeric characters and '-'. Max length 128
-
-        strategy : ConnectionIdentityProviderEnum
-
-        display_name : typing.Optional[str]
-            Connection name used in the new universal login experience
-
-        options : typing.Optional[ConnectionPropertiesOptions]
-
-        enabled_clients : typing.Optional[typing.Sequence[str]]
-            Use of this property is NOT RECOMMENDED. Use the PATCH /v2/connections/{id}/clients endpoint to enable the connection for a set of clients.
-
-        is_domain_connection : typing.Optional[bool]
-            <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
-
-        show_as_button : typing.Optional[bool]
-            Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
-
-        realms : typing.Optional[typing.Sequence[str]]
-            Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
-
-        metadata : typing.Optional[ConnectionsMetadata]
-
-        authentication : typing.Optional[ConnectionAuthenticationPurpose]
-
-        connected_accounts : typing.Optional[ConnectionConnectedAccountsPurpose]
-
-        cross_app_access_requesting_app : typing.Optional[CrossAppAccessRequestingApp]
+        request : CreateConnectionRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[CreateConnectionResponseContent]
+        HttpResponse[ConnectionResponseContent]
             The connection was created.
         """
         _response = self._client_wrapper.httpx_client.request(
             "connections",
             method="POST",
-            json={
-                "name": name,
-                "display_name": display_name,
-                "strategy": strategy,
-                "options": convert_and_respect_annotation_metadata(
-                    object_=options, annotation=ConnectionPropertiesOptions, direction="write"
-                ),
-                "enabled_clients": enabled_clients,
-                "is_domain_connection": is_domain_connection,
-                "show_as_button": show_as_button,
-                "realms": realms,
-                "metadata": metadata,
-                "authentication": convert_and_respect_annotation_metadata(
-                    object_=authentication, annotation=ConnectionAuthenticationPurpose, direction="write"
-                ),
-                "connected_accounts": convert_and_respect_annotation_metadata(
-                    object_=connected_accounts, annotation=ConnectionConnectedAccountsPurpose, direction="write"
-                ),
-                "cross_app_access_requesting_app": convert_and_respect_annotation_metadata(
-                    object_=cross_app_access_requesting_app, annotation=CrossAppAccessRequestingApp, direction="write"
-                ),
-            },
-            headers={
-                "content-type": "application/json",
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreateConnectionRequestContent, direction="write"
+            ),
             request_options=request_options,
             omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    CreateConnectionResponseContent,
+                    ConnectionResponseContent,
                     parse_obj_as(
-                        type_=CreateConnectionResponseContent,  # type: ignore
+                        type_=ConnectionResponseContent,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -347,6 +287,17 @@ class RawConnectionsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -361,16 +312,16 @@ class RawConnectionsClient:
         id: str,
         *,
         fields: typing.Optional[str] = None,
-        include_fields: typing.Optional[bool] = None,
+        include_fields: typing.Optional[bool] = True,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[GetConnectionResponseContent]:
+    ) -> HttpResponse[ConnectionResponseContent]:
         """
-        Retrieve details for a specified [connection](https://auth0.com/docs/authenticate/identity-providers) along with options that can be used for identity provider configuration.
+        Retrieve details for a specified <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a> along with options that can be used for identity provider configuration.
 
         Parameters
         ----------
         id : str
-            The id of the connection to retrieve
+            The id of the connection
 
         fields : typing.Optional[str]
             A comma separated list of fields to include or exclude (depending on include_fields) from the result, empty to retrieve all fields
@@ -383,7 +334,7 @@ class RawConnectionsClient:
 
         Returns
         -------
-        HttpResponse[GetConnectionResponseContent]
+        HttpResponse[ConnectionResponseContent]
             The connection was retrieved.
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -398,9 +349,9 @@ class RawConnectionsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    GetConnectionResponseContent,
+                    ConnectionResponseContent,
                     parse_obj_as(
-                        type_=GetConnectionResponseContent,  # type: ignore
+                        type_=ConnectionResponseContent,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -460,6 +411,17 @@ class RawConnectionsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -471,14 +433,12 @@ class RawConnectionsClient:
 
     def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[None]:
         """
-        Removes a specific [connection](https://auth0.com/docs/authenticate/identity-providers) from your tenant. This action cannot be undone. Once removed, users can no longer use this connection to authenticate.
-
-        **Note:** If your connection has a large amount of users associated with it, please be aware that this operation can be long running after the response is returned and may impact concurrent [create connection](https://auth0.com/docs/api/management/v2/connections/post-connections) requests, if they use an identical connection name.
+        Removes a specific <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a> from your tenant. This action cannot be undone. Once removed, users can no longer use this connection to authenticate.
 
         Parameters
         ----------
         id : str
-            The id of the connection to delete
+            The id of the connection
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -539,6 +499,17 @@ class RawConnectionsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -552,96 +523,44 @@ class RawConnectionsClient:
         self,
         id: str,
         *,
-        display_name: typing.Optional[str] = OMIT,
-        options: typing.Optional[UpdateConnectionOptions] = OMIT,
-        enabled_clients: typing.Optional[typing.Sequence[str]] = OMIT,
-        is_domain_connection: typing.Optional[bool] = OMIT,
-        show_as_button: typing.Optional[bool] = OMIT,
-        realms: typing.Optional[typing.Sequence[str]] = OMIT,
-        metadata: typing.Optional[ConnectionsMetadata] = OMIT,
-        authentication: typing.Optional[ConnectionAuthenticationPurpose] = OMIT,
-        connected_accounts: typing.Optional[ConnectionConnectedAccountsPurpose] = OMIT,
-        cross_app_access_requesting_app: typing.Optional[CrossAppAccessRequestingApp] = OMIT,
+        request: UpdateConnectionRequestContent,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[UpdateConnectionResponseContent]:
+    ) -> HttpResponse[ConnectionResponseContent]:
         """
-        Update details for a specific [connection](https://auth0.com/docs/authenticate/identity-providers), including option properties for identity provider configuration.
+        Update details for a specific <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a>, including option properties for identity provider configuration.
 
-        **Note**: If you use the `options` parameter, the entire `options` object is overridden. To avoid partial data or other issues, ensure all parameters are present when using this option.
+        <b>Note</b>: If you use the <code>options</code> parameter, the entire <code>options</code> object is overriden. To avoid partial data or other issues, ensure all parameters are present when using this option.
 
         Parameters
         ----------
         id : str
-            The id of the connection to update
+            The id of the connection
 
-        display_name : typing.Optional[str]
-            The connection name used in the new universal login experience. If display_name is not included in the request, the field will be overwritten with the name value.
-
-        options : typing.Optional[UpdateConnectionOptions]
-
-        enabled_clients : typing.Optional[typing.Sequence[str]]
-            DEPRECATED property. Use the PATCH /v2/connections/{id}/clients endpoint to enable or disable the connection for any clients.
-
-        is_domain_connection : typing.Optional[bool]
-            <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
-
-        show_as_button : typing.Optional[bool]
-            Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
-
-        realms : typing.Optional[typing.Sequence[str]]
-            Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
-
-        metadata : typing.Optional[ConnectionsMetadata]
-
-        authentication : typing.Optional[ConnectionAuthenticationPurpose]
-
-        connected_accounts : typing.Optional[ConnectionConnectedAccountsPurpose]
-
-        cross_app_access_requesting_app : typing.Optional[CrossAppAccessRequestingApp]
+        request : UpdateConnectionRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        HttpResponse[UpdateConnectionResponseContent]
+        HttpResponse[ConnectionResponseContent]
             The connection was updated.
         """
         _response = self._client_wrapper.httpx_client.request(
             f"connections/{encode_path_param(id)}",
             method="PATCH",
-            json={
-                "display_name": display_name,
-                "options": convert_and_respect_annotation_metadata(
-                    object_=options, annotation=typing.Optional[UpdateConnectionOptions], direction="write"
-                ),
-                "enabled_clients": enabled_clients,
-                "is_domain_connection": is_domain_connection,
-                "show_as_button": show_as_button,
-                "realms": realms,
-                "metadata": metadata,
-                "authentication": convert_and_respect_annotation_metadata(
-                    object_=authentication, annotation=ConnectionAuthenticationPurpose, direction="write"
-                ),
-                "connected_accounts": convert_and_respect_annotation_metadata(
-                    object_=connected_accounts, annotation=ConnectionConnectedAccountsPurpose, direction="write"
-                ),
-                "cross_app_access_requesting_app": convert_and_respect_annotation_metadata(
-                    object_=cross_app_access_requesting_app, annotation=CrossAppAccessRequestingApp, direction="write"
-                ),
-            },
-            headers={
-                "content-type": "application/json",
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=UpdateConnectionRequestContent, direction="write"
+            ),
             request_options=request_options,
             omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    UpdateConnectionResponseContent,
+                    ConnectionResponseContent,
                     parse_obj_as(
-                        type_=UpdateConnectionResponseContent,  # type: ignore
+                        type_=ConnectionResponseContent,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -712,6 +631,17 @@ class RawConnectionsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -723,7 +653,7 @@ class RawConnectionsClient:
 
     def check_status(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[None]:
         """
-        Retrieves the status of an ad/ldap connection referenced by its `ID`. `200 OK` http status code response is returned  when the connection is online, otherwise a `404` status code is returned along with an error message
+        Retrieves the status of an ad/ldap connection referenced by its <code>ID</code>. <code>200 OK</code> http status code response is returned  when the connection is online, otherwise a <code>404</code> status code is returned along with an error message
 
         Parameters
         ----------
@@ -822,27 +752,29 @@ class AsyncRawConnectionsClient:
         strategy: typing.Optional[typing.Union[ConnectionStrategyEnum, typing.Sequence[ConnectionStrategyEnum]]] = None,
         name: typing.Optional[str] = None,
         fields: typing.Optional[str] = None,
-        include_fields: typing.Optional[bool] = None,
+        include_fields: typing.Optional[bool] = True,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncPager[ConnectionForList, ListConnectionsCheckpointPaginatedResponseContent]:
+    ) -> AsyncPager[ConnectionResponseContent, ListConnectionsCheckpointPaginatedResponseContent]:
         """
-        Retrieves detailed list of all [connections](https://auth0.com/docs/authenticate/identity-providers) that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
+        Retrieves detailed list of all <a href="https://auth0.com/docs/authenticate/identity-providers">connections</a> that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
 
         This endpoint supports two types of pagination:
-
-        - Offset pagination
-        - Checkpoint pagination
+        <ul>
+        <li>Offset pagination</li>
+        <li>Checkpoint pagination</li>
+        </ul>
 
         Checkpoint pagination must be used if you need to retrieve more than 1000 connections.
 
-        **Checkpoint Pagination**
+        <h2>Checkpoint Pagination</h2>
 
         To search by checkpoint, use the following parameters:
+        <ul>
+        <li><code>from</code>: Optional id from which to start selection.</li>
+        <li><code>take</code>: The total amount of entries to retrieve when using the from parameter. Defaults to 50.</li>
+        </ul>
 
-        - `from`: Optional id from which to start selection.
-        - `take`: The total amount of entries to retrieve when using the from parameter. Defaults to 50.
-
-        **Note**: The first time you call this endpoint using checkpoint pagination, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no pages are remaining.
+        <b>Note</b>: The first time you call this endpoint using checkpoint pagination, omit the <code>from</code> parameter. If there are more results, a <code>next</code> value is included in the response. You can use this for subsequent API calls. When <code>next</code> is no longer included in the response, no pages are remaining.
 
         Parameters
         ----------
@@ -869,7 +801,7 @@ class AsyncRawConnectionsClient:
 
         Returns
         -------
-        AsyncPager[ConnectionForList, ListConnectionsCheckpointPaginatedResponseContent]
+        AsyncPager[ConnectionResponseContent, ListConnectionsCheckpointPaginatedResponseContent]
             The connections were retrieved.
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -954,6 +886,17 @@ class AsyncRawConnectionsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -964,104 +907,38 @@ class AsyncRawConnectionsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def create(
-        self,
-        *,
-        name: str,
-        strategy: ConnectionIdentityProviderEnum,
-        display_name: typing.Optional[str] = OMIT,
-        options: typing.Optional[ConnectionPropertiesOptions] = OMIT,
-        enabled_clients: typing.Optional[typing.Sequence[str]] = OMIT,
-        is_domain_connection: typing.Optional[bool] = OMIT,
-        show_as_button: typing.Optional[bool] = OMIT,
-        realms: typing.Optional[typing.Sequence[str]] = OMIT,
-        metadata: typing.Optional[ConnectionsMetadata] = OMIT,
-        authentication: typing.Optional[ConnectionAuthenticationPurpose] = OMIT,
-        connected_accounts: typing.Optional[ConnectionConnectedAccountsPurpose] = OMIT,
-        cross_app_access_requesting_app: typing.Optional[CrossAppAccessRequestingApp] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[CreateConnectionResponseContent]:
+        self, *, request: CreateConnectionRequestContent, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[ConnectionResponseContent]:
         """
-        Creates a new connection according to the JSON object received in `body`.
-
-        **Note:** If a connection with the same name was recently deleted and had a large number of associated users, the deletion may still be processing. Creating a new connection with that name before the deletion completes may fail or produce unexpected results.
+        Creates a new connection according to the JSON object received in <code>body</code>.<br/>
 
         Parameters
         ----------
-        name : str
-            The name of the connection. Must start and end with an alphanumeric character and can only contain alphanumeric characters and '-'. Max length 128
-
-        strategy : ConnectionIdentityProviderEnum
-
-        display_name : typing.Optional[str]
-            Connection name used in the new universal login experience
-
-        options : typing.Optional[ConnectionPropertiesOptions]
-
-        enabled_clients : typing.Optional[typing.Sequence[str]]
-            Use of this property is NOT RECOMMENDED. Use the PATCH /v2/connections/{id}/clients endpoint to enable the connection for a set of clients.
-
-        is_domain_connection : typing.Optional[bool]
-            <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
-
-        show_as_button : typing.Optional[bool]
-            Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
-
-        realms : typing.Optional[typing.Sequence[str]]
-            Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
-
-        metadata : typing.Optional[ConnectionsMetadata]
-
-        authentication : typing.Optional[ConnectionAuthenticationPurpose]
-
-        connected_accounts : typing.Optional[ConnectionConnectedAccountsPurpose]
-
-        cross_app_access_requesting_app : typing.Optional[CrossAppAccessRequestingApp]
+        request : CreateConnectionRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[CreateConnectionResponseContent]
+        AsyncHttpResponse[ConnectionResponseContent]
             The connection was created.
         """
         _response = await self._client_wrapper.httpx_client.request(
             "connections",
             method="POST",
-            json={
-                "name": name,
-                "display_name": display_name,
-                "strategy": strategy,
-                "options": convert_and_respect_annotation_metadata(
-                    object_=options, annotation=ConnectionPropertiesOptions, direction="write"
-                ),
-                "enabled_clients": enabled_clients,
-                "is_domain_connection": is_domain_connection,
-                "show_as_button": show_as_button,
-                "realms": realms,
-                "metadata": metadata,
-                "authentication": convert_and_respect_annotation_metadata(
-                    object_=authentication, annotation=ConnectionAuthenticationPurpose, direction="write"
-                ),
-                "connected_accounts": convert_and_respect_annotation_metadata(
-                    object_=connected_accounts, annotation=ConnectionConnectedAccountsPurpose, direction="write"
-                ),
-                "cross_app_access_requesting_app": convert_and_respect_annotation_metadata(
-                    object_=cross_app_access_requesting_app, annotation=CrossAppAccessRequestingApp, direction="write"
-                ),
-            },
-            headers={
-                "content-type": "application/json",
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreateConnectionRequestContent, direction="write"
+            ),
             request_options=request_options,
             omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    CreateConnectionResponseContent,
+                    ConnectionResponseContent,
                     parse_obj_as(
-                        type_=CreateConnectionResponseContent,  # type: ignore
+                        type_=ConnectionResponseContent,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1121,6 +998,17 @@ class AsyncRawConnectionsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -1135,16 +1023,16 @@ class AsyncRawConnectionsClient:
         id: str,
         *,
         fields: typing.Optional[str] = None,
-        include_fields: typing.Optional[bool] = None,
+        include_fields: typing.Optional[bool] = True,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[GetConnectionResponseContent]:
+    ) -> AsyncHttpResponse[ConnectionResponseContent]:
         """
-        Retrieve details for a specified [connection](https://auth0.com/docs/authenticate/identity-providers) along with options that can be used for identity provider configuration.
+        Retrieve details for a specified <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a> along with options that can be used for identity provider configuration.
 
         Parameters
         ----------
         id : str
-            The id of the connection to retrieve
+            The id of the connection
 
         fields : typing.Optional[str]
             A comma separated list of fields to include or exclude (depending on include_fields) from the result, empty to retrieve all fields
@@ -1157,7 +1045,7 @@ class AsyncRawConnectionsClient:
 
         Returns
         -------
-        AsyncHttpResponse[GetConnectionResponseContent]
+        AsyncHttpResponse[ConnectionResponseContent]
             The connection was retrieved.
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -1172,9 +1060,9 @@ class AsyncRawConnectionsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    GetConnectionResponseContent,
+                    ConnectionResponseContent,
                     parse_obj_as(
-                        type_=GetConnectionResponseContent,  # type: ignore
+                        type_=ConnectionResponseContent,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1234,6 +1122,17 @@ class AsyncRawConnectionsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -1247,14 +1146,12 @@ class AsyncRawConnectionsClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[None]:
         """
-        Removes a specific [connection](https://auth0.com/docs/authenticate/identity-providers) from your tenant. This action cannot be undone. Once removed, users can no longer use this connection to authenticate.
-
-        **Note:** If your connection has a large amount of users associated with it, please be aware that this operation can be long running after the response is returned and may impact concurrent [create connection](https://auth0.com/docs/api/management/v2/connections/post-connections) requests, if they use an identical connection name.
+        Removes a specific <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a> from your tenant. This action cannot be undone. Once removed, users can no longer use this connection to authenticate.
 
         Parameters
         ----------
         id : str
-            The id of the connection to delete
+            The id of the connection
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1315,6 +1212,17 @@ class AsyncRawConnectionsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -1328,96 +1236,44 @@ class AsyncRawConnectionsClient:
         self,
         id: str,
         *,
-        display_name: typing.Optional[str] = OMIT,
-        options: typing.Optional[UpdateConnectionOptions] = OMIT,
-        enabled_clients: typing.Optional[typing.Sequence[str]] = OMIT,
-        is_domain_connection: typing.Optional[bool] = OMIT,
-        show_as_button: typing.Optional[bool] = OMIT,
-        realms: typing.Optional[typing.Sequence[str]] = OMIT,
-        metadata: typing.Optional[ConnectionsMetadata] = OMIT,
-        authentication: typing.Optional[ConnectionAuthenticationPurpose] = OMIT,
-        connected_accounts: typing.Optional[ConnectionConnectedAccountsPurpose] = OMIT,
-        cross_app_access_requesting_app: typing.Optional[CrossAppAccessRequestingApp] = OMIT,
+        request: UpdateConnectionRequestContent,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[UpdateConnectionResponseContent]:
+    ) -> AsyncHttpResponse[ConnectionResponseContent]:
         """
-        Update details for a specific [connection](https://auth0.com/docs/authenticate/identity-providers), including option properties for identity provider configuration.
+        Update details for a specific <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a>, including option properties for identity provider configuration.
 
-        **Note**: If you use the `options` parameter, the entire `options` object is overridden. To avoid partial data or other issues, ensure all parameters are present when using this option.
+        <b>Note</b>: If you use the <code>options</code> parameter, the entire <code>options</code> object is overriden. To avoid partial data or other issues, ensure all parameters are present when using this option.
 
         Parameters
         ----------
         id : str
-            The id of the connection to update
+            The id of the connection
 
-        display_name : typing.Optional[str]
-            The connection name used in the new universal login experience. If display_name is not included in the request, the field will be overwritten with the name value.
-
-        options : typing.Optional[UpdateConnectionOptions]
-
-        enabled_clients : typing.Optional[typing.Sequence[str]]
-            DEPRECATED property. Use the PATCH /v2/connections/{id}/clients endpoint to enable or disable the connection for any clients.
-
-        is_domain_connection : typing.Optional[bool]
-            <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
-
-        show_as_button : typing.Optional[bool]
-            Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
-
-        realms : typing.Optional[typing.Sequence[str]]
-            Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
-
-        metadata : typing.Optional[ConnectionsMetadata]
-
-        authentication : typing.Optional[ConnectionAuthenticationPurpose]
-
-        connected_accounts : typing.Optional[ConnectionConnectedAccountsPurpose]
-
-        cross_app_access_requesting_app : typing.Optional[CrossAppAccessRequestingApp]
+        request : UpdateConnectionRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        AsyncHttpResponse[UpdateConnectionResponseContent]
+        AsyncHttpResponse[ConnectionResponseContent]
             The connection was updated.
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"connections/{encode_path_param(id)}",
             method="PATCH",
-            json={
-                "display_name": display_name,
-                "options": convert_and_respect_annotation_metadata(
-                    object_=options, annotation=typing.Optional[UpdateConnectionOptions], direction="write"
-                ),
-                "enabled_clients": enabled_clients,
-                "is_domain_connection": is_domain_connection,
-                "show_as_button": show_as_button,
-                "realms": realms,
-                "metadata": metadata,
-                "authentication": convert_and_respect_annotation_metadata(
-                    object_=authentication, annotation=ConnectionAuthenticationPurpose, direction="write"
-                ),
-                "connected_accounts": convert_and_respect_annotation_metadata(
-                    object_=connected_accounts, annotation=ConnectionConnectedAccountsPurpose, direction="write"
-                ),
-                "cross_app_access_requesting_app": convert_and_respect_annotation_metadata(
-                    object_=cross_app_access_requesting_app, annotation=CrossAppAccessRequestingApp, direction="write"
-                ),
-            },
-            headers={
-                "content-type": "application/json",
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=UpdateConnectionRequestContent, direction="write"
+            ),
             request_options=request_options,
             omit=OMIT,
         )
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    UpdateConnectionResponseContent,
+                    ConnectionResponseContent,
                     parse_obj_as(
-                        type_=UpdateConnectionResponseContent,  # type: ignore
+                        type_=ConnectionResponseContent,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1488,6 +1344,17 @@ class AsyncRawConnectionsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -1501,7 +1368,7 @@ class AsyncRawConnectionsClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[None]:
         """
-        Retrieves the status of an ad/ldap connection referenced by its `ID`. `200 OK` http status code response is returned  when the connection is online, otherwise a `404` status code is returned along with an error message
+        Retrieves the status of an ad/ldap connection referenced by its <code>ID</code>. <code>200 OK</code> http status code response is returned  when the connection is online, otherwise a <code>404</code> status code is returned along with an error message
 
         Parameters
         ----------

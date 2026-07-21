@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_yahoo import ConnectionOptionsYahoo
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_yahoo_strategy import ConnectionResponseContentYahooStrategy
 
 
 class ConnectionResponseContentYahoo(ConnectionPurposes, ConnectionResponseCommon):
@@ -15,7 +14,6 @@ class ConnectionResponseContentYahoo(ConnectionPurposes, ConnectionResponseCommo
     Response for connections with strategy=yahoo
     """
 
-    strategy: ConnectionResponseContentYahooStrategy
     options: typing.Optional[ConnectionOptionsYahoo] = None
 
     if IS_PYDANTIC_V2:

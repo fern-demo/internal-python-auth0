@@ -15,7 +15,7 @@ from typing import Any, Dict, Optional
 
 import httpx
 
-from auth0.management.client import Auth0
+from auth0.client import Auth0
 
 # Check once at import time whether the client constructor accepts a headers kwarg.
 try:

@@ -4,7 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .phone_attribute_identifier import PhoneAttributeIdentifier
+from .connection_phone_attribute_identifier import ConnectionPhoneAttributeIdentifier
 from .signup_verified import SignupVerified
 
 
@@ -13,7 +13,7 @@ class PhoneAttribute(UniversalBaseModel):
     Configuration for the phone number attribute for users.
     """
 
-    identifier: typing.Optional[PhoneAttributeIdentifier] = None
+    identifier: typing.Optional[ConnectionPhoneAttributeIdentifier] = None
     profile_required: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Determines if property should be required for users

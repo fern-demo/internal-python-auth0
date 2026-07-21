@@ -7,9 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_salesforce_community import ConnectionOptionsSalesforceCommunity
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_salesforce_community_strategy import (
-    ConnectionResponseContentSalesforceCommunityStrategy,
-)
 
 
 class ConnectionResponseContentSalesforceCommunity(ConnectionPurposes, ConnectionResponseCommon):
@@ -17,7 +14,6 @@ class ConnectionResponseContentSalesforceCommunity(ConnectionPurposes, Connectio
     Response for connections with strategy=salesforce-community
     """
 
-    strategy: ConnectionResponseContentSalesforceCommunityStrategy
     options: typing.Optional[ConnectionOptionsSalesforceCommunity] = None
 
     if IS_PYDANTIC_V2:
