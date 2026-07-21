@@ -75,7 +75,7 @@ class Auth0:
 
 
     tenant_domain : typing.Optional[str]
-        Server URL variable for 'tenantDomain'. Defaults to '{TENANT}.auth0.com'.
+        Server URL variable for 'tenantDomain'. Defaults to ''.
 
     token : typing.Union[str, typing.Callable[[], str]]
     headers : typing.Optional[typing.Dict[str, str]]
@@ -130,7 +130,7 @@ class Auth0:
         _defaulted_timeout = timeout if timeout is not None else 60 if httpx_client is None else None
         _defaulted_max_retries = max_retries if max_retries is not None else 2
         if tenant_domain is not None:
-            _tenant_domain = tenant_domain if tenant_domain is not None else "{TENANT}.auth0.com"
+            _tenant_domain = tenant_domain if tenant_domain is not None else ""
             base_url = "https://{tenantDomain}/api/v2".format(tenantDomain=_tenant_domain)
         self._client_wrapper = SyncClientWrapper(
             base_url=_get_base_url(base_url=base_url, environment=environment),
@@ -582,7 +582,7 @@ class AsyncAuth0:
 
 
     tenant_domain : typing.Optional[str]
-        Server URL variable for 'tenantDomain'. Defaults to '{TENANT}.auth0.com'.
+        Server URL variable for 'tenantDomain'. Defaults to ''.
 
     token : typing.Union[str, typing.Callable[[], str]]
     headers : typing.Optional[typing.Dict[str, str]]
@@ -641,7 +641,7 @@ class AsyncAuth0:
         _defaulted_timeout = timeout if timeout is not None else 60 if httpx_client is None else None
         _defaulted_max_retries = max_retries if max_retries is not None else 2
         if tenant_domain is not None:
-            _tenant_domain = tenant_domain if tenant_domain is not None else "{TENANT}.auth0.com"
+            _tenant_domain = tenant_domain if tenant_domain is not None else ""
             base_url = "https://{tenantDomain}/api/v2".format(tenantDomain=_tenant_domain)
         self._client_wrapper = AsyncClientWrapper(
             base_url=_get_base_url(base_url=base_url, environment=environment),
