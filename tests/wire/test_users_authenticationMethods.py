@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import SetUserAuthenticationMethods
+from auth0 import SetUserAuthenticationMethods
 
 
 def test_users_authenticationMethods_list_() -> None:

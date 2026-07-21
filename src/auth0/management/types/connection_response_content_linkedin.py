@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_linkedin import ConnectionOptionsLinkedin
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_linkedin_strategy import ConnectionResponseContentLinkedinStrategy
 
 
 class ConnectionResponseContentLinkedin(ConnectionPurposes, ConnectionResponseCommon):
@@ -15,7 +14,6 @@ class ConnectionResponseContentLinkedin(ConnectionPurposes, ConnectionResponseCo
     Response for connections with strategy=linkedin
     """
 
-    strategy: ConnectionResponseContentLinkedinStrategy
     options: typing.Optional[ConnectionOptionsLinkedin] = None
 
     if IS_PYDANTIC_V2:

@@ -8,7 +8,6 @@ from .connection_options_office_365 import ConnectionOptionsOffice365
 from .connection_provisioning_ticket_url import ConnectionProvisioningTicketUrl
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_office_365_strategy import ConnectionResponseContentOffice365Strategy
 from .connection_show_as_button import ConnectionShowAsButton
 
 
@@ -17,7 +16,6 @@ class ConnectionResponseContentOffice365(ConnectionPurposes, ConnectionResponseC
     Response for connections with strategy=office365
     """
 
-    strategy: ConnectionResponseContentOffice365Strategy
     options: typing.Optional[ConnectionOptionsOffice365] = None
     provisioning_ticket_url: typing.Optional[ConnectionProvisioningTicketUrl] = None
     show_as_button: typing.Optional[ConnectionShowAsButton] = None

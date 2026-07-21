@@ -178,11 +178,10 @@ class RawRefreshTokensClient:
         ids: typing.Optional[typing.Sequence[str]] = OMIT,
         user_id: typing.Optional[str] = OMIT,
         client_id: typing.Optional[str] = OMIT,
-        audience: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[None]:
         """
-        Revoke refresh tokens in bulk by ID list, user, user+client, or user+client+audience.
+        Revoke refresh tokens in bulk by ID list, user, user+client, or client.
 
         Parameters
         ----------
@@ -193,10 +192,7 @@ class RawRefreshTokensClient:
             Revoke all refresh tokens for this user.
 
         client_id : typing.Optional[str]
-            Revoke refresh tokens for this client. Must be paired with `user_id`; optionally narrowed further with `audience`.
-
-        audience : typing.Optional[str]
-            Resource server identifier (audience) to scope the revocation. Must be used with both `user_id` and `client_id`.
+            Revoke all refresh tokens for this client.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -212,7 +208,6 @@ class RawRefreshTokensClient:
                 "ids": ids,
                 "user_id": user_id,
                 "client_id": client_id,
-                "audience": audience,
             },
             headers={
                 "content-type": "application/json",
@@ -718,11 +713,10 @@ class AsyncRawRefreshTokensClient:
         ids: typing.Optional[typing.Sequence[str]] = OMIT,
         user_id: typing.Optional[str] = OMIT,
         client_id: typing.Optional[str] = OMIT,
-        audience: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[None]:
         """
-        Revoke refresh tokens in bulk by ID list, user, user+client, or user+client+audience.
+        Revoke refresh tokens in bulk by ID list, user, user+client, or client.
 
         Parameters
         ----------
@@ -733,10 +727,7 @@ class AsyncRawRefreshTokensClient:
             Revoke all refresh tokens for this user.
 
         client_id : typing.Optional[str]
-            Revoke refresh tokens for this client. Must be paired with `user_id`; optionally narrowed further with `audience`.
-
-        audience : typing.Optional[str]
-            Resource server identifier (audience) to scope the revocation. Must be used with both `user_id` and `client_id`.
+            Revoke all refresh tokens for this client.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -752,7 +743,6 @@ class AsyncRawRefreshTokensClient:
                 "ids": ids,
                 "user_id": user_id,
                 "client_id": client_id,
-                "audience": audience,
             },
             headers={
                 "content-type": "application/json",

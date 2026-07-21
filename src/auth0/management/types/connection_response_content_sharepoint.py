@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_sharepoint import ConnectionOptionsSharepoint
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_sharepoint_strategy import ConnectionResponseContentSharepointStrategy
 from .connection_show_as_button import ConnectionShowAsButton
 
 
@@ -16,7 +15,6 @@ class ConnectionResponseContentSharepoint(ConnectionPurposes, ConnectionResponse
     Response for connections with strategy=sharepoint
     """
 
-    strategy: ConnectionResponseContentSharepointStrategy
     options: typing.Optional[ConnectionOptionsSharepoint] = None
     show_as_button: typing.Optional[ConnectionShowAsButton] = None
 

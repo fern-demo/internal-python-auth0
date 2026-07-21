@@ -4,11 +4,11 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .connection_for_list import ConnectionForList
+from .connection_response_content import ConnectionResponseContent
 
 
 class ListClientConnectionsResponseContent(UniversalBaseModel):
-    connections: typing.List[ConnectionForList]
+    connections: typing.List[ConnectionResponseContent]
     next: typing.Optional[str] = pydantic.Field(default=None)
     """
     Encoded next token

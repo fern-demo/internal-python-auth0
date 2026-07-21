@@ -9,8 +9,6 @@ from .connection_connected_accounts_purpose_xaa import ConnectionConnectedAccoun
 from .connection_options_oidc import ConnectionOptionsOidc
 from .connection_show_as_button import ConnectionShowAsButton
 from .create_connection_common import CreateConnectionCommon
-from .create_connection_request_content_oidc_strategy import CreateConnectionRequestContentOidcStrategy
-from .cross_app_access_requesting_app import CrossAppAccessRequestingApp
 
 
 class CreateConnectionRequestContentOidc(CreateConnectionCommon):
@@ -18,10 +16,8 @@ class CreateConnectionRequestContentOidc(CreateConnectionCommon):
     Create a connection with strategy=oidc
     """
 
-    strategy: CreateConnectionRequestContentOidcStrategy
     authentication: typing.Optional[ConnectionAuthenticationPurpose] = None
     connected_accounts: typing.Optional[ConnectionConnectedAccountsPurposeXaa] = None
-    cross_app_access_requesting_app: typing.Optional[CrossAppAccessRequestingApp] = None
     options: typing.Optional[ConnectionOptionsOidc] = None
     show_as_button: typing.Optional[ConnectionShowAsButton] = None
 

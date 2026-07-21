@@ -6,7 +6,6 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_bitbucket import ConnectionOptionsBitbucket
 from .create_connection_common import CreateConnectionCommon
-from .create_connection_request_content_bitbucket_strategy import CreateConnectionRequestContentBitbucketStrategy
 
 
 class CreateConnectionRequestContentBitbucket(CreateConnectionCommon):
@@ -14,7 +13,6 @@ class CreateConnectionRequestContentBitbucket(CreateConnectionCommon):
     Create a connection with strategy=bitbucket
     """
 
-    strategy: CreateConnectionRequestContentBitbucketStrategy
     options: typing.Optional[ConnectionOptionsBitbucket] = None
 
     if IS_PYDANTIC_V2:

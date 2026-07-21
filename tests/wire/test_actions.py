@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import ActionTrigger
+from auth0 import ActionTrigger
 
 
 def test_actions_list_() -> None:

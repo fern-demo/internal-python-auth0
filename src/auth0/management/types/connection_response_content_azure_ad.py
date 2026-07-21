@@ -8,7 +8,6 @@ from .connection_options_azure_ad import ConnectionOptionsAzureAd
 from .connection_provisioning_ticket_url import ConnectionProvisioningTicketUrl
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_azure_ad_strategy import ConnectionResponseContentAzureAdStrategy
 from .connection_show_as_button import ConnectionShowAsButton
 
 
@@ -17,7 +16,6 @@ class ConnectionResponseContentAzureAd(ConnectionPurposes, ConnectionResponseCom
     Response for connections with strategy=waad
     """
 
-    strategy: ConnectionResponseContentAzureAdStrategy
     options: typing.Optional[ConnectionOptionsAzureAd] = None
     provisioning_ticket_url: typing.Optional[ConnectionProvisioningTicketUrl] = None
     show_as_button: typing.Optional[ConnectionShowAsButton] = None

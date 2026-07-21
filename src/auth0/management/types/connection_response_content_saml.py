@@ -8,7 +8,6 @@ from .connection_options_saml import ConnectionOptionsSaml
 from .connection_provisioning_ticket_url import ConnectionProvisioningTicketUrl
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_saml_strategy import ConnectionResponseContentSamlStrategy
 from .connection_show_as_button import ConnectionShowAsButton
 
 
@@ -17,7 +16,6 @@ class ConnectionResponseContentSaml(ConnectionPurposes, ConnectionResponseCommon
     Response for connections with strategy=samlp
     """
 
-    strategy: ConnectionResponseContentSamlStrategy
     options: typing.Optional[ConnectionOptionsSaml] = None
     provisioning_ticket_url: typing.Optional[ConnectionProvisioningTicketUrl] = None
     show_as_button: typing.Optional[ConnectionShowAsButton] = None

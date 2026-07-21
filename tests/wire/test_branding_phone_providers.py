@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import TwilioProviderCredentials
+from auth0 import TwilioProviderCredentials
 
 
 def test_branding_phone_providers_list_() -> None:

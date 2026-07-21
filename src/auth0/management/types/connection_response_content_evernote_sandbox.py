@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_evernote import ConnectionOptionsEvernote
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_evernote_sandbox_strategy import ConnectionResponseContentEvernoteSandboxStrategy
 
 
 class ConnectionResponseContentEvernoteSandbox(ConnectionPurposes, ConnectionResponseCommon):
@@ -15,7 +14,6 @@ class ConnectionResponseContentEvernoteSandbox(ConnectionPurposes, ConnectionRes
     Response for connections with strategy=evernote-sandbox
     """
 
-    strategy: ConnectionResponseContentEvernoteSandboxStrategy
     options: typing.Optional[ConnectionOptionsEvernote] = None
 
     if IS_PYDANTIC_V2:

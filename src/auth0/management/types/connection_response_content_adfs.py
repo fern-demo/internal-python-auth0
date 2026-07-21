@@ -8,7 +8,6 @@ from .connection_options_adfs import ConnectionOptionsAdfs
 from .connection_provisioning_ticket_url import ConnectionProvisioningTicketUrl
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_adfs_strategy import ConnectionResponseContentAdfsStrategy
 from .connection_show_as_button import ConnectionShowAsButton
 
 
@@ -17,7 +16,6 @@ class ConnectionResponseContentAdfs(ConnectionPurposes, ConnectionResponseCommon
     Response for connections with strategy=adfs
     """
 
-    strategy: ConnectionResponseContentAdfsStrategy
     options: typing.Optional[ConnectionOptionsAdfs] = None
     provisioning_ticket_url: typing.Optional[ConnectionProvisioningTicketUrl] = None
     show_as_button: typing.Optional[ConnectionShowAsButton] = None

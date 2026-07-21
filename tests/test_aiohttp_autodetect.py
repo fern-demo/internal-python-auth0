@@ -95,7 +95,7 @@ class TestDefaultClientsWithoutAiohttp(unittest.TestCase):
 
             with self.assertRaises(RuntimeError) as ctx:
                 auth0.management._default_clients.DefaultAioHttpClient()
-            self.assertIn("pip install auth0-python[aiohttp]", str(ctx.exception))
+            self.assertIn("pip install auth0[aiohttp]", str(ctx.exception))
 
         importlib.reload(auth0.management._default_clients)
 

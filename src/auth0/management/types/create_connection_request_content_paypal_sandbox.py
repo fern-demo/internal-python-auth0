@@ -6,9 +6,6 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_paypal import ConnectionOptionsPaypal
 from .create_connection_common import CreateConnectionCommon
-from .create_connection_request_content_paypal_sandbox_strategy import (
-    CreateConnectionRequestContentPaypalSandboxStrategy,
-)
 
 
 class CreateConnectionRequestContentPaypalSandbox(CreateConnectionCommon):
@@ -16,7 +13,6 @@ class CreateConnectionRequestContentPaypalSandbox(CreateConnectionCommon):
     Create a connection with strategy=paypal-sandbox
     """
 
-    strategy: CreateConnectionRequestContentPaypalSandboxStrategy
     options: typing.Optional[ConnectionOptionsPaypal] = None
 
     if IS_PYDANTIC_V2:

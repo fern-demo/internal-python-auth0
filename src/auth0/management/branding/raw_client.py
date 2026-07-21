@@ -17,6 +17,7 @@ from ..errors.unauthorized_error import UnauthorizedError
 from ..types.get_branding_response_content import GetBrandingResponseContent
 from ..types.update_branding_colors import UpdateBrandingColors
 from ..types.update_branding_font import UpdateBrandingFont
+from ..types.update_branding_identifiers import UpdateBrandingIdentifiers
 from ..types.update_branding_response_content import UpdateBrandingResponseContent
 from pydantic import ValidationError
 
@@ -107,6 +108,7 @@ class RawBrandingClient:
         colors: typing.Optional[UpdateBrandingColors] = OMIT,
         favicon_url: typing.Optional[str] = OMIT,
         logo_url: typing.Optional[str] = OMIT,
+        identifiers: typing.Optional[UpdateBrandingIdentifiers] = OMIT,
         font: typing.Optional[UpdateBrandingFont] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdateBrandingResponseContent]:
@@ -122,6 +124,8 @@ class RawBrandingClient:
 
         logo_url : typing.Optional[str]
             URL for the logo. Must use HTTPS.
+
+        identifiers : typing.Optional[UpdateBrandingIdentifiers]
 
         font : typing.Optional[UpdateBrandingFont]
 
@@ -142,6 +146,9 @@ class RawBrandingClient:
                 ),
                 "favicon_url": favicon_url,
                 "logo_url": logo_url,
+                "identifiers": convert_and_respect_annotation_metadata(
+                    object_=identifiers, annotation=typing.Optional[UpdateBrandingIdentifiers], direction="write"
+                ),
                 "font": convert_and_respect_annotation_metadata(
                     object_=font, annotation=typing.Optional[UpdateBrandingFont], direction="write"
                 ),
@@ -299,6 +306,7 @@ class AsyncRawBrandingClient:
         colors: typing.Optional[UpdateBrandingColors] = OMIT,
         favicon_url: typing.Optional[str] = OMIT,
         logo_url: typing.Optional[str] = OMIT,
+        identifiers: typing.Optional[UpdateBrandingIdentifiers] = OMIT,
         font: typing.Optional[UpdateBrandingFont] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpdateBrandingResponseContent]:
@@ -314,6 +322,8 @@ class AsyncRawBrandingClient:
 
         logo_url : typing.Optional[str]
             URL for the logo. Must use HTTPS.
+
+        identifiers : typing.Optional[UpdateBrandingIdentifiers]
 
         font : typing.Optional[UpdateBrandingFont]
 
@@ -334,6 +344,9 @@ class AsyncRawBrandingClient:
                 ),
                 "favicon_url": favicon_url,
                 "logo_url": logo_url,
+                "identifiers": convert_and_respect_annotation_metadata(
+                    object_=identifiers, annotation=typing.Optional[UpdateBrandingIdentifiers], direction="write"
+                ),
                 "font": convert_and_respect_annotation_metadata(
                     object_=font, annotation=typing.Optional[UpdateBrandingFont], direction="write"
                 ),

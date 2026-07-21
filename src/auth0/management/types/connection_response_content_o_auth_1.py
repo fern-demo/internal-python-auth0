@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_o_auth_1 import ConnectionOptionsOAuth1
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_o_auth_1_strategy import ConnectionResponseContentOAuth1Strategy
 
 
 class ConnectionResponseContentOAuth1(ConnectionPurposes, ConnectionResponseCommon):
@@ -15,7 +14,6 @@ class ConnectionResponseContentOAuth1(ConnectionPurposes, ConnectionResponseComm
     Response for connections with strategy=oauth1
     """
 
-    strategy: ConnectionResponseContentOAuth1Strategy
     options: typing.Optional[ConnectionOptionsOAuth1] = None
 
     if IS_PYDANTIC_V2:

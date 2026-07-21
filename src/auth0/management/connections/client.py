@@ -7,21 +7,13 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
-from ..types.connection_authentication_purpose import ConnectionAuthenticationPurpose
-from ..types.connection_connected_accounts_purpose import ConnectionConnectedAccountsPurpose
-from ..types.connection_for_list import ConnectionForList
-from ..types.connection_identity_provider_enum import ConnectionIdentityProviderEnum
-from ..types.connection_properties_options import ConnectionPropertiesOptions
+from ..types.connection_response_content import ConnectionResponseContent
 from ..types.connection_strategy_enum import ConnectionStrategyEnum
-from ..types.connections_metadata import ConnectionsMetadata
-from ..types.create_connection_response_content import CreateConnectionResponseContent
-from ..types.cross_app_access_requesting_app import CrossAppAccessRequestingApp
-from ..types.get_connection_response_content import GetConnectionResponseContent
+from ..types.create_connection_request_content import CreateConnectionRequestContent
 from ..types.list_connections_checkpoint_paginated_response_content import (
     ListConnectionsCheckpointPaginatedResponseContent,
 )
-from ..types.update_connection_options import UpdateConnectionOptions
-from ..types.update_connection_response_content import UpdateConnectionResponseContent
+from ..types.update_connection_request_content import UpdateConnectionRequestContent
 from .raw_client import AsyncRawConnectionsClient, RawConnectionsClient
 
 if typing.TYPE_CHECKING:
@@ -63,27 +55,29 @@ class ConnectionsClient:
         strategy: typing.Optional[typing.Union[ConnectionStrategyEnum, typing.Sequence[ConnectionStrategyEnum]]] = None,
         name: typing.Optional[str] = None,
         fields: typing.Optional[str] = None,
-        include_fields: typing.Optional[bool] = None,
+        include_fields: typing.Optional[bool] = True,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> SyncPager[ConnectionForList, ListConnectionsCheckpointPaginatedResponseContent]:
+    ) -> SyncPager[ConnectionResponseContent, ListConnectionsCheckpointPaginatedResponseContent]:
         """
-        Retrieves detailed list of all [connections](https://auth0.com/docs/authenticate/identity-providers) that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
+        Retrieves detailed list of all <a href="https://auth0.com/docs/authenticate/identity-providers">connections</a> that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
 
         This endpoint supports two types of pagination:
-
-        - Offset pagination
-        - Checkpoint pagination
+        <ul>
+        <li>Offset pagination</li>
+        <li>Checkpoint pagination</li>
+        </ul>
 
         Checkpoint pagination must be used if you need to retrieve more than 1000 connections.
 
-        **Checkpoint Pagination**
+        <h2>Checkpoint Pagination</h2>
 
         To search by checkpoint, use the following parameters:
+        <ul>
+        <li><code>from</code>: Optional id from which to start selection.</li>
+        <li><code>take</code>: The total amount of entries to retrieve when using the from parameter. Defaults to 50.</li>
+        </ul>
 
-        - `from`: Optional id from which to start selection.
-        - `take`: The total amount of entries to retrieve when using the from parameter. Defaults to 50.
-
-        **Note**: The first time you call this endpoint using checkpoint pagination, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no pages are remaining.
+        <b>Note</b>: The first time you call this endpoint using checkpoint pagination, omit the <code>from</code> parameter. If there are more results, a <code>next</code> value is included in the response. You can use this for subsequent API calls. When <code>next</code> is no longer included in the response, no pages are remaining.
 
         Parameters
         ----------
@@ -110,7 +104,7 @@ class ConnectionsClient:
 
         Returns
         -------
-        SyncPager[ConnectionForList, ListConnectionsCheckpointPaginatedResponseContent]
+        SyncPager[ConnectionResponseContent, ListConnectionsCheckpointPaginatedResponseContent]
             The connections were retrieved.
 
         Examples
@@ -145,94 +139,59 @@ class ConnectionsClient:
         )
 
     def create(
-        self,
-        *,
-        name: str,
-        strategy: ConnectionIdentityProviderEnum,
-        display_name: typing.Optional[str] = OMIT,
-        options: typing.Optional[ConnectionPropertiesOptions] = OMIT,
-        enabled_clients: typing.Optional[typing.Sequence[str]] = OMIT,
-        is_domain_connection: typing.Optional[bool] = OMIT,
-        show_as_button: typing.Optional[bool] = OMIT,
-        realms: typing.Optional[typing.Sequence[str]] = OMIT,
-        metadata: typing.Optional[ConnectionsMetadata] = OMIT,
-        authentication: typing.Optional[ConnectionAuthenticationPurpose] = OMIT,
-        connected_accounts: typing.Optional[ConnectionConnectedAccountsPurpose] = OMIT,
-        cross_app_access_requesting_app: typing.Optional[CrossAppAccessRequestingApp] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> CreateConnectionResponseContent:
+        self, *, request: CreateConnectionRequestContent, request_options: typing.Optional[RequestOptions] = None
+    ) -> ConnectionResponseContent:
         """
-        Creates a new connection according to the JSON object received in `body`.
-
-        **Note:** If a connection with the same name was recently deleted and had a large number of associated users, the deletion may still be processing. Creating a new connection with that name before the deletion completes may fail or produce unexpected results.
+        Creates a new connection according to the JSON object received in <code>body</code>.<br/>
 
         Parameters
         ----------
-        name : str
-            The name of the connection. Must start and end with an alphanumeric character and can only contain alphanumeric characters and '-'. Max length 128
-
-        strategy : ConnectionIdentityProviderEnum
-
-        display_name : typing.Optional[str]
-            Connection name used in the new universal login experience
-
-        options : typing.Optional[ConnectionPropertiesOptions]
-
-        enabled_clients : typing.Optional[typing.Sequence[str]]
-            Use of this property is NOT RECOMMENDED. Use the PATCH /v2/connections/{id}/clients endpoint to enable the connection for a set of clients.
-
-        is_domain_connection : typing.Optional[bool]
-            <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
-
-        show_as_button : typing.Optional[bool]
-            Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
-
-        realms : typing.Optional[typing.Sequence[str]]
-            Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
-
-        metadata : typing.Optional[ConnectionsMetadata]
-
-        authentication : typing.Optional[ConnectionAuthenticationPurpose]
-
-        connected_accounts : typing.Optional[ConnectionConnectedAccountsPurpose]
-
-        cross_app_access_requesting_app : typing.Optional[CrossAppAccessRequestingApp]
+        request : CreateConnectionRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        CreateConnectionResponseContent
+        ConnectionResponseContent
             The connection was created.
 
         Examples
         --------
-        from auth0 import Auth0
+        from auth0 import Auth0, ConnectionOptionsAd, CreateConnectionRequestContent_Ad
 
         client = Auth0(
             token="YOUR_TOKEN",
         )
         client.connections.create(
-            name="name",
-            strategy="ad",
+            request=CreateConnectionRequestContent_Ad(
+                name="corp-active-directory",
+                display_name="Corporate Active Directory",
+                is_domain_connection=True,
+                enabled_clients=["AaiyAPdpYdesoKnqjj8HJqRn4T5titww"],
+                options=ConnectionOptionsAd(
+                    tenant_domain="corp.example.com",
+                    domain_aliases=["example.com", "corp.example.com"],
+                    agent_ip="10.0.0.42",
+                    agent_version="4.3.0",
+                    agent_mode=False,
+                    kerberos=True,
+                    brute_force_protection=True,
+                    disable_cache=False,
+                    set_user_root_attributes="on_each_login",
+                    ips=["10.0.0.0/24"],
+                    non_persistent_attrs=["ethnicity", "gender"],
+                ),
+                metadata={"environment": "production", "managed_by": "identity-team"},
+                display_name="Corporate Active Directory",
+                enabled_clients=["AaiyAPdpYdesoKnqjj8HJqRn4T5titww"],
+                is_domain_connection=True,
+                metadata={"environment": "production", "managed_by": "identity-team"},
+                name="corp-active-directory",
+            ),
         )
         """
-        _response = self._raw_client.create(
-            name=name,
-            strategy=strategy,
-            display_name=display_name,
-            options=options,
-            enabled_clients=enabled_clients,
-            is_domain_connection=is_domain_connection,
-            show_as_button=show_as_button,
-            realms=realms,
-            metadata=metadata,
-            authentication=authentication,
-            connected_accounts=connected_accounts,
-            cross_app_access_requesting_app=cross_app_access_requesting_app,
-            request_options=request_options,
-        )
+        _response = self._raw_client.create(request=request, request_options=request_options)
         return _response.data
 
     def get(
@@ -240,16 +199,16 @@ class ConnectionsClient:
         id: str,
         *,
         fields: typing.Optional[str] = None,
-        include_fields: typing.Optional[bool] = None,
+        include_fields: typing.Optional[bool] = True,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> GetConnectionResponseContent:
+    ) -> ConnectionResponseContent:
         """
-        Retrieve details for a specified [connection](https://auth0.com/docs/authenticate/identity-providers) along with options that can be used for identity provider configuration.
+        Retrieve details for a specified <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a> along with options that can be used for identity provider configuration.
 
         Parameters
         ----------
         id : str
-            The id of the connection to retrieve
+            The id of the connection
 
         fields : typing.Optional[str]
             A comma separated list of fields to include or exclude (depending on include_fields) from the result, empty to retrieve all fields
@@ -262,7 +221,7 @@ class ConnectionsClient:
 
         Returns
         -------
-        GetConnectionResponseContent
+        ConnectionResponseContent
             The connection was retrieved.
 
         Examples
@@ -285,14 +244,12 @@ class ConnectionsClient:
 
     def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
         """
-        Removes a specific [connection](https://auth0.com/docs/authenticate/identity-providers) from your tenant. This action cannot be undone. Once removed, users can no longer use this connection to authenticate.
-
-        **Note:** If your connection has a large amount of users associated with it, please be aware that this operation can be long running after the response is returned and may impact concurrent [create connection](https://auth0.com/docs/api/management/v2/connections/post-connections) requests, if they use an identical connection name.
+        Removes a specific <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a> from your tenant. This action cannot be undone. Once removed, users can no longer use this connection to authenticate.
 
         Parameters
         ----------
         id : str
-            The id of the connection to delete
+            The id of the connection
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -319,91 +276,47 @@ class ConnectionsClient:
         self,
         id: str,
         *,
-        display_name: typing.Optional[str] = OMIT,
-        options: typing.Optional[UpdateConnectionOptions] = OMIT,
-        enabled_clients: typing.Optional[typing.Sequence[str]] = OMIT,
-        is_domain_connection: typing.Optional[bool] = OMIT,
-        show_as_button: typing.Optional[bool] = OMIT,
-        realms: typing.Optional[typing.Sequence[str]] = OMIT,
-        metadata: typing.Optional[ConnectionsMetadata] = OMIT,
-        authentication: typing.Optional[ConnectionAuthenticationPurpose] = OMIT,
-        connected_accounts: typing.Optional[ConnectionConnectedAccountsPurpose] = OMIT,
-        cross_app_access_requesting_app: typing.Optional[CrossAppAccessRequestingApp] = OMIT,
+        request: UpdateConnectionRequestContent,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> UpdateConnectionResponseContent:
+    ) -> ConnectionResponseContent:
         """
-        Update details for a specific [connection](https://auth0.com/docs/authenticate/identity-providers), including option properties for identity provider configuration.
+        Update details for a specific <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a>, including option properties for identity provider configuration.
 
-        **Note**: If you use the `options` parameter, the entire `options` object is overridden. To avoid partial data or other issues, ensure all parameters are present when using this option.
+        <b>Note</b>: If you use the <code>options</code> parameter, the entire <code>options</code> object is overriden. To avoid partial data or other issues, ensure all parameters are present when using this option.
 
         Parameters
         ----------
         id : str
-            The id of the connection to update
+            The id of the connection
 
-        display_name : typing.Optional[str]
-            The connection name used in the new universal login experience. If display_name is not included in the request, the field will be overwritten with the name value.
-
-        options : typing.Optional[UpdateConnectionOptions]
-
-        enabled_clients : typing.Optional[typing.Sequence[str]]
-            DEPRECATED property. Use the PATCH /v2/connections/{id}/clients endpoint to enable or disable the connection for any clients.
-
-        is_domain_connection : typing.Optional[bool]
-            <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
-
-        show_as_button : typing.Optional[bool]
-            Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
-
-        realms : typing.Optional[typing.Sequence[str]]
-            Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
-
-        metadata : typing.Optional[ConnectionsMetadata]
-
-        authentication : typing.Optional[ConnectionAuthenticationPurpose]
-
-        connected_accounts : typing.Optional[ConnectionConnectedAccountsPurpose]
-
-        cross_app_access_requesting_app : typing.Optional[CrossAppAccessRequestingApp]
+        request : UpdateConnectionRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        UpdateConnectionResponseContent
+        ConnectionResponseContent
             The connection was updated.
 
         Examples
         --------
-        from auth0 import Auth0
+        from auth0 import Auth0, UpdateConnectionRequestContentAd
 
         client = Auth0(
             token="YOUR_TOKEN",
         )
         client.connections.update(
             id="id",
+            request=UpdateConnectionRequestContentAd(),
         )
         """
-        _response = self._raw_client.update(
-            id,
-            display_name=display_name,
-            options=options,
-            enabled_clients=enabled_clients,
-            is_domain_connection=is_domain_connection,
-            show_as_button=show_as_button,
-            realms=realms,
-            metadata=metadata,
-            authentication=authentication,
-            connected_accounts=connected_accounts,
-            cross_app_access_requesting_app=cross_app_access_requesting_app,
-            request_options=request_options,
-        )
+        _response = self._raw_client.update(id, request=request, request_options=request_options)
         return _response.data
 
     def check_status(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
         """
-        Retrieves the status of an ad/ldap connection referenced by its `ID`. `200 OK` http status code response is returned  when the connection is online, otherwise a `404` status code is returned along with an error message
+        Retrieves the status of an ad/ldap connection referenced by its <code>ID</code>. <code>200 OK</code> http status code response is returned  when the connection is online, otherwise a <code>404</code> status code is returned along with an error message
 
         Parameters
         ----------
@@ -501,27 +414,29 @@ class AsyncConnectionsClient:
         strategy: typing.Optional[typing.Union[ConnectionStrategyEnum, typing.Sequence[ConnectionStrategyEnum]]] = None,
         name: typing.Optional[str] = None,
         fields: typing.Optional[str] = None,
-        include_fields: typing.Optional[bool] = None,
+        include_fields: typing.Optional[bool] = True,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncPager[ConnectionForList, ListConnectionsCheckpointPaginatedResponseContent]:
+    ) -> AsyncPager[ConnectionResponseContent, ListConnectionsCheckpointPaginatedResponseContent]:
         """
-        Retrieves detailed list of all [connections](https://auth0.com/docs/authenticate/identity-providers) that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
+        Retrieves detailed list of all <a href="https://auth0.com/docs/authenticate/identity-providers">connections</a> that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
 
         This endpoint supports two types of pagination:
-
-        - Offset pagination
-        - Checkpoint pagination
+        <ul>
+        <li>Offset pagination</li>
+        <li>Checkpoint pagination</li>
+        </ul>
 
         Checkpoint pagination must be used if you need to retrieve more than 1000 connections.
 
-        **Checkpoint Pagination**
+        <h2>Checkpoint Pagination</h2>
 
         To search by checkpoint, use the following parameters:
+        <ul>
+        <li><code>from</code>: Optional id from which to start selection.</li>
+        <li><code>take</code>: The total amount of entries to retrieve when using the from parameter. Defaults to 50.</li>
+        </ul>
 
-        - `from`: Optional id from which to start selection.
-        - `take`: The total amount of entries to retrieve when using the from parameter. Defaults to 50.
-
-        **Note**: The first time you call this endpoint using checkpoint pagination, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no pages are remaining.
+        <b>Note</b>: The first time you call this endpoint using checkpoint pagination, omit the <code>from</code> parameter. If there are more results, a <code>next</code> value is included in the response. You can use this for subsequent API calls. When <code>next</code> is no longer included in the response, no pages are remaining.
 
         Parameters
         ----------
@@ -548,7 +463,7 @@ class AsyncConnectionsClient:
 
         Returns
         -------
-        AsyncPager[ConnectionForList, ListConnectionsCheckpointPaginatedResponseContent]
+        AsyncPager[ConnectionResponseContent, ListConnectionsCheckpointPaginatedResponseContent]
             The connections were retrieved.
 
         Examples
@@ -592,72 +507,32 @@ class AsyncConnectionsClient:
         )
 
     async def create(
-        self,
-        *,
-        name: str,
-        strategy: ConnectionIdentityProviderEnum,
-        display_name: typing.Optional[str] = OMIT,
-        options: typing.Optional[ConnectionPropertiesOptions] = OMIT,
-        enabled_clients: typing.Optional[typing.Sequence[str]] = OMIT,
-        is_domain_connection: typing.Optional[bool] = OMIT,
-        show_as_button: typing.Optional[bool] = OMIT,
-        realms: typing.Optional[typing.Sequence[str]] = OMIT,
-        metadata: typing.Optional[ConnectionsMetadata] = OMIT,
-        authentication: typing.Optional[ConnectionAuthenticationPurpose] = OMIT,
-        connected_accounts: typing.Optional[ConnectionConnectedAccountsPurpose] = OMIT,
-        cross_app_access_requesting_app: typing.Optional[CrossAppAccessRequestingApp] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> CreateConnectionResponseContent:
+        self, *, request: CreateConnectionRequestContent, request_options: typing.Optional[RequestOptions] = None
+    ) -> ConnectionResponseContent:
         """
-        Creates a new connection according to the JSON object received in `body`.
-
-        **Note:** If a connection with the same name was recently deleted and had a large number of associated users, the deletion may still be processing. Creating a new connection with that name before the deletion completes may fail or produce unexpected results.
+        Creates a new connection according to the JSON object received in <code>body</code>.<br/>
 
         Parameters
         ----------
-        name : str
-            The name of the connection. Must start and end with an alphanumeric character and can only contain alphanumeric characters and '-'. Max length 128
-
-        strategy : ConnectionIdentityProviderEnum
-
-        display_name : typing.Optional[str]
-            Connection name used in the new universal login experience
-
-        options : typing.Optional[ConnectionPropertiesOptions]
-
-        enabled_clients : typing.Optional[typing.Sequence[str]]
-            Use of this property is NOT RECOMMENDED. Use the PATCH /v2/connections/{id}/clients endpoint to enable the connection for a set of clients.
-
-        is_domain_connection : typing.Optional[bool]
-            <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
-
-        show_as_button : typing.Optional[bool]
-            Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
-
-        realms : typing.Optional[typing.Sequence[str]]
-            Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
-
-        metadata : typing.Optional[ConnectionsMetadata]
-
-        authentication : typing.Optional[ConnectionAuthenticationPurpose]
-
-        connected_accounts : typing.Optional[ConnectionConnectedAccountsPurpose]
-
-        cross_app_access_requesting_app : typing.Optional[CrossAppAccessRequestingApp]
+        request : CreateConnectionRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        CreateConnectionResponseContent
+        ConnectionResponseContent
             The connection was created.
 
         Examples
         --------
         import asyncio
 
-        from auth0 import AsyncAuth0
+        from auth0 import (
+            AsyncAuth0,
+            ConnectionOptionsAd,
+            CreateConnectionRequestContent_Ad,
+        )
 
         client = AsyncAuth0(
             token="YOUR_TOKEN",
@@ -666,28 +541,43 @@ class AsyncConnectionsClient:
 
         async def main() -> None:
             await client.connections.create(
-                name="name",
-                strategy="ad",
+                request=CreateConnectionRequestContent_Ad(
+                    name="corp-active-directory",
+                    display_name="Corporate Active Directory",
+                    is_domain_connection=True,
+                    enabled_clients=["AaiyAPdpYdesoKnqjj8HJqRn4T5titww"],
+                    options=ConnectionOptionsAd(
+                        tenant_domain="corp.example.com",
+                        domain_aliases=["example.com", "corp.example.com"],
+                        agent_ip="10.0.0.42",
+                        agent_version="4.3.0",
+                        agent_mode=False,
+                        kerberos=True,
+                        brute_force_protection=True,
+                        disable_cache=False,
+                        set_user_root_attributes="on_each_login",
+                        ips=["10.0.0.0/24"],
+                        non_persistent_attrs=["ethnicity", "gender"],
+                    ),
+                    metadata={
+                        "environment": "production",
+                        "managed_by": "identity-team",
+                    },
+                    display_name="Corporate Active Directory",
+                    enabled_clients=["AaiyAPdpYdesoKnqjj8HJqRn4T5titww"],
+                    is_domain_connection=True,
+                    metadata={
+                        "environment": "production",
+                        "managed_by": "identity-team",
+                    },
+                    name="corp-active-directory",
+                ),
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.create(
-            name=name,
-            strategy=strategy,
-            display_name=display_name,
-            options=options,
-            enabled_clients=enabled_clients,
-            is_domain_connection=is_domain_connection,
-            show_as_button=show_as_button,
-            realms=realms,
-            metadata=metadata,
-            authentication=authentication,
-            connected_accounts=connected_accounts,
-            cross_app_access_requesting_app=cross_app_access_requesting_app,
-            request_options=request_options,
-        )
+        _response = await self._raw_client.create(request=request, request_options=request_options)
         return _response.data
 
     async def get(
@@ -695,16 +585,16 @@ class AsyncConnectionsClient:
         id: str,
         *,
         fields: typing.Optional[str] = None,
-        include_fields: typing.Optional[bool] = None,
+        include_fields: typing.Optional[bool] = True,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> GetConnectionResponseContent:
+    ) -> ConnectionResponseContent:
         """
-        Retrieve details for a specified [connection](https://auth0.com/docs/authenticate/identity-providers) along with options that can be used for identity provider configuration.
+        Retrieve details for a specified <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a> along with options that can be used for identity provider configuration.
 
         Parameters
         ----------
         id : str
-            The id of the connection to retrieve
+            The id of the connection
 
         fields : typing.Optional[str]
             A comma separated list of fields to include or exclude (depending on include_fields) from the result, empty to retrieve all fields
@@ -717,7 +607,7 @@ class AsyncConnectionsClient:
 
         Returns
         -------
-        GetConnectionResponseContent
+        ConnectionResponseContent
             The connection was retrieved.
 
         Examples
@@ -748,14 +638,12 @@ class AsyncConnectionsClient:
 
     async def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
         """
-        Removes a specific [connection](https://auth0.com/docs/authenticate/identity-providers) from your tenant. This action cannot be undone. Once removed, users can no longer use this connection to authenticate.
-
-        **Note:** If your connection has a large amount of users associated with it, please be aware that this operation can be long running after the response is returned and may impact concurrent [create connection](https://auth0.com/docs/api/management/v2/connections/post-connections) requests, if they use an identical connection name.
+        Removes a specific <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a> from your tenant. This action cannot be undone. Once removed, users can no longer use this connection to authenticate.
 
         Parameters
         ----------
         id : str
-            The id of the connection to delete
+            The id of the connection
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -790,66 +678,34 @@ class AsyncConnectionsClient:
         self,
         id: str,
         *,
-        display_name: typing.Optional[str] = OMIT,
-        options: typing.Optional[UpdateConnectionOptions] = OMIT,
-        enabled_clients: typing.Optional[typing.Sequence[str]] = OMIT,
-        is_domain_connection: typing.Optional[bool] = OMIT,
-        show_as_button: typing.Optional[bool] = OMIT,
-        realms: typing.Optional[typing.Sequence[str]] = OMIT,
-        metadata: typing.Optional[ConnectionsMetadata] = OMIT,
-        authentication: typing.Optional[ConnectionAuthenticationPurpose] = OMIT,
-        connected_accounts: typing.Optional[ConnectionConnectedAccountsPurpose] = OMIT,
-        cross_app_access_requesting_app: typing.Optional[CrossAppAccessRequestingApp] = OMIT,
+        request: UpdateConnectionRequestContent,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> UpdateConnectionResponseContent:
+    ) -> ConnectionResponseContent:
         """
-        Update details for a specific [connection](https://auth0.com/docs/authenticate/identity-providers), including option properties for identity provider configuration.
+        Update details for a specific <a href="https://auth0.com/docs/authenticate/identity-providers">connection</a>, including option properties for identity provider configuration.
 
-        **Note**: If you use the `options` parameter, the entire `options` object is overridden. To avoid partial data or other issues, ensure all parameters are present when using this option.
+        <b>Note</b>: If you use the <code>options</code> parameter, the entire <code>options</code> object is overriden. To avoid partial data or other issues, ensure all parameters are present when using this option.
 
         Parameters
         ----------
         id : str
-            The id of the connection to update
+            The id of the connection
 
-        display_name : typing.Optional[str]
-            The connection name used in the new universal login experience. If display_name is not included in the request, the field will be overwritten with the name value.
-
-        options : typing.Optional[UpdateConnectionOptions]
-
-        enabled_clients : typing.Optional[typing.Sequence[str]]
-            DEPRECATED property. Use the PATCH /v2/connections/{id}/clients endpoint to enable or disable the connection for any clients.
-
-        is_domain_connection : typing.Optional[bool]
-            <code>true</code> promotes to a domain-level connection so that third-party applications can use it. <code>false</code> does not promote the connection, so only first-party applications with the connection enabled can use it. (Defaults to <code>false</code>.)
-
-        show_as_button : typing.Optional[bool]
-            Enables showing a button for the connection in the login page (new experience only). If false, it will be usable only by HRD. (Defaults to <code>false</code>.)
-
-        realms : typing.Optional[typing.Sequence[str]]
-            Defines the realms for which the connection will be used (ie: email domains). If the array is empty or the property is not specified, the connection name will be added as realm.
-
-        metadata : typing.Optional[ConnectionsMetadata]
-
-        authentication : typing.Optional[ConnectionAuthenticationPurpose]
-
-        connected_accounts : typing.Optional[ConnectionConnectedAccountsPurpose]
-
-        cross_app_access_requesting_app : typing.Optional[CrossAppAccessRequestingApp]
+        request : UpdateConnectionRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        UpdateConnectionResponseContent
+        ConnectionResponseContent
             The connection was updated.
 
         Examples
         --------
         import asyncio
 
-        from auth0 import AsyncAuth0
+        from auth0 import AsyncAuth0, UpdateConnectionRequestContentAd
 
         client = AsyncAuth0(
             token="YOUR_TOKEN",
@@ -859,30 +715,18 @@ class AsyncConnectionsClient:
         async def main() -> None:
             await client.connections.update(
                 id="id",
+                request=UpdateConnectionRequestContentAd(),
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.update(
-            id,
-            display_name=display_name,
-            options=options,
-            enabled_clients=enabled_clients,
-            is_domain_connection=is_domain_connection,
-            show_as_button=show_as_button,
-            realms=realms,
-            metadata=metadata,
-            authentication=authentication,
-            connected_accounts=connected_accounts,
-            cross_app_access_requesting_app=cross_app_access_requesting_app,
-            request_options=request_options,
-        )
+        _response = await self._raw_client.update(id, request=request, request_options=request_options)
         return _response.data
 
     async def check_status(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
         """
-        Retrieves the status of an ad/ldap connection referenced by its `ID`. `200 OK` http status code response is returned  when the connection is online, otherwise a `404` status code is returned along with an error message
+        Retrieves the status of an ad/ldap connection referenced by its <code>ID</code>. <code>200 OK</code> http status code response is returned  when the connection is online, otherwise a <code>404</code> status code is returned along with an error message
 
         Parameters
         ----------

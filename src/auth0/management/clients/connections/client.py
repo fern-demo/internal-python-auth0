@@ -5,7 +5,7 @@ import typing
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.pagination import AsyncPager, SyncPager
 from ...core.request_options import RequestOptions
-from ...types.connection_for_list import ConnectionForList
+from ...types.connection_response_content import ConnectionResponseContent
 from ...types.connection_strategy_enum import ConnectionStrategyEnum
 from ...types.list_client_connections_response_content import ListClientConnectionsResponseContent
 from .raw_client import AsyncRawConnectionsClient, RawConnectionsClient
@@ -34,14 +34,19 @@ class ConnectionsClient:
         from_: typing.Optional[str] = None,
         take: typing.Optional[int] = 50,
         fields: typing.Optional[str] = None,
-        include_fields: typing.Optional[bool] = None,
+        include_fields: typing.Optional[bool] = True,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> SyncPager[ConnectionForList, ListClientConnectionsResponseContent]:
+    ) -> SyncPager[ConnectionResponseContent, ListClientConnectionsResponseContent]:
         """
-        Retrieve all connections that are enabled for the specified [Application](https://www.auth0.com/docs/get-started/applications), using checkpoint pagination. A list of fields to include or exclude for each connection may also be specified.
-
-        - This endpoint requires the `read:connections` scope and any one of `read:clients` or `read:client_summary`.
-        - **Note**: The first time you call this endpoint, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no further results are remaining.
+        Retrieve all connections that are enabled for the specified <a href="https://www.auth0.com/docs/get-started/applications"> Application</a>, using checkpoint pagination. A list of fields to include or exclude for each connection may also be specified.
+        <ul>
+          <li>
+            This endpoint requires the <code>read:connections</code> scope and any one of <code>read:clients</code> or <code>read:client_summary</code>.
+          </li>
+          <li>
+            <b>Note</b>: The first time you call this endpoint, omit the <code>from</code> parameter. If there are more results, a <code>next</code> value is included in the response. You can use this for subsequent API calls. When <code>next</code> is no longer included in the response, no further results are remaining.
+          </li>
+        </ul>
 
         Parameters
         ----------
@@ -68,7 +73,7 @@ class ConnectionsClient:
 
         Returns
         -------
-        SyncPager[ConnectionForList, ListClientConnectionsResponseContent]
+        SyncPager[ConnectionResponseContent, ListClientConnectionsResponseContent]
             Success
 
         Examples
@@ -126,14 +131,19 @@ class AsyncConnectionsClient:
         from_: typing.Optional[str] = None,
         take: typing.Optional[int] = 50,
         fields: typing.Optional[str] = None,
-        include_fields: typing.Optional[bool] = None,
+        include_fields: typing.Optional[bool] = True,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncPager[ConnectionForList, ListClientConnectionsResponseContent]:
+    ) -> AsyncPager[ConnectionResponseContent, ListClientConnectionsResponseContent]:
         """
-        Retrieve all connections that are enabled for the specified [Application](https://www.auth0.com/docs/get-started/applications), using checkpoint pagination. A list of fields to include or exclude for each connection may also be specified.
-
-        - This endpoint requires the `read:connections` scope and any one of `read:clients` or `read:client_summary`.
-        - **Note**: The first time you call this endpoint, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no further results are remaining.
+        Retrieve all connections that are enabled for the specified <a href="https://www.auth0.com/docs/get-started/applications"> Application</a>, using checkpoint pagination. A list of fields to include or exclude for each connection may also be specified.
+        <ul>
+          <li>
+            This endpoint requires the <code>read:connections</code> scope and any one of <code>read:clients</code> or <code>read:client_summary</code>.
+          </li>
+          <li>
+            <b>Note</b>: The first time you call this endpoint, omit the <code>from</code> parameter. If there are more results, a <code>next</code> value is included in the response. You can use this for subsequent API calls. When <code>next</code> is no longer included in the response, no further results are remaining.
+          </li>
+        </ul>
 
         Parameters
         ----------
@@ -160,7 +170,7 @@ class AsyncConnectionsClient:
 
         Returns
         -------
-        AsyncPager[ConnectionForList, ListClientConnectionsResponseContent]
+        AsyncPager[ConnectionResponseContent, ListClientConnectionsResponseContent]
             Success
 
         Examples

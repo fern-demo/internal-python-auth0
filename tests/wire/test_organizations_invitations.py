@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import OrganizationInvitationInvitee, OrganizationInvitationInviter
+from auth0 import OrganizationInvitationInvitee, OrganizationInvitationInviter
 
 
 def test_organizations_invitations_list_() -> None:

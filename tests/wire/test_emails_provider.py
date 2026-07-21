@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import EmailProviderCredentialsSchemaZero
+from auth0 import EmailProviderCredentialsSchemaZero
 
 
 def test_emails_provider_get() -> None:

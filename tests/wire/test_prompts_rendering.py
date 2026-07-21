@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import AculConfigsItem
+from auth0 import AculConfigsItem
 
 
 def test_prompts_rendering_list_() -> None:

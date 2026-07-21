@@ -6,7 +6,6 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_linkedin import ConnectionOptionsLinkedin
 from .create_connection_common import CreateConnectionCommon
-from .create_connection_request_content_linkedin_strategy import CreateConnectionRequestContentLinkedinStrategy
 
 
 class CreateConnectionRequestContentLinkedin(CreateConnectionCommon):
@@ -14,7 +13,6 @@ class CreateConnectionRequestContentLinkedin(CreateConnectionCommon):
     Create a connection with strategy=linkedin
     """
 
-    strategy: CreateConnectionRequestContentLinkedinStrategy
     options: typing.Optional[ConnectionOptionsLinkedin] = None
 
     if IS_PYDANTIC_V2:

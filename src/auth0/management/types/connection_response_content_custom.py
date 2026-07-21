@@ -8,7 +8,6 @@ from .connection_options_custom import ConnectionOptionsCustom
 from .connection_provisioning_ticket_url import ConnectionProvisioningTicketUrl
 from .connection_purposes import ConnectionPurposes
 from .connection_response_common import ConnectionResponseCommon
-from .connection_response_content_custom_strategy import ConnectionResponseContentCustomStrategy
 
 
 class ConnectionResponseContentCustom(ConnectionPurposes, ConnectionResponseCommon):
@@ -16,7 +15,6 @@ class ConnectionResponseContentCustom(ConnectionPurposes, ConnectionResponseComm
     Response for connections with strategy=custom
     """
 
-    strategy: ConnectionResponseContentCustomStrategy
     options: typing.Optional[ConnectionOptionsCustom] = None
     provisioning_ticket_url: typing.Optional[ConnectionProvisioningTicketUrl] = None
 

@@ -7,7 +7,6 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from .connection_options_azure_ad import ConnectionOptionsAzureAd
 from .connection_show_as_button import ConnectionShowAsButton
 from .create_connection_common import CreateConnectionCommon
-from .create_connection_request_content_azure_ad_strategy import CreateConnectionRequestContentAzureAdStrategy
 
 
 class CreateConnectionRequestContentAzureAd(CreateConnectionCommon):
@@ -15,7 +14,6 @@ class CreateConnectionRequestContentAzureAd(CreateConnectionCommon):
     Create a connection with strategy=waad
     """
 
-    strategy: CreateConnectionRequestContentAzureAdStrategy
     options: typing.Optional[ConnectionOptionsAzureAd] = None
     show_as_button: typing.Optional[ConnectionShowAsButton] = None
 

@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import PostConnectionKeysRequestContent, RotateConnectionKeysRequestContent
+from auth0 import PostConnectionKeysRequestContent, RotateConnectionKeysRequestContent
 
 
 def test_connections_keys_get() -> None:

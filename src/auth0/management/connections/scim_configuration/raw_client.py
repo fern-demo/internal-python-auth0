@@ -147,7 +147,7 @@ class RawScimConfigurationClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[GetScimConfigurationResponseContent]:
         """
-        Retrieves a scim configuration by its `connectionId`.
+        Retrieves a scim configuration by its <code>connectionId</code>.
 
         Parameters
         ----------
@@ -285,7 +285,7 @@ class RawScimConfigurationClient:
 
     def delete(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[None]:
         """
-        Deletes a scim configuration by its `connectionId`.
+        Deletes a scim configuration by its <code>connectionId</code>.
 
         Parameters
         ----------
@@ -347,7 +347,7 @@ class RawScimConfigurationClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdateScimConfigurationResponseContent]:
         """
-        Update a scim configuration by its `connectionId`.
+        Update a scim configuration by its <code>connectionId</code>.
 
         Parameters
         ----------
@@ -428,7 +428,7 @@ class RawScimConfigurationClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[GetScimConfigurationDefaultMappingResponseContent]:
         """
-        Retrieves a scim configuration's default mapping by its `connectionId`.
+        Retrieves a scim configuration's default mapping by its <code>connectionId</code>.
 
         Parameters
         ----------
@@ -607,7 +607,7 @@ class AsyncRawScimConfigurationClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[GetScimConfigurationResponseContent]:
         """
-        Retrieves a scim configuration by its `connectionId`.
+        Retrieves a scim configuration by its <code>connectionId</code>.
 
         Parameters
         ----------
@@ -747,7 +747,7 @@ class AsyncRawScimConfigurationClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[None]:
         """
-        Deletes a scim configuration by its `connectionId`.
+        Deletes a scim configuration by its <code>connectionId</code>.
 
         Parameters
         ----------
@@ -809,7 +809,7 @@ class AsyncRawScimConfigurationClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpdateScimConfigurationResponseContent]:
         """
-        Update a scim configuration by its `connectionId`.
+        Update a scim configuration by its <code>connectionId</code>.
 
         Parameters
         ----------
@@ -890,7 +890,7 @@ class AsyncRawScimConfigurationClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[GetScimConfigurationDefaultMappingResponseContent]:
         """
-        Retrieves a scim configuration's default mapping by its `connectionId`.
+        Retrieves a scim configuration's default mapping by its <code>connectionId</code>.
 
         Parameters
         ----------

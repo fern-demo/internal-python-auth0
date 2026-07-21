@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import NetworkAclAction, NetworkAclRule
+from auth0 import NetworkAclAction, NetworkAclRule
 
 
 def test_networkAcls_list_() -> None:

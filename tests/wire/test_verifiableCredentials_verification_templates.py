@@ -1,6 +1,6 @@
 from .conftest import get_client, verify_request_count
 
-from auth0.management import MdlPresentationProperties, MdlPresentationRequest, MdlPresentationRequestProperties
+from auth0 import MdlPresentationProperties, MdlPresentationRequest, MdlPresentationRequestProperties
 
 
 def test_verifiableCredentials_verification_templates_list_() -> None:
