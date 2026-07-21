@@ -61,7 +61,13 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 5.20.1
-current_generation: d13553c2bfd35176235feb1935fa58d098baad0d
+  - commit_sha: 0365b5f74acde2a1e04c16a0d13518af407787b4
+    tree_hash: fe2c968c1314e9369507cc10ba9db5b2c66ddc5e
+    timestamp: 2026-07-21T05:14:12.930Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 5.20.1
+current_generation: 0365b5f74acde2a1e04c16a0d13518af407787b4
 patches:
   - id: patch-4894603d
     content_hash: sha256:fc35b55720e7e9e354dca29191c5832b7e242ad21ba635310c698ea2c3b70a00
@@ -28632,7 +28638,7 @@ patches:
     original_commit: f7384913ab0a14df83dbc602d2b694e2cb7b7668
     original_message: Remove duplicate FedCmLoginGooglePatch and FedCmLoginPatch entries
     original_author: Kunal Dawar <kunal.dawar@okta.com>
-    base_generation: d13553c2bfd35176235feb1935fa58d098baad0d
+    base_generation: 0365b5f74acde2a1e04c16a0d13518af407787b4
     files:
       - src/auth0/management/__init__.py
     patch_content: |
@@ -37183,12 +37189,13 @@ patches:
             "users",
             "verifiable_credentials",
         ]
+    user_owned: true
   - id: patch-1e44613d
     content_hash: sha256:86dbb83b612c614f6ee7ed8e43020b2333433efcd1b2149ba0489e28e78150c5
     original_commit: 1e44613dc017468608983dfc1363804d02ed8fc4
     original_message: Added migration guide for v5 to v6
     original_author: Sourav Basu <sourav.basu@okta.com>
-    base_generation: d13553c2bfd35176235feb1935fa58d098baad0d
+    base_generation: 0365b5f74acde2a1e04c16a0d13518af407787b4
     files:
       - UPGRADING.md
     patch_content: |
@@ -37520,7 +37527,7 @@ patches:
     original_commit: 30b1089ae90f33c4b431b9d868edd89a6d4697ce
     original_message: Updated UPGRADING.md doc
     original_author: Sourav Basu <sourav.basu@okta.com>
-    base_generation: d13553c2bfd35176235feb1935fa58d098baad0d
+    base_generation: 0365b5f74acde2a1e04c16a0d13518af407787b4
     files:
       - UPGRADING.md
     patch_content: |
