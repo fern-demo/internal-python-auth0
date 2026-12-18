@@ -7,7 +7,7 @@ from ....core.api_error import ApiError
 from ....core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ....core.http_response import AsyncHttpResponse, HttpResponse
 from ....core.jsonable_encoder import quote_path_param
-from ....core.pagination import AsyncPager, SyncPager
+from ....core.pagination import AsyncPager, SyncPager, has_more_offset_items
 from ....core.parse_error import ParsingError
 from ....core.pydantic_utilities import parse_obj_as
 from ....core.request_options import RequestOptions
@@ -95,15 +95,19 @@ class RawRolesClient:
                     ),
                 )
                 _items = _parsed_response.roles
-                _has_next = len(_items or []) > 0
-                _get_next = lambda: self.list(
-                    id,
-                    user_id,
-                    page=page + 1,
-                    per_page=per_page,
-                    include_totals=include_totals,
-                    request_options=request_options,
+                _has_next = has_more_offset_items(
+                    _items, total=_parsed_response.total, start=_parsed_response.start, step=per_page, default_step=50
                 )
+                _get_next = None
+                if _has_next:
+                    _get_next = lambda: self.list(
+                        id,
+                        user_id,
+                        page=page + 1,
+                        per_page=per_page,
+                        include_totals=include_totals,
+                        request_options=request_options,
+                    )
                 return SyncPager(has_next=_has_next, items=_items, get_next=_get_next, response=_parsed_response)
             if _response.status_code == 400:
                 raise BadRequestError(
@@ -447,17 +451,21 @@ class AsyncRawRolesClient:
                     ),
                 )
                 _items = _parsed_response.roles
-                _has_next = len(_items or []) > 0
+                _has_next = has_more_offset_items(
+                    _items, total=_parsed_response.total, start=_parsed_response.start, step=per_page, default_step=50
+                )
+                _get_next = None
+                if _has_next:
 
-                async def _get_next():
-                    return await self.list(
-                        id,
-                        user_id,
-                        page=page + 1,
-                        per_page=per_page,
-                        include_totals=include_totals,
-                        request_options=request_options,
-                    )
+                    async def _get_next():
+                        return await self.list(
+                            id,
+                            user_id,
+                            page=page + 1,
+                            per_page=per_page,
+                            include_totals=include_totals,
+                            request_options=request_options,
+                        )
 
                 return AsyncPager(has_next=_has_next, items=_items, get_next=_get_next, response=_parsed_response)
             if _response.status_code == 400:

@@ -15,6 +15,7 @@ from typing import (
     Optional,
     Sequence,
     TypeVar,
+    Union,
     get_args,
 )
 
@@ -41,6 +42,7 @@ class SyncPager(Generic[T, R]):
     has_next: bool
     items: Optional[List[T]]
     response: R
+    _allow_empty_pages: bool = False
 
     # Here we type ignore the iterator to avoid a mypy error
     # caused by the type conflict with Pydanitc's __iter__ method
@@ -59,7 +61,7 @@ class SyncPager(Generic[T, R]):
                 return
 
             page = page.get_next()
-            if page is None or page.items is None or len(page.items) == 0:
+            if page is None or (not page.items and not (page._allow_empty_pages and page.has_next)):
                 return
 
     def next_page(self) -> Optional[SyncPager[T, R]]:
@@ -72,6 +74,7 @@ class AsyncPager(Generic[T, R]):
     has_next: bool
     items: Optional[List[T]]
     response: R
+    _allow_empty_pages: bool = False
 
     async def __aiter__(self) -> AsyncIterator[T]:
         async for page in self.iter_pages():
@@ -88,11 +91,28 @@ class AsyncPager(Generic[T, R]):
                 return
 
             page = await page.get_next()
-            if page is None or page.items is None or len(page.items) == 0:
+            if page is None or (not page.items and not (page._allow_empty_pages and page.has_next)):
                 return
 
     async def next_page(self) -> Optional[AsyncPager[T, R]]:
         return await self.get_next() if self.get_next is not None else None
+
+
+def has_more_offset_items(
+    items: Optional[Sequence[T]],
+    *,
+    total: Optional[Union[int, float]] = None,
+    start: Optional[Union[int, float]] = None,
+    step: object = None,
+    default_step: Optional[Union[int, float]] = None,
+) -> bool:
+    if not items:
+        return False
+    count = len(items)
+    if total is not None and start is not None and start + count >= total:
+        return False
+    page_size = step if isinstance(step, (int, float)) else default_step
+    return page_size is None or count >= page_size
 
 
 def get_nested_page_value(container: Any, path: Sequence[str], default: Any = None) -> Any:
