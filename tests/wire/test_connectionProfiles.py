@@ -1,4 +1,15 @@
+import pytest
 from .conftest import get_client, verify_request_count
+
+from auth0.management import (
+    BadRequestError,
+    ConflictError,
+    ForbiddenError,
+    NotFoundError,
+    TooManyRequestsError,
+    UnauthorizedError,
+)
+from auth0.management.core.jsonable_encoder import jsonable_encoder
 
 
 def test_connectionProfiles_list_() -> None:
@@ -12,6 +23,50 @@ def test_connectionProfiles_list_() -> None:
     verify_request_count(test_id, "GET", "/connection-profiles", {"from": "from", "take": "1"}, 1)
 
 
+def test_connectionProfiles_list__throws_bad_request_error() -> None:
+    """Test list endpoint error response (BadRequestError) with WireMock"""
+    test_id = "connection_profiles.list_.1"
+    client = get_client(test_id)
+    with pytest.raises(BadRequestError) as exc_info:
+        client.connection_profiles.list()
+    assert exc_info.value.status_code == 400
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles", None, 1)
+
+
+def test_connectionProfiles_list__throws_unauthorized_error() -> None:
+    """Test list endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "connection_profiles.list_.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.connection_profiles.list()
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles", None, 1)
+
+
+def test_connectionProfiles_list__throws_forbidden_error() -> None:
+    """Test list endpoint error response (ForbiddenError) with WireMock"""
+    test_id = "connection_profiles.list_.3"
+    client = get_client(test_id)
+    with pytest.raises(ForbiddenError) as exc_info:
+        client.connection_profiles.list()
+    assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles", None, 1)
+
+
+def test_connectionProfiles_list__throws_too_many_requests_error() -> None:
+    """Test list endpoint error response (TooManyRequestsError) with WireMock"""
+    test_id = "connection_profiles.list_.4"
+    client = get_client(test_id)
+    with pytest.raises(TooManyRequestsError) as exc_info:
+        client.connection_profiles.list()
+    assert exc_info.value.status_code == 429
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles", None, 1)
+
+
 def test_connectionProfiles_create() -> None:
     """Test create endpoint with WireMock"""
     test_id = "connection_profiles.create.0"
@@ -22,11 +77,109 @@ def test_connectionProfiles_create() -> None:
     verify_request_count(test_id, "POST", "/connection-profiles", None, 1)
 
 
+def test_connectionProfiles_create_throws_bad_request_error() -> None:
+    """Test create endpoint error response (BadRequestError) with WireMock"""
+    test_id = "connection_profiles.create.1"
+    client = get_client(test_id)
+    with pytest.raises(BadRequestError) as exc_info:
+        client.connection_profiles.create(
+            name="x",
+        )
+    assert exc_info.value.status_code == 400
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/connection-profiles", None, 1)
+
+
+def test_connectionProfiles_create_throws_unauthorized_error() -> None:
+    """Test create endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "connection_profiles.create.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.connection_profiles.create(
+            name="x",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/connection-profiles", None, 1)
+
+
+def test_connectionProfiles_create_throws_forbidden_error() -> None:
+    """Test create endpoint error response (ForbiddenError) with WireMock"""
+    test_id = "connection_profiles.create.3"
+    client = get_client(test_id)
+    with pytest.raises(ForbiddenError) as exc_info:
+        client.connection_profiles.create(
+            name="x",
+        )
+    assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/connection-profiles", None, 1)
+
+
+def test_connectionProfiles_create_throws_conflict_error() -> None:
+    """Test create endpoint error response (ConflictError) with WireMock"""
+    test_id = "connection_profiles.create.4"
+    client = get_client(test_id)
+    with pytest.raises(ConflictError) as exc_info:
+        client.connection_profiles.create(
+            name="x",
+        )
+    assert exc_info.value.status_code == 409
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/connection-profiles", None, 1)
+
+
+def test_connectionProfiles_create_throws_too_many_requests_error() -> None:
+    """Test create endpoint error response (TooManyRequestsError) with WireMock"""
+    test_id = "connection_profiles.create.5"
+    client = get_client(test_id)
+    with pytest.raises(TooManyRequestsError) as exc_info:
+        client.connection_profiles.create(
+            name="x",
+        )
+    assert exc_info.value.status_code == 429
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/connection-profiles", None, 1)
+
+
 def test_connectionProfiles_list_templates() -> None:
     """Test listTemplates endpoint with WireMock"""
     test_id = "connection_profiles.list_templates.0"
     client = get_client(test_id)
     client.connection_profiles.list_templates()
+    verify_request_count(test_id, "GET", "/connection-profiles/templates", None, 1)
+
+
+def test_connectionProfiles_list_templates_throws_unauthorized_error() -> None:
+    """Test listTemplates endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "connection_profiles.list_templates.1"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.connection_profiles.list_templates()
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles/templates", None, 1)
+
+
+def test_connectionProfiles_list_templates_throws_forbidden_error() -> None:
+    """Test listTemplates endpoint error response (ForbiddenError) with WireMock"""
+    test_id = "connection_profiles.list_templates.2"
+    client = get_client(test_id)
+    with pytest.raises(ForbiddenError) as exc_info:
+        client.connection_profiles.list_templates()
+    assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles/templates", None, 1)
+
+
+def test_connectionProfiles_list_templates_throws_too_many_requests_error() -> None:
+    """Test listTemplates endpoint error response (TooManyRequestsError) with WireMock"""
+    test_id = "connection_profiles.list_templates.3"
+    client = get_client(test_id)
+    with pytest.raises(TooManyRequestsError) as exc_info:
+        client.connection_profiles.list_templates()
+    assert exc_info.value.status_code == 429
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/connection-profiles/templates", None, 1)
 
 
@@ -40,6 +193,58 @@ def test_connectionProfiles_get_template() -> None:
     verify_request_count(test_id, "GET", "/connection-profiles/templates/id", None, 1)
 
 
+def test_connectionProfiles_get_template_throws_unauthorized_error() -> None:
+    """Test getTemplate endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "connection_profiles.get_template.1"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.connection_profiles.get_template(
+            id="id",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles/templates/id", None, 1)
+
+
+def test_connectionProfiles_get_template_throws_forbidden_error() -> None:
+    """Test getTemplate endpoint error response (ForbiddenError) with WireMock"""
+    test_id = "connection_profiles.get_template.2"
+    client = get_client(test_id)
+    with pytest.raises(ForbiddenError) as exc_info:
+        client.connection_profiles.get_template(
+            id="id",
+        )
+    assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles/templates/id", None, 1)
+
+
+def test_connectionProfiles_get_template_throws_not_found_error() -> None:
+    """Test getTemplate endpoint error response (NotFoundError) with WireMock"""
+    test_id = "connection_profiles.get_template.3"
+    client = get_client(test_id)
+    with pytest.raises(NotFoundError) as exc_info:
+        client.connection_profiles.get_template(
+            id="id",
+        )
+    assert exc_info.value.status_code == 404
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles/templates/id", None, 1)
+
+
+def test_connectionProfiles_get_template_throws_too_many_requests_error() -> None:
+    """Test getTemplate endpoint error response (TooManyRequestsError) with WireMock"""
+    test_id = "connection_profiles.get_template.4"
+    client = get_client(test_id)
+    with pytest.raises(TooManyRequestsError) as exc_info:
+        client.connection_profiles.get_template(
+            id="id",
+        )
+    assert exc_info.value.status_code == 429
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles/templates/id", None, 1)
+
+
 def test_connectionProfiles_get() -> None:
     """Test get endpoint with WireMock"""
     test_id = "connection_profiles.get.0"
@@ -47,6 +252,58 @@ def test_connectionProfiles_get() -> None:
     client.connection_profiles.get(
         id="id",
     )
+    verify_request_count(test_id, "GET", "/connection-profiles/id", None, 1)
+
+
+def test_connectionProfiles_get_throws_unauthorized_error() -> None:
+    """Test get endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "connection_profiles.get.1"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.connection_profiles.get(
+            id="id",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles/id", None, 1)
+
+
+def test_connectionProfiles_get_throws_forbidden_error() -> None:
+    """Test get endpoint error response (ForbiddenError) with WireMock"""
+    test_id = "connection_profiles.get.2"
+    client = get_client(test_id)
+    with pytest.raises(ForbiddenError) as exc_info:
+        client.connection_profiles.get(
+            id="id",
+        )
+    assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles/id", None, 1)
+
+
+def test_connectionProfiles_get_throws_not_found_error() -> None:
+    """Test get endpoint error response (NotFoundError) with WireMock"""
+    test_id = "connection_profiles.get.3"
+    client = get_client(test_id)
+    with pytest.raises(NotFoundError) as exc_info:
+        client.connection_profiles.get(
+            id="id",
+        )
+    assert exc_info.value.status_code == 404
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/connection-profiles/id", None, 1)
+
+
+def test_connectionProfiles_get_throws_too_many_requests_error() -> None:
+    """Test get endpoint error response (TooManyRequestsError) with WireMock"""
+    test_id = "connection_profiles.get.4"
+    client = get_client(test_id)
+    with pytest.raises(TooManyRequestsError) as exc_info:
+        client.connection_profiles.get(
+            id="id",
+        )
+    assert exc_info.value.status_code == 429
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/connection-profiles/id", None, 1)
 
 
@@ -60,6 +317,45 @@ def test_connectionProfiles_delete() -> None:
     verify_request_count(test_id, "DELETE", "/connection-profiles/id", None, 1)
 
 
+def test_connectionProfiles_delete_throws_unauthorized_error() -> None:
+    """Test delete endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "connection_profiles.delete.1"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.connection_profiles.delete(
+            id="id",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "DELETE", "/connection-profiles/id", None, 1)
+
+
+def test_connectionProfiles_delete_throws_forbidden_error() -> None:
+    """Test delete endpoint error response (ForbiddenError) with WireMock"""
+    test_id = "connection_profiles.delete.2"
+    client = get_client(test_id)
+    with pytest.raises(ForbiddenError) as exc_info:
+        client.connection_profiles.delete(
+            id="id",
+        )
+    assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "DELETE", "/connection-profiles/id", None, 1)
+
+
+def test_connectionProfiles_delete_throws_too_many_requests_error() -> None:
+    """Test delete endpoint error response (TooManyRequestsError) with WireMock"""
+    test_id = "connection_profiles.delete.3"
+    client = get_client(test_id)
+    with pytest.raises(TooManyRequestsError) as exc_info:
+        client.connection_profiles.delete(
+            id="id",
+        )
+    assert exc_info.value.status_code == 429
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "DELETE", "/connection-profiles/id", None, 1)
+
+
 def test_connectionProfiles_update() -> None:
     """Test update endpoint with WireMock"""
     test_id = "connection_profiles.update.0"
@@ -67,4 +363,69 @@ def test_connectionProfiles_update() -> None:
     client.connection_profiles.update(
         id="id",
     )
+    verify_request_count(test_id, "PATCH", "/connection-profiles/id", None, 1)
+
+
+def test_connectionProfiles_update_throws_bad_request_error() -> None:
+    """Test update endpoint error response (BadRequestError) with WireMock"""
+    test_id = "connection_profiles.update.1"
+    client = get_client(test_id)
+    with pytest.raises(BadRequestError) as exc_info:
+        client.connection_profiles.update(
+            id="id",
+        )
+    assert exc_info.value.status_code == 400
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "PATCH", "/connection-profiles/id", None, 1)
+
+
+def test_connectionProfiles_update_throws_unauthorized_error() -> None:
+    """Test update endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "connection_profiles.update.2"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.connection_profiles.update(
+            id="id",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "PATCH", "/connection-profiles/id", None, 1)
+
+
+def test_connectionProfiles_update_throws_forbidden_error() -> None:
+    """Test update endpoint error response (ForbiddenError) with WireMock"""
+    test_id = "connection_profiles.update.3"
+    client = get_client(test_id)
+    with pytest.raises(ForbiddenError) as exc_info:
+        client.connection_profiles.update(
+            id="id",
+        )
+    assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "PATCH", "/connection-profiles/id", None, 1)
+
+
+def test_connectionProfiles_update_throws_not_found_error() -> None:
+    """Test update endpoint error response (NotFoundError) with WireMock"""
+    test_id = "connection_profiles.update.4"
+    client = get_client(test_id)
+    with pytest.raises(NotFoundError) as exc_info:
+        client.connection_profiles.update(
+            id="id",
+        )
+    assert exc_info.value.status_code == 404
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "PATCH", "/connection-profiles/id", None, 1)
+
+
+def test_connectionProfiles_update_throws_too_many_requests_error() -> None:
+    """Test update endpoint error response (TooManyRequestsError) with WireMock"""
+    test_id = "connection_profiles.update.5"
+    client = get_client(test_id)
+    with pytest.raises(TooManyRequestsError) as exc_info:
+        client.connection_profiles.update(
+            id="id",
+        )
+    assert exc_info.value.status_code == 429
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "PATCH", "/connection-profiles/id", None, 1)

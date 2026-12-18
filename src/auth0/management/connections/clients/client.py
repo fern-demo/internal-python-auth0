@@ -74,10 +74,10 @@ class ClientsClient:
             from_="from",
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.get(id, take=take, from_=from_, request_options=request_options)
 
@@ -189,11 +189,10 @@ class AsyncClientsClient:
                 from_="from",
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())

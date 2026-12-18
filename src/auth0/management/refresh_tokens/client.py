@@ -89,10 +89,10 @@ class RefreshTokensClient:
             include_fields=True,
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(
             user_id=user_id,
@@ -335,11 +335,10 @@ class AsyncRefreshTokensClient:
                 include_fields=True,
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())

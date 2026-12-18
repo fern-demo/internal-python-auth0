@@ -16,6 +16,7 @@ if typing.TYPE_CHECKING:
     from .attack_protection.client import AsyncAttackProtectionClient, AttackProtectionClient
     from .branding.client import AsyncBrandingClient, BrandingClient
     from .client_grants.client import AsyncClientGrantsClient, ClientGrantsClient
+    from .client_profiles.client import AsyncClientProfilesClient, ClientProfilesClient
     from .clients.client import AsyncClientsClient, ClientsClient
     from .connection_profiles.client import AsyncConnectionProfilesClient, ConnectionProfilesClient
     from .connections.client import AsyncConnectionsClient, ConnectionsClient
@@ -25,6 +26,7 @@ if typing.TYPE_CHECKING:
     from .emails.client import AsyncEmailsClient, EmailsClient
     from .event_streams.client import AsyncEventStreamsClient, EventStreamsClient
     from .events.client import AsyncEventsClient, EventsClient
+    from .experimentation.client import AsyncExperimentationClient, ExperimentationClient
     from .flows.client import AsyncFlowsClient, FlowsClient
     from .forms.client import AsyncFormsClient, FormsClient
     from .groups.client import AsyncGroupsClient, GroupsClient
@@ -35,8 +37,8 @@ if typing.TYPE_CHECKING:
     from .log_streams.client import AsyncLogStreamsClient, LogStreamsClient
     from .logs.client import AsyncLogsClient, LogsClient
     from .network_acls.client import AsyncNetworkAclsClient, NetworkAclsClient
-    from .organization_templates.client import AsyncOrganizationTemplatesClient, OrganizationTemplatesClient
     from .organizations.client import AsyncOrganizationsClient, OrganizationsClient
+    from .portals.client import AsyncPortalsClient, PortalsClient
     from .prompts.client import AsyncPromptsClient, PromptsClient
     from .rate_limit_policies.client import AsyncRateLimitPoliciesClient, RateLimitPoliciesClient
     from .refresh_tokens.client import AsyncRefreshTokensClient, RefreshTokensClient
@@ -134,6 +136,12 @@ class Auth0:
         _defaulted_max_retries = max_retries if max_retries is not None else 2
         if tenant_domain is not None:
             _tenant_domain = tenant_domain if tenant_domain is not None else "{TENANT}.auth0.com"
+            if tenant_domain is not None and any(
+                not (c.isascii() and (c.isalnum() or c in "._~-")) for c in tenant_domain
+            ):
+                raise ValueError(
+                    f'Invalid tenant_domain "{tenant_domain}". It can only contain letters, digits, "-", ".", "_" and "~".'
+                )
             _environment_url_templates = {
                 Auth0Environment.DEFAULT: "https://{tenantDomain}/api/v2",
             }
@@ -159,6 +167,7 @@ class Auth0:
         self._agents: typing.Optional[AgentsClient] = None
         self._branding: typing.Optional[BrandingClient] = None
         self._client_grants: typing.Optional[ClientGrantsClient] = None
+        self._client_profiles: typing.Optional[ClientProfilesClient] = None
         self._clients: typing.Optional[ClientsClient] = None
         self._connection_profiles: typing.Optional[ConnectionProfilesClient] = None
         self._connections: typing.Optional[ConnectionsClient] = None
@@ -171,13 +180,14 @@ class Auth0:
         self._forms: typing.Optional[FormsClient] = None
         self._user_grants: typing.Optional[UserGrantsClient] = None
         self._groups: typing.Optional[GroupsClient] = None
+        self._guardian: typing.Optional[GuardianClient] = None
         self._hooks: typing.Optional[HooksClient] = None
         self._jobs: typing.Optional[JobsClient] = None
         self._log_streams: typing.Optional[LogStreamsClient] = None
         self._logs: typing.Optional[LogsClient] = None
         self._network_acls: typing.Optional[NetworkAclsClient] = None
-        self._organization_templates: typing.Optional[OrganizationTemplatesClient] = None
         self._organizations: typing.Optional[OrganizationsClient] = None
+        self._portals: typing.Optional[PortalsClient] = None
         self._prompts: typing.Optional[PromptsClient] = None
         self._rate_limit_policies: typing.Optional[RateLimitPoliciesClient] = None
         self._refresh_tokens: typing.Optional[RefreshTokensClient] = None
@@ -197,7 +207,7 @@ class Auth0:
         self._anomaly: typing.Optional[AnomalyClient] = None
         self._attack_protection: typing.Optional[AttackProtectionClient] = None
         self._emails: typing.Optional[EmailsClient] = None
-        self._guardian: typing.Optional[GuardianClient] = None
+        self._experimentation: typing.Optional[ExperimentationClient] = None
         self._keys: typing.Optional[KeysClient] = None
         self._risk_assessments: typing.Optional[RiskAssessmentsClient] = None
         self._tenants: typing.Optional[TenantsClient] = None
@@ -234,6 +244,14 @@ class Auth0:
 
             self._client_grants = ClientGrantsClient(client_wrapper=self._client_wrapper)
         return self._client_grants
+
+    @property
+    def client_profiles(self):
+        if self._client_profiles is None:
+            from .client_profiles.client import ClientProfilesClient  # noqa: E402
+
+            self._client_profiles = ClientProfilesClient(client_wrapper=self._client_wrapper)
+        return self._client_profiles
 
     @property
     def clients(self):
@@ -332,6 +350,14 @@ class Auth0:
         return self._groups
 
     @property
+    def guardian(self):
+        if self._guardian is None:
+            from .guardian.client import GuardianClient  # noqa: E402
+
+            self._guardian = GuardianClient(client_wrapper=self._client_wrapper)
+        return self._guardian
+
+    @property
     def hooks(self):
         if self._hooks is None:
             from .hooks.client import HooksClient  # noqa: E402
@@ -372,20 +398,20 @@ class Auth0:
         return self._network_acls
 
     @property
-    def organization_templates(self):
-        if self._organization_templates is None:
-            from .organization_templates.client import OrganizationTemplatesClient  # noqa: E402
-
-            self._organization_templates = OrganizationTemplatesClient(client_wrapper=self._client_wrapper)
-        return self._organization_templates
-
-    @property
     def organizations(self):
         if self._organizations is None:
             from .organizations.client import OrganizationsClient  # noqa: E402
 
             self._organizations = OrganizationsClient(client_wrapper=self._client_wrapper)
         return self._organizations
+
+    @property
+    def portals(self):
+        if self._portals is None:
+            from .portals.client import PortalsClient  # noqa: E402
+
+            self._portals = PortalsClient(client_wrapper=self._client_wrapper)
+        return self._portals
 
     @property
     def prompts(self):
@@ -540,12 +566,12 @@ class Auth0:
         return self._emails
 
     @property
-    def guardian(self):
-        if self._guardian is None:
-            from .guardian.client import GuardianClient  # noqa: E402
+    def experimentation(self):
+        if self._experimentation is None:
+            from .experimentation.client import ExperimentationClient  # noqa: E402
 
-            self._guardian = GuardianClient(client_wrapper=self._client_wrapper)
-        return self._guardian
+            self._experimentation = ExperimentationClient(client_wrapper=self._client_wrapper)
+        return self._experimentation
 
     @property
     def keys(self):
@@ -677,6 +703,12 @@ class AsyncAuth0:
         _defaulted_max_retries = max_retries if max_retries is not None else 2
         if tenant_domain is not None:
             _tenant_domain = tenant_domain if tenant_domain is not None else "{TENANT}.auth0.com"
+            if tenant_domain is not None and any(
+                not (c.isascii() and (c.isalnum() or c in "._~-")) for c in tenant_domain
+            ):
+                raise ValueError(
+                    f'Invalid tenant_domain "{tenant_domain}". It can only contain letters, digits, "-", ".", "_" and "~".'
+                )
             _environment_url_templates = {
                 Auth0Environment.DEFAULT: "https://{tenantDomain}/api/v2",
             }
@@ -701,6 +733,7 @@ class AsyncAuth0:
         self._agents: typing.Optional[AsyncAgentsClient] = None
         self._branding: typing.Optional[AsyncBrandingClient] = None
         self._client_grants: typing.Optional[AsyncClientGrantsClient] = None
+        self._client_profiles: typing.Optional[AsyncClientProfilesClient] = None
         self._clients: typing.Optional[AsyncClientsClient] = None
         self._connection_profiles: typing.Optional[AsyncConnectionProfilesClient] = None
         self._connections: typing.Optional[AsyncConnectionsClient] = None
@@ -713,13 +746,14 @@ class AsyncAuth0:
         self._forms: typing.Optional[AsyncFormsClient] = None
         self._user_grants: typing.Optional[AsyncUserGrantsClient] = None
         self._groups: typing.Optional[AsyncGroupsClient] = None
+        self._guardian: typing.Optional[AsyncGuardianClient] = None
         self._hooks: typing.Optional[AsyncHooksClient] = None
         self._jobs: typing.Optional[AsyncJobsClient] = None
         self._log_streams: typing.Optional[AsyncLogStreamsClient] = None
         self._logs: typing.Optional[AsyncLogsClient] = None
         self._network_acls: typing.Optional[AsyncNetworkAclsClient] = None
-        self._organization_templates: typing.Optional[AsyncOrganizationTemplatesClient] = None
         self._organizations: typing.Optional[AsyncOrganizationsClient] = None
+        self._portals: typing.Optional[AsyncPortalsClient] = None
         self._prompts: typing.Optional[AsyncPromptsClient] = None
         self._rate_limit_policies: typing.Optional[AsyncRateLimitPoliciesClient] = None
         self._refresh_tokens: typing.Optional[AsyncRefreshTokensClient] = None
@@ -739,7 +773,7 @@ class AsyncAuth0:
         self._anomaly: typing.Optional[AsyncAnomalyClient] = None
         self._attack_protection: typing.Optional[AsyncAttackProtectionClient] = None
         self._emails: typing.Optional[AsyncEmailsClient] = None
-        self._guardian: typing.Optional[AsyncGuardianClient] = None
+        self._experimentation: typing.Optional[AsyncExperimentationClient] = None
         self._keys: typing.Optional[AsyncKeysClient] = None
         self._risk_assessments: typing.Optional[AsyncRiskAssessmentsClient] = None
         self._tenants: typing.Optional[AsyncTenantsClient] = None
@@ -776,6 +810,14 @@ class AsyncAuth0:
 
             self._client_grants = AsyncClientGrantsClient(client_wrapper=self._client_wrapper)
         return self._client_grants
+
+    @property
+    def client_profiles(self):
+        if self._client_profiles is None:
+            from .client_profiles.client import AsyncClientProfilesClient  # noqa: E402
+
+            self._client_profiles = AsyncClientProfilesClient(client_wrapper=self._client_wrapper)
+        return self._client_profiles
 
     @property
     def clients(self):
@@ -874,6 +916,14 @@ class AsyncAuth0:
         return self._groups
 
     @property
+    def guardian(self):
+        if self._guardian is None:
+            from .guardian.client import AsyncGuardianClient  # noqa: E402
+
+            self._guardian = AsyncGuardianClient(client_wrapper=self._client_wrapper)
+        return self._guardian
+
+    @property
     def hooks(self):
         if self._hooks is None:
             from .hooks.client import AsyncHooksClient  # noqa: E402
@@ -914,20 +964,20 @@ class AsyncAuth0:
         return self._network_acls
 
     @property
-    def organization_templates(self):
-        if self._organization_templates is None:
-            from .organization_templates.client import AsyncOrganizationTemplatesClient  # noqa: E402
-
-            self._organization_templates = AsyncOrganizationTemplatesClient(client_wrapper=self._client_wrapper)
-        return self._organization_templates
-
-    @property
     def organizations(self):
         if self._organizations is None:
             from .organizations.client import AsyncOrganizationsClient  # noqa: E402
 
             self._organizations = AsyncOrganizationsClient(client_wrapper=self._client_wrapper)
         return self._organizations
+
+    @property
+    def portals(self):
+        if self._portals is None:
+            from .portals.client import AsyncPortalsClient  # noqa: E402
+
+            self._portals = AsyncPortalsClient(client_wrapper=self._client_wrapper)
+        return self._portals
 
     @property
     def prompts(self):
@@ -1082,12 +1132,12 @@ class AsyncAuth0:
         return self._emails
 
     @property
-    def guardian(self):
-        if self._guardian is None:
-            from .guardian.client import AsyncGuardianClient  # noqa: E402
+    def experimentation(self):
+        if self._experimentation is None:
+            from .experimentation.client import AsyncExperimentationClient  # noqa: E402
 
-            self._guardian = AsyncGuardianClient(client_wrapper=self._client_wrapper)
-        return self._guardian
+            self._experimentation = AsyncExperimentationClient(client_wrapper=self._client_wrapper)
+        return self._experimentation
 
     @property
     def keys(self):

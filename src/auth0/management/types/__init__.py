@@ -59,9 +59,14 @@ if typing.TYPE_CHECKING:
     from .acul_organization_metadata import AculOrganizationMetadata
     from .acul_rendering_mode_enum import AculRenderingModeEnum
     from .add_organization_connection_response_content import AddOrganizationConnectionResponseContent
+    from .advance_ramp_response_content import AdvanceRampResponseContent
     from .agent_metadata import AgentMetadata
     from .agent_response_content import AgentResponseContent
+    from .allocation_item import AllocationItem
+    from .allocation_request_item import AllocationRequestItem
+    from .allocation_strategy_enum import AllocationStrategyEnum
     from .anomaly_ip_format import AnomalyIpFormat
+    from .anonymous_sessions import AnonymousSessions
     from .app_metadata import AppMetadata
     from .assessors_type_enum import AssessorsTypeEnum
     from .associate_organization_client_grant_response_content import AssociateOrganizationClientGrantResponseContent
@@ -90,6 +95,7 @@ if typing.TYPE_CHECKING:
     from .attack_protection_update_captcha_hcaptcha import AttackProtectionUpdateCaptchaHcaptcha
     from .attack_protection_update_captcha_recaptcha_enterprise import AttackProtectionUpdateCaptchaRecaptchaEnterprise
     from .attack_protection_update_captcha_recaptcha_v_2 import AttackProtectionUpdateCaptchaRecaptchaV2
+    from .authentication_flow_enum import AuthenticationFlowEnum
     from .authentication_method_type_enum import AuthenticationMethodTypeEnum
     from .authentication_type_enum import AuthenticationTypeEnum
     from .b_2_b_integration_configuration import B2BIntegrationConfiguration
@@ -154,6 +160,7 @@ if typing.TYPE_CHECKING:
     )
     from .breached_password_detection_shields_enum import BreachedPasswordDetectionShieldsEnum
     from .breached_password_detection_stage import BreachedPasswordDetectionStage
+    from .brute_force_protection_form_submission_mode_enum import BruteForceProtectionFormSubmissionModeEnum
     from .brute_force_protection_mode_enum import BruteForceProtectionModeEnum
     from .brute_force_protection_shields_enum import BruteForceProtectionShieldsEnum
     from .bulk_update_acul_response_content import BulkUpdateAculResponseContent
@@ -161,6 +168,7 @@ if typing.TYPE_CHECKING:
     from .certificate_subject_dn_credential_type_enum import CertificateSubjectDnCredentialTypeEnum
     from .change_password_ticket_identity import ChangePasswordTicketIdentity
     from .change_password_ticket_response_content import ChangePasswordTicketResponseContent
+    from .cimd_external_metadata_created_by_enum import CimdExternalMetadataCreatedByEnum
     from .cimd_mapped_client_authentication_methods import CimdMappedClientAuthenticationMethods
     from .cimd_mapped_client_authentication_methods_private_key_jwt import (
         CimdMappedClientAuthenticationMethodsPrivateKeyJwt,
@@ -202,6 +210,7 @@ if typing.TYPE_CHECKING:
     from .client_addon_zendesk import ClientAddonZendesk
     from .client_addon_zoom import ClientAddonZoom
     from .client_addons import ClientAddons
+    from .client_anonymous_session_transfer_network_binding_enum import ClientAnonymousSessionTransferNetworkBindingEnum
     from .client_app_type_enum import ClientAppTypeEnum
     from .client_async_approval_notifications_channels_api_patch_configuration import (
         ClientAsyncApprovalNotificationsChannelsApiPatchConfiguration,
@@ -241,12 +250,14 @@ if typing.TYPE_CHECKING:
     from .client_default_organization_flows_enum import ClientDefaultOrganizationFlowsEnum
     from .client_encryption_key import ClientEncryptionKey
     from .client_external_metadata_created_by_enum import ClientExternalMetadataCreatedByEnum
+    from .client_external_metadata_status_enum import ClientExternalMetadataStatusEnum
     from .client_external_metadata_type_enum import ClientExternalMetadataTypeEnum
     from .client_grant_allow_any_organization_enum import ClientGrantAllowAnyOrganizationEnum
     from .client_grant_default_for_enum import ClientGrantDefaultForEnum
     from .client_grant_organization_nullable_usage_enum import ClientGrantOrganizationNullableUsageEnum
     from .client_grant_organization_usage_enum import ClientGrantOrganizationUsageEnum
     from .client_grant_response_content import ClientGrantResponseContent
+    from .client_grant_sort_field_enum import ClientGrantSortFieldEnum
     from .client_grant_subject_type_enum import ClientGrantSubjectTypeEnum
     from .client_jwt_configuration import ClientJwtConfiguration
     from .client_jwt_configuration_scopes import ClientJwtConfigurationScopes
@@ -275,14 +286,63 @@ if typing.TYPE_CHECKING:
     from .client_oidc_backchannel_logout_initiators_mode_enum import ClientOidcBackchannelLogoutInitiatorsModeEnum
     from .client_oidc_backchannel_logout_session_metadata import ClientOidcBackchannelLogoutSessionMetadata
     from .client_oidc_backchannel_logout_settings import ClientOidcBackchannelLogoutSettings
+    from .client_oidc_support import ClientOidcSupport
+    from .client_oidc_support_allowed_scopes_enum import ClientOidcSupportAllowedScopesEnum
+    from .client_oidc_support_patch import ClientOidcSupportPatch
+    from .client_oidc_support_post import ClientOidcSupportPost
     from .client_organization_discovery_enum import ClientOrganizationDiscoveryEnum
     from .client_organization_require_behavior_enum import ClientOrganizationRequireBehaviorEnum
     from .client_organization_require_behavior_patch_enum import ClientOrganizationRequireBehaviorPatchEnum
     from .client_organization_usage_enum import ClientOrganizationUsageEnum
     from .client_organization_usage_patch_enum import ClientOrganizationUsagePatchEnum
+    from .client_profile import ClientProfile
+    from .client_profile_apply_policy import ClientProfileApplyPolicy
+    from .client_profile_apply_policy_external_metadata_created_by_enum import (
+        ClientProfileApplyPolicyExternalMetadataCreatedByEnum,
+    )
+    from .client_profile_apply_policy_external_metadata_type_enum import (
+        ClientProfileApplyPolicyExternalMetadataTypeEnum,
+    )
+    from .client_profile_client_configuration import ClientProfileClientConfiguration
+    from .client_profile_client_configuration_oidc_support import ClientProfileClientConfigurationOidcSupport
+    from .client_profile_client_configuration_oidc_support_allowed_scopes_enum import (
+        ClientProfileClientConfigurationOidcSupportAllowedScopesEnum,
+    )
+    from .client_profile_client_configuration_oidc_support_default_value import (
+        ClientProfileClientConfigurationOidcSupportDefaultValue,
+    )
+    from .client_profile_client_configuration_organization_discovery_method_enum import (
+        ClientProfileClientConfigurationOrganizationDiscoveryMethodEnum,
+    )
+    from .client_profile_client_configuration_organization_discovery_methods import (
+        ClientProfileClientConfigurationOrganizationDiscoveryMethods,
+    )
+    from .client_profile_client_configuration_organization_require_behavior import (
+        ClientProfileClientConfigurationOrganizationRequireBehavior,
+    )
+    from .client_profile_client_configuration_organization_require_behavior_enum import (
+        ClientProfileClientConfigurationOrganizationRequireBehaviorEnum,
+    )
+    from .client_profile_client_configuration_organization_usage import (
+        ClientProfileClientConfigurationOrganizationUsage,
+    )
+    from .client_profile_client_configuration_organization_usage_enum import (
+        ClientProfileClientConfigurationOrganizationUsageEnum,
+    )
+    from .client_profile_client_configuration_refresh_token import ClientProfileClientConfigurationRefreshToken
+    from .client_profile_client_configuration_require_proof_of_possession import (
+        ClientProfileClientConfigurationRequireProofOfPossession,
+    )
+    from .client_profile_description import ClientProfileDescription
+    from .client_profile_id import ClientProfileId
+    from .client_profile_name import ClientProfileName
+    from .client_profile_refresh_token_idle_token_lifetime import ClientProfileRefreshTokenIdleTokenLifetime
+    from .client_profile_refresh_token_leeway import ClientProfileRefreshTokenLeeway
+    from .client_profile_refresh_token_token_lifetime import ClientProfileRefreshTokenTokenLifetime
     from .client_redirection_policy_enum import ClientRedirectionPolicyEnum
     from .client_refresh_token_configuration import ClientRefreshTokenConfiguration
     from .client_refresh_token_policy import ClientRefreshTokenPolicy
+    from .client_search_response import ClientSearchResponse
     from .client_session_transfer_allowed_authentication_methods_enum import (
         ClientSessionTransferAllowedAuthenticationMethodsEnum,
     )
@@ -294,6 +354,7 @@ if typing.TYPE_CHECKING:
     from .client_signed_request_object_with_public_key import ClientSignedRequestObjectWithPublicKey
     from .client_signing_key import ClientSigningKey
     from .client_signing_keys import ClientSigningKeys
+    from .client_sort_field_enum import ClientSortFieldEnum
     from .client_third_party_security_mode_enum import ClientThirdPartySecurityModeEnum
     from .client_token_endpoint_auth_method_enum import ClientTokenEndpointAuthMethodEnum
     from .client_token_endpoint_auth_method_or_null_enum import ClientTokenEndpointAuthMethodOrNullEnum
@@ -362,6 +423,7 @@ if typing.TYPE_CHECKING:
     from .connection_client_id_oidc import ConnectionClientIdOidc
     from .connection_client_id_paypal import ConnectionClientIdPaypal
     from .connection_client_id_salesforce import ConnectionClientIdSalesforce
+    from .connection_client_id_samlxaa_requesting_app import ConnectionClientIdSamlxaaRequestingApp
     from .connection_client_id_windows_live import ConnectionClientIdWindowsLive
     from .connection_client_protocol_saml import ConnectionClientProtocolSaml
     from .connection_client_secret import ConnectionClientSecret
@@ -379,6 +441,7 @@ if typing.TYPE_CHECKING:
     from .connection_client_secret_oidc import ConnectionClientSecretOidc
     from .connection_client_secret_paypal import ConnectionClientSecretPaypal
     from .connection_client_secret_salesforce import ConnectionClientSecretSalesforce
+    from .connection_client_secret_samlxaa_requesting_app import ConnectionClientSecretSamlxaaRequestingApp
     from .connection_client_secret_windows_live import ConnectionClientSecretWindowsLive
     from .connection_common import ConnectionCommon
     from .connection_community_base_url_salesforce import ConnectionCommunityBaseUrlSalesforce
@@ -394,7 +457,6 @@ if typing.TYPE_CHECKING:
     from .connection_debug_saml import ConnectionDebugSaml
     from .connection_decryption_key_saml import ConnectionDecryptionKeySaml
     from .connection_decryption_key_saml_cert import ConnectionDecryptionKeySamlCert
-    from .connection_deletion_behavior_enum import ConnectionDeletionBehaviorEnum
     from .connection_destination_url_saml import ConnectionDestinationUrlSaml
     from .connection_digest_algorithm_enum_saml import ConnectionDigestAlgorithmEnumSaml
     from .connection_digest_algorithm_saml import ConnectionDigestAlgorithmSaml
@@ -574,6 +636,8 @@ if typing.TYPE_CHECKING:
     from .connection_options_wordpress import ConnectionOptionsWordpress
     from .connection_options_yahoo import ConnectionOptionsYahoo
     from .connection_options_yandex import ConnectionOptionsYandex
+    from .connection_otp_channel_settings import ConnectionOtpChannelSettings
+    from .connection_otp_settings import ConnectionOtpSettings
     from .connection_passkey_authentication_method import ConnectionPasskeyAuthenticationMethod
     from .connection_passkey_challenge_ui_enum import ConnectionPasskeyChallengeUiEnum
     from .connection_passkey_options import ConnectionPasskeyOptions
@@ -616,6 +680,10 @@ if typing.TYPE_CHECKING:
     )
     from .connection_profile_organization_show_as_button_enum import ConnectionProfileOrganizationShowAsButtonEnum
     from .connection_profile_provisioning import ConnectionProfileProvisioning
+    from .connection_profile_provisioning_google_workspace import ConnectionProfileProvisioningGoogleWorkspace
+    from .connection_profile_provisioning_google_workspace_sync_users import (
+        ConnectionProfileProvisioningGoogleWorkspaceSyncUsers,
+    )
     from .connection_profile_provisioning_scim import ConnectionProfileProvisioningScim
     from .connection_profile_provisioning_scim_token_default_expiry import (
         ConnectionProfileProvisioningScimTokenDefaultExpiry,
@@ -835,6 +903,9 @@ if typing.TYPE_CHECKING:
     from .connection_thumbprints import ConnectionThumbprints
     from .connection_thumbprints_ad import ConnectionThumbprintsAd
     from .connection_thumbprints_saml import ConnectionThumbprintsSaml
+    from .connection_thumbprints_sha_384 import ConnectionThumbprintsSha384
+    from .connection_thumbprints_sha_384_ad import ConnectionThumbprintsSha384Ad
+    from .connection_thumbprints_sha_384_saml import ConnectionThumbprintsSha384Saml
     from .connection_token_endpoint import ConnectionTokenEndpoint
     from .connection_token_endpoint_auth_method_enum import ConnectionTokenEndpointAuthMethodEnum
     from .connection_token_endpoint_auth_methods_supported import ConnectionTokenEndpointAuthMethodsSupported
@@ -879,10 +950,12 @@ if typing.TYPE_CHECKING:
     from .connections_discovery_url import ConnectionsDiscoveryUrl
     from .connections_metadata import ConnectionsMetadata
     from .connections_oidc_metadata import ConnectionsOidcMetadata
+    from .consent_signing_key import ConsentSigningKey
     from .content_security_policy_config import ContentSecurityPolicyConfig
     from .create_action_module_response_content import CreateActionModuleResponseContent
     from .create_action_module_version_response_content import CreateActionModuleVersionResponseContent
     from .create_action_response_content import CreateActionResponseContent
+    from .create_anonymous_sessions import CreateAnonymousSessions
     from .create_branding_phone_provider_response_content import CreateBrandingPhoneProviderResponseContent
     from .create_branding_theme_response_content import CreateBrandingThemeResponseContent
     from .create_client_authentication_method_self_signed_tls_client_auth import (
@@ -1042,8 +1115,11 @@ if typing.TYPE_CHECKING:
     from .create_event_stream_response_content import CreateEventStreamResponseContent
     from .create_event_stream_test_event_response_content import CreateEventStreamTestEventResponseContent
     from .create_event_stream_web_hook_request_content import CreateEventStreamWebHookRequestContent
+    from .create_experiment_response_content import CreateExperimentResponseContent
     from .create_export_users_fields import CreateExportUsersFields
     from .create_export_users_response_content import CreateExportUsersResponseContent
+    from .create_feature_flag_parameters import CreateFeatureFlagParameters
+    from .create_feature_flag_response_content import CreateFeatureFlagResponseContent
     from .create_flow_response_content import CreateFlowResponseContent
     from .create_flows_vault_connection_activecampaign import CreateFlowsVaultConnectionActivecampaign
     from .create_flows_vault_connection_activecampaign_api_key import CreateFlowsVaultConnectionActivecampaignApiKey
@@ -1162,6 +1238,7 @@ if typing.TYPE_CHECKING:
     from .create_scim_configuration_request_content import CreateScimConfigurationRequestContent
     from .create_scim_configuration_response_content import CreateScimConfigurationResponseContent
     from .create_scim_token_response_content import CreateScimTokenResponseContent
+    from .create_segment_response_content import CreateSegmentResponseContent
     from .create_self_service_profile_response_content import CreateSelfServiceProfileResponseContent
     from .create_self_service_profile_sso_ticket_response_content import (
         CreateSelfServiceProfileSsoTicketResponseContent,
@@ -1171,6 +1248,7 @@ if typing.TYPE_CHECKING:
     from .create_user_attribute_profile_response_content import CreateUserAttributeProfileResponseContent
     from .create_user_authentication_method_response_content import CreateUserAuthenticationMethodResponseContent
     from .create_user_response_content import CreateUserResponseContent
+    from .create_variation_response_content import CreateVariationResponseContent
     from .create_verifiable_credential_template_response_content import (
         CreateVerifiableCredentialTemplateResponseContent,
     )
@@ -1212,6 +1290,7 @@ if typing.TYPE_CHECKING:
     from .custom_signing_key_type_enum import CustomSigningKeyTypeEnum
     from .custom_signing_key_use_enum import CustomSigningKeyUseEnum
     from .daily_stats import DailyStats
+    from .default_config_enum import DefaultConfigEnum
     from .default_method_email_identifier_enum import DefaultMethodEmailIdentifierEnum
     from .default_method_phone_number_identifier_enum import DefaultMethodPhoneNumberIdentifierEnum
     from .default_token_quota import DefaultTokenQuota
@@ -3387,6 +3466,16 @@ if typing.TYPE_CHECKING:
     from .event_stream_cloud_event_context_request import EventStreamCloudEventContextRequest
     from .event_stream_cloud_event_context_request_geo import EventStreamCloudEventContextRequestGeo
     from .event_stream_cloud_event_context_tenant import EventStreamCloudEventContextTenant
+    from .event_stream_cloud_event_context_transaction import EventStreamCloudEventContextTransaction
+    from .event_stream_cloud_event_context_transaction_protocol_enum import (
+        EventStreamCloudEventContextTransactionProtocolEnum,
+    )
+    from .event_stream_cloud_event_context_transaction_response_mode_enum import (
+        EventStreamCloudEventContextTransactionResponseModeEnum,
+    )
+    from .event_stream_cloud_event_context_transaction_response_type_item_enum import (
+        EventStreamCloudEventContextTransactionResponseTypeItemEnum,
+    )
     from .event_stream_cloud_event_data import EventStreamCloudEventData
     from .event_stream_cloud_event_error_code_enum import EventStreamCloudEventErrorCodeEnum
     from .event_stream_cloud_event_error_detail import EventStreamCloudEventErrorDetail
@@ -3827,6 +3916,21 @@ if typing.TYPE_CHECKING:
     from .event_stream_cloud_event_org_connection_added_object_organization_access_level_3_enum import (
         EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel3Enum,
     )
+    from .event_stream_cloud_event_org_connection_added_object_organization_member_access_level import (
+        EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel,
+    )
+    from .event_stream_cloud_event_org_connection_added_object_organization_member_access_level_0_enum import (
+        EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel0Enum,
+    )
+    from .event_stream_cloud_event_org_connection_added_object_organization_member_access_level_1_enum import (
+        EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel1Enum,
+    )
+    from .event_stream_cloud_event_org_connection_added_object_organization_member_access_level_2_enum import (
+        EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel2Enum,
+    )
+    from .event_stream_cloud_event_org_connection_added_object_organization_member_access_level_3_enum import (
+        EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel3Enum,
+    )
     from .event_stream_cloud_event_org_connection_added_previous_object import (
         EventStreamCloudEventOrgConnectionAddedPreviousObject,
     )
@@ -3850,6 +3954,21 @@ if typing.TYPE_CHECKING:
     )
     from .event_stream_cloud_event_org_connection_added_previous_object_organization_access_level_3_enum import (
         EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel3Enum,
+    )
+    from .event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_level import (
+        EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel,
+    )
+    from .event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_level_0_enum import (
+        EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel0Enum,
+    )
+    from .event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_level_1_enum import (
+        EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel1Enum,
+    )
+    from .event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_level_2_enum import (
+        EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel2Enum,
+    )
+    from .event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_level_3_enum import (
+        EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel3Enum,
     )
     from .event_stream_cloud_event_org_connection_added_type_enum import EventStreamCloudEventOrgConnectionAddedTypeEnum
     from .event_stream_cloud_event_org_connection_removed import EventStreamCloudEventOrgConnectionRemoved
@@ -3909,6 +4028,21 @@ if typing.TYPE_CHECKING:
     from .event_stream_cloud_event_org_connection_updated_object_organization_access_level_3_enum import (
         EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel3Enum,
     )
+    from .event_stream_cloud_event_org_connection_updated_object_organization_member_access_level import (
+        EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel,
+    )
+    from .event_stream_cloud_event_org_connection_updated_object_organization_member_access_level_0_enum import (
+        EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel0Enum,
+    )
+    from .event_stream_cloud_event_org_connection_updated_object_organization_member_access_level_1_enum import (
+        EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel1Enum,
+    )
+    from .event_stream_cloud_event_org_connection_updated_object_organization_member_access_level_2_enum import (
+        EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel2Enum,
+    )
+    from .event_stream_cloud_event_org_connection_updated_object_organization_member_access_level_3_enum import (
+        EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel3Enum,
+    )
     from .event_stream_cloud_event_org_connection_updated_previous_object import (
         EventStreamCloudEventOrgConnectionUpdatedPreviousObject,
     )
@@ -3932,6 +4066,21 @@ if typing.TYPE_CHECKING:
     )
     from .event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level_3_enum import (
         EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel3Enum,
+    )
+    from .event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_level import (
+        EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel,
+    )
+    from .event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_level_0_enum import (
+        EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel0Enum,
+    )
+    from .event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_level_1_enum import (
+        EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel1Enum,
+    )
+    from .event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_level_2_enum import (
+        EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel2Enum,
+    )
+    from .event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_level_3_enum import (
+        EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel3Enum,
     )
     from .event_stream_cloud_event_org_connection_updated_type_enum import (
         EventStreamCloudEventOrgConnectionUpdatedTypeEnum,
@@ -4833,9 +4982,19 @@ if typing.TYPE_CHECKING:
     from .event_stream_webhook_destination import EventStreamWebhookDestination
     from .event_stream_webhook_destination_type_enum import EventStreamWebhookDestinationTypeEnum
     from .event_stream_webhook_response_content import EventStreamWebhookResponseContent
+    from .experiment_list_item import ExperimentListItem
+    from .experiment_status_enum import ExperimentStatusEnum
+    from .experiment_transition_status_enum import ExperimentTransitionStatusEnum
+    from .experiment_validation_error import ExperimentValidationError
     from .express_configuration import ExpressConfiguration
     from .express_configuration_or_null import ExpressConfigurationOrNull
     from .extensibility_email_provider_credentials import ExtensibilityEmailProviderCredentials
+    from .feature_flag import FeatureFlag
+    from .feature_flag_config_param import FeatureFlagConfigParam
+    from .feature_flag_config_param_type_enum import FeatureFlagConfigParamTypeEnum
+    from .feature_flag_config_params import FeatureFlagConfigParams
+    from .feature_flag_status_enum import FeatureFlagStatusEnum
+    from .feature_flag_type_enum import FeatureFlagTypeEnum
     from .fed_cm_login import FedCmLogin
     from .fed_cm_login_google import FedCmLoginGoogle
     from .fed_cm_login_google_patch import FedCmLoginGooglePatch
@@ -5454,11 +5613,14 @@ if typing.TYPE_CHECKING:
         GetDirectoryProvisioningDefaultMappingResponseContent,
     )
     from .get_directory_provisioning_response_content import GetDirectoryProvisioningResponseContent
+    from .get_email_factor_settings_response_content import GetEmailFactorSettingsResponseContent
     from .get_email_provider_response_content import GetEmailProviderResponseContent
     from .get_email_template_response_content import GetEmailTemplateResponseContent
     from .get_encryption_key_response_content import GetEncryptionKeyResponseContent
     from .get_event_stream_delivery_history_response_content import GetEventStreamDeliveryHistoryResponseContent
     from .get_event_stream_response_content import GetEventStreamResponseContent
+    from .get_experiment_response_content import GetExperimentResponseContent
+    from .get_feature_flag_response_content import GetFeatureFlagResponseContent
     from .get_flow_execution_request_parameters_hydrate_enum import GetFlowExecutionRequestParametersHydrateEnum
     from .get_flow_execution_response_content import GetFlowExecutionResponseContent
     from .get_flow_request_parameters_hydrate_enum import GetFlowRequestParametersHydrateEnum
@@ -5487,6 +5649,7 @@ if typing.TYPE_CHECKING:
         GetGuardianFactorsProviderSmsTwilioResponseContent,
     )
     from .get_guardian_factors_provider_sns_response_content import GetGuardianFactorsProviderSnsResponseContent
+    from .get_guardian_settings_response_content import GetGuardianSettingsResponseContent
     from .get_hook_response_content import GetHookResponseContent
     from .get_hook_secret_response_content import GetHookSecretResponseContent
     from .get_job_error_response_content import GetJobErrorResponseContent
@@ -5509,6 +5672,7 @@ if typing.TYPE_CHECKING:
     from .get_organization_invitation_response_content import GetOrganizationInvitationResponseContent
     from .get_organization_response_content import GetOrganizationResponseContent
     from .get_partials_response_content import GetPartialsResponseContent
+    from .get_phone_factor_settings_response_content import GetPhoneFactorSettingsResponseContent
     from .get_phone_provider_protection_response_content import GetPhoneProviderProtectionResponseContent
     from .get_phone_template_response_content import GetPhoneTemplateResponseContent
     from .get_rate_limit_policy_response_content import GetRateLimitPolicyResponseContent
@@ -5526,6 +5690,7 @@ if typing.TYPE_CHECKING:
     )
     from .get_scim_configuration_response_content import GetScimConfigurationResponseContent
     from .get_scim_tokens_response_content import GetScimTokensResponseContent
+    from .get_segment_response_content import GetSegmentResponseContent
     from .get_self_service_profile_response_content import GetSelfServiceProfileResponseContent
     from .get_session_response_content import GetSessionResponseContent
     from .get_settings_response_content import GetSettingsResponseContent
@@ -5541,7 +5706,12 @@ if typing.TYPE_CHECKING:
     from .get_user_authentication_method_response_content import GetUserAuthenticationMethodResponseContent
     from .get_user_groups_paginated_response_content import GetUserGroupsPaginatedResponseContent
     from .get_user_response_content import GetUserResponseContent
+    from .get_variation_response_content import GetVariationResponseContent
     from .get_verifiable_credential_template_response_content import GetVerifiableCredentialTemplateResponseContent
+    from .get_webtask_response_content import GetWebtaskResponseContent
+    from .google_account_linking_configuration import GoogleAccountLinkingConfiguration
+    from .google_account_linking_configuration_create import GoogleAccountLinkingConfigurationCreate
+    from .google_account_linking_configuration_or_null import GoogleAccountLinkingConfigurationOrNull
     from .group import Group
     from .group_member import GroupMember
     from .group_member_type_enum import GroupMemberTypeEnum
@@ -5566,6 +5736,7 @@ if typing.TYPE_CHECKING:
     from .identity_provider_enum import IdentityProviderEnum
     from .identity_provider_only_auth_0_enum import IdentityProviderOnlyAuth0Enum
     from .import_encryption_key_response_content import ImportEncryptionKeyResponseContent
+    from .include_user_profile_size_header_enum import IncludeUserProfileSizeHeaderEnum
     from .integration import Integration
     from .integration_feature_type_enum import IntegrationFeatureTypeEnum
     from .integration_release import IntegrationRelease
@@ -5573,6 +5744,8 @@ if typing.TYPE_CHECKING:
     from .integration_required_param_option import IntegrationRequiredParamOption
     from .integration_required_param_type_enum import IntegrationRequiredParamTypeEnum
     from .integration_sem_ver import IntegrationSemVer
+    from .internal_server_error_body import InternalServerErrorBody
+    from .internal_server_error_body_error import InternalServerErrorBodyError
     from .job_file_format_enum import JobFileFormatEnum
     from .linked_client_configuration import LinkedClientConfiguration
     from .list_action_bindings_paginated_response_content import ListActionBindingsPaginatedResponseContent
@@ -5588,6 +5761,7 @@ if typing.TYPE_CHECKING:
         ListClientGrantOrganizationsPaginatedResponseContent,
     )
     from .list_client_grant_paginated_response_content import ListClientGrantPaginatedResponseContent
+    from .list_client_profiles_paginated_response_content import ListClientProfilesPaginatedResponseContent
     from .list_clients_offset_paginated_response_content import ListClientsOffsetPaginatedResponseContent
     from .list_connection_profile_template_response_content import ListConnectionProfileTemplateResponseContent
     from .list_connection_profiles_paginated_response_content import ListConnectionProfilesPaginatedResponseContent
@@ -5602,6 +5776,8 @@ if typing.TYPE_CHECKING:
     from .list_encryption_key_offset_paginated_response_content import ListEncryptionKeyOffsetPaginatedResponseContent
     from .list_event_stream_deliveries_response_content import ListEventStreamDeliveriesResponseContent
     from .list_event_streams_response_content import ListEventStreamsResponseContent
+    from .list_experiments_response_content import ListExperimentsResponseContent
+    from .list_feature_flags_response_content import ListFeatureFlagsResponseContent
     from .list_flow_executions_paginated_response_content import ListFlowExecutionsPaginatedResponseContent
     from .list_flows_offset_paginated_response_content import ListFlowsOffsetPaginatedResponseContent
     from .list_flows_request_parameters_hydrate_enum import ListFlowsRequestParametersHydrateEnum
@@ -5643,11 +5819,9 @@ if typing.TYPE_CHECKING:
     from .list_organization_members_paginated_response_content import ListOrganizationMembersPaginatedResponseContent
     from .list_organization_role_groups_response_content import ListOrganizationRoleGroupsResponseContent
     from .list_organization_role_members_response_content import ListOrganizationRoleMembersResponseContent
-    from .list_organization_templates_paginated_response_content import (
-        ListOrganizationTemplatesPaginatedResponseContent,
-    )
     from .list_organizations_paginated_response_content import ListOrganizationsPaginatedResponseContent
     from .list_phone_templates_response_content import ListPhoneTemplatesResponseContent
+    from .list_portals_response_content import ListPortalsResponseContent
     from .list_rate_limit_policies_paginated_response_content import ListRateLimitPoliciesPaginatedResponseContent
     from .list_refresh_tokens_paginated_response_content import ListRefreshTokensPaginatedResponseContent
     from .list_resource_server_offset_paginated_response_content import ListResourceServerOffsetPaginatedResponseContent
@@ -5659,12 +5833,10 @@ if typing.TYPE_CHECKING:
     from .list_roles_offset_paginated_response_content import ListRolesOffsetPaginatedResponseContent
     from .list_rules_offset_paginated_response_content import ListRulesOffsetPaginatedResponseContent
     from .list_scim_configurations_response_content import ListScimConfigurationsResponseContent
+    from .list_segments_response_content import ListSegmentsResponseContent
     from .list_self_service_profile_custom_text_response_content import ListSelfServiceProfileCustomTextResponseContent
     from .list_self_service_profiles_paginated_response_content import ListSelfServiceProfilesPaginatedResponseContent
     from .list_synchronized_groups_response_content import ListSynchronizedGroupsResponseContent
-    from .list_template_organizations_paginated_response_content import (
-        ListTemplateOrganizationsPaginatedResponseContent,
-    )
     from .list_token_exchange_profile_response_content import ListTokenExchangeProfileResponseContent
     from .list_user_attribute_profile_template_response_content import ListUserAttributeProfileTemplateResponseContent
     from .list_user_attribute_profiles_paginated_response_content import (
@@ -5676,6 +5848,7 @@ if typing.TYPE_CHECKING:
     from .list_user_blocks_by_identifier_response_content import ListUserBlocksByIdentifierResponseContent
     from .list_user_blocks_response_content import ListUserBlocksResponseContent
     from .list_user_connected_accounts_response_content import ListUserConnectedAccountsResponseContent
+    from .list_user_consent_signing_keys_response_content import ListUserConsentSigningKeysResponseContent
     from .list_user_effective_permission_role_sources_response_content import (
         ListUserEffectivePermissionRoleSourcesResponseContent,
     )
@@ -5692,6 +5865,7 @@ if typing.TYPE_CHECKING:
     from .list_user_roles_offset_paginated_response_content import ListUserRolesOffsetPaginatedResponseContent
     from .list_user_sessions_paginated_response_content import ListUserSessionsPaginatedResponseContent
     from .list_users_offset_paginated_response_content import ListUsersOffsetPaginatedResponseContent
+    from .list_variations_response_content import ListVariationsResponseContent
     from .list_verifiable_credential_templates_paginated_response_content import (
         ListVerifiableCredentialTemplatesPaginatedResponseContent,
     )
@@ -5791,7 +5965,6 @@ if typing.TYPE_CHECKING:
     from .organization_client_metadata_organization_usage_enum import OrganizationClientMetadataOrganizationUsageEnum
     from .organization_connection import OrganizationConnection
     from .organization_connection_information import OrganizationConnectionInformation
-    from .organization_deletion_behavior_enum import OrganizationDeletionBehaviorEnum
     from .organization_discovery_domain import OrganizationDiscoveryDomain
     from .organization_discovery_domain_status import OrganizationDiscoveryDomainStatus
     from .organization_enabled_connection import OrganizationEnabledConnection
@@ -5799,24 +5972,83 @@ if typing.TYPE_CHECKING:
     from .organization_invitation_invitee import OrganizationInvitationInvitee
     from .organization_invitation_inviter import OrganizationInvitationInviter
     from .organization_member import OrganizationMember
+    from .organization_member_access_level_enum import OrganizationMemberAccessLevelEnum
+    from .organization_member_access_level_enum_with_null import OrganizationMemberAccessLevelEnumWithNull
     from .organization_member_effective_role import OrganizationMemberEffectiveRole
     from .organization_member_effective_role_source import OrganizationMemberEffectiveRoleSource
     from .organization_member_role import OrganizationMemberRole
     from .organization_metadata import OrganizationMetadata
-    from .organization_template import OrganizationTemplate
-    from .organization_template_allowed_strategy_enum import OrganizationTemplateAllowedStrategyEnum
-    from .organization_template_assigned_organization import OrganizationTemplateAssignedOrganization
-    from .organization_template_role_visibility_enum import OrganizationTemplateRoleVisibilityEnum
-    from .organization_template_role_visibility_override import OrganizationTemplateRoleVisibilityOverride
-    from .organization_template_role_visibility_policy import OrganizationTemplateRoleVisibilityPolicy
-    from .organization_template_use_for_organization_discovery import OrganizationTemplateUseForOrganizationDiscovery
+    from .organization_sort_field_enum import OrganizationSortFieldEnum
     from .organization_third_party_client_access_enum import OrganizationThirdPartyClientAccessEnum
     from .organization_usage_enum import OrganizationUsageEnum
+    from .page_component import (
+        PageComponent,
+        PageComponent_PageComponentAuth0Form,
+        PageComponent_PageComponentAuth0MediaImage,
+        PageComponent_PageComponentAuth0MyAccountMfaManagement,
+        PageComponent_PageComponentAuth0MyAccountPasskeyManagement,
+        PageComponent_PageComponentAuth0MyOrganizationDetailsEdit,
+        PageComponent_PageComponentAuth0MyOrganizationDomainTable,
+        PageComponent_PageComponentAuth0MyOrganizationMemberManagement,
+        PageComponent_PageComponentAuth0StructureSection,
+        PageComponent_PageComponentAuth0StructureSeparator,
+        PageComponent_PageComponentAuth0TypographyHeading,
+        PageComponent_PageComponentAuth0TypographyRichText,
+    )
+    from .page_component_auth_0_form import PageComponentAuth0Form
+    from .page_component_auth_0_form_config import PageComponentAuth0FormConfig
+    from .page_component_auth_0_media_image import PageComponentAuth0MediaImage
+    from .page_component_auth_0_media_image_config import PageComponentAuth0MediaImageConfig
+    from .page_component_auth_0_my_account_mfa_management import PageComponentAuth0MyAccountMfaManagement
+    from .page_component_auth_0_my_account_mfa_management_config import PageComponentAuth0MyAccountMfaManagementConfig
+    from .page_component_auth_0_my_account_passkey_management import PageComponentAuth0MyAccountPasskeyManagement
+    from .page_component_auth_0_my_account_passkey_management_config import (
+        PageComponentAuth0MyAccountPasskeyManagementConfig,
+    )
+    from .page_component_auth_0_my_organization_details_edit import PageComponentAuth0MyOrganizationDetailsEdit
+    from .page_component_auth_0_my_organization_details_edit_config import (
+        PageComponentAuth0MyOrganizationDetailsEditConfig,
+    )
+    from .page_component_auth_0_my_organization_domain_table import PageComponentAuth0MyOrganizationDomainTable
+    from .page_component_auth_0_my_organization_domain_table_config import (
+        PageComponentAuth0MyOrganizationDomainTableConfig,
+    )
+    from .page_component_auth_0_my_organization_member_management import (
+        PageComponentAuth0MyOrganizationMemberManagement,
+    )
+    from .page_component_auth_0_my_organization_member_management_config import (
+        PageComponentAuth0MyOrganizationMemberManagementConfig,
+    )
+    from .page_component_auth_0_structure_section import PageComponentAuth0StructureSection
+    from .page_component_auth_0_structure_section_config import PageComponentAuth0StructureSectionConfig
+    from .page_component_auth_0_structure_section_variant_enum import PageComponentAuth0StructureSectionVariantEnum
+    from .page_component_auth_0_structure_separator import PageComponentAuth0StructureSeparator
+    from .page_component_auth_0_structure_separator_config import PageComponentAuth0StructureSeparatorConfig
+    from .page_component_auth_0_structure_separator_variant_enum import PageComponentAuth0StructureSeparatorVariantEnum
+    from .page_component_auth_0_typography_heading import PageComponentAuth0TypographyHeading
+    from .page_component_auth_0_typography_heading_config import PageComponentAuth0TypographyHeadingConfig
+    from .page_component_auth_0_typography_rich_text import PageComponentAuth0TypographyRichText
+    from .page_component_auth_0_typography_rich_text_config import PageComponentAuth0TypographyRichTextConfig
+    from .page_component_no_children import (
+        PageComponentNoChildren,
+        PageComponentNoChildren_PageComponentAuth0Form,
+        PageComponentNoChildren_PageComponentAuth0MediaImage,
+        PageComponentNoChildren_PageComponentAuth0MyAccountMfaManagement,
+        PageComponentNoChildren_PageComponentAuth0MyAccountPasskeyManagement,
+        PageComponentNoChildren_PageComponentAuth0MyOrganizationDetailsEdit,
+        PageComponentNoChildren_PageComponentAuth0MyOrganizationDomainTable,
+        PageComponentNoChildren_PageComponentAuth0MyOrganizationMemberManagement,
+        PageComponentNoChildren_PageComponentAuth0StructureSeparator,
+        PageComponentNoChildren_PageComponentAuth0TypographyHeading,
+        PageComponentNoChildren_PageComponentAuth0TypographyRichText,
+    )
+    from .page_slug import PageSlug
     from .partial_groups_enum import PartialGroupsEnum
     from .partial_phone_template_content import PartialPhoneTemplateContent
     from .password_character_type_enum import PasswordCharacterTypeEnum
     from .password_character_type_rule_policy_enum import PasswordCharacterTypeRulePolicyEnum
     from .password_default_dictionaries_enum import PasswordDefaultDictionariesEnum
+    from .password_dictionary_match_type_enum import PasswordDictionaryMatchTypeEnum
     from .password_identical_characters_policy_enum import PasswordIdenticalCharactersPolicyEnum
     from .password_max_length_exceeded_policy_enum import PasswordMaxLengthExceededPolicyEnum
     from .password_sequential_characters_policy_enum import PasswordSequentialCharactersPolicyEnum
@@ -5857,6 +6089,26 @@ if typing.TYPE_CHECKING:
     from .phone_template_body import PhoneTemplateBody
     from .phone_template_content import PhoneTemplateContent
     from .phone_template_notification_type_enum import PhoneTemplateNotificationTypeEnum
+    from .portal import Portal
+    from .portal_client_secret_post import PortalClientSecretPost
+    from .portal_client_secret_post_request import PortalClientSecretPostRequest
+    from .portal_client_secret_post_request_token_endpoint_auth_method import (
+        PortalClientSecretPostRequestTokenEndpointAuthMethod,
+    )
+    from .portal_client_secret_post_token_endpoint_auth_method import PortalClientSecretPostTokenEndpointAuthMethod
+    from .portal_custom_code import PortalCustomCode
+    from .portal_custom_code_nullable import PortalCustomCodeNullable
+    from .portal_date_time import PortalDateTime
+    from .portal_id import PortalId
+    from .portal_name import PortalName
+    from .portal_navigation import PortalNavigation
+    from .portal_navigation_nullable import PortalNavigationNullable
+    from .portal_page import PortalPage
+    from .portal_pages_by_type import PortalPagesByType
+    from .portal_pages_by_type_nullable import PortalPagesByTypeNullable
+    from .portal_slug import PortalSlug
+    from .portal_summary import PortalSummary
+    from .position import Position
     from .post_client_credential_response_content import PostClientCredentialResponseContent
     from .post_connection_keys_alg_enum import PostConnectionKeysAlgEnum
     from .post_connection_keys_request_content import PostConnectionKeysRequestContent
@@ -5893,13 +6145,29 @@ if typing.TYPE_CHECKING:
     from .reset_phone_template_request_content import ResetPhoneTemplateRequestContent
     from .reset_phone_template_response_content import ResetPhoneTemplateResponseContent
     from .resource_server import ResourceServer
+    from .resource_server_access_token import ResourceServerAccessToken
+    from .resource_server_access_token_claims_mapping import ResourceServerAccessTokenClaimsMapping
+    from .resource_server_access_token_custom_claims_mapping import ResourceServerAccessTokenCustomClaimsMapping
+    from .resource_server_access_token_custom_claims_mapping_rule import (
+        ResourceServerAccessTokenCustomClaimsMappingRule,
+    )
+    from .resource_server_agent_subject_claims_response_enum import ResourceServerAgentSubjectClaimsResponseEnum
+    from .resource_server_agent_subject_claims_schema_enum import ResourceServerAgentSubjectClaimsSchemaEnum
     from .resource_server_authorization_policy import ResourceServerAuthorizationPolicy
     from .resource_server_consent_policy_enum import ResourceServerConsentPolicyEnum
     from .resource_server_proof_of_possession import ResourceServerProofOfPossession
     from .resource_server_proof_of_possession_mechanism_enum import ResourceServerProofOfPossessionMechanismEnum
     from .resource_server_proof_of_possession_required_for_enum import ResourceServerProofOfPossessionRequiredForEnum
     from .resource_server_scope import ResourceServerScope
+    from .resource_server_search_response import ResourceServerSearchResponse
+    from .resource_server_sort_field_enum import ResourceServerSortFieldEnum
     from .resource_server_subject_type_authorization import ResourceServerSubjectTypeAuthorization
+    from .resource_server_subject_type_authorization_anonymous_user import (
+        ResourceServerSubjectTypeAuthorizationAnonymousUser,
+    )
+    from .resource_server_subject_type_authorization_anonymous_user_policy_enum import (
+        ResourceServerSubjectTypeAuthorizationAnonymousUserPolicyEnum,
+    )
     from .resource_server_subject_type_authorization_client import ResourceServerSubjectTypeAuthorizationClient
     from .resource_server_subject_type_authorization_client_policy_enum import (
         ResourceServerSubjectTypeAuthorizationClientPolicyEnum,
@@ -5914,11 +6182,14 @@ if typing.TYPE_CHECKING:
     from .resource_server_token_encryption_algorithm_enum import ResourceServerTokenEncryptionAlgorithmEnum
     from .resource_server_token_encryption_format_enum import ResourceServerTokenEncryptionFormatEnum
     from .resource_server_token_encryption_key import ResourceServerTokenEncryptionKey
+    from .resource_server_type_enum import ResourceServerTypeEnum
     from .resource_server_verification_key_pem_certificate import ResourceServerVerificationKeyPemCertificate
     from .revoked_signing_keys_response_content import RevokedSigningKeysResponseContent
     from .role import Role
     from .role_group import RoleGroup
     from .role_member import RoleMember
+    from .role_owner_id import RoleOwnerId
+    from .role_owner_id_filter import RoleOwnerIdFilter
     from .role_type_enum import RoleTypeEnum
     from .role_user import RoleUser
     from .rollback_action_module_response_content import RollbackActionModuleResponseContent
@@ -5933,7 +6204,25 @@ if typing.TYPE_CHECKING:
     from .scim_mapping_item import ScimMappingItem
     from .scim_token_item import ScimTokenItem
     from .screen_group_name_enum import ScreenGroupNameEnum
+    from .search_client_grants_response_content import SearchClientGrantsResponseContent
+    from .search_clients_response_content import SearchClientsResponseContent
     from .search_engine_versions_enum import SearchEngineVersionsEnum
+    from .search_organization import SearchOrganization
+    from .search_organizations_paginated_response_content import SearchOrganizationsPaginatedResponseContent
+    from .search_parser_enum import SearchParserEnum
+    from .search_resource_servers_response_content import SearchResourceServersResponseContent
+    from .segment import Segment
+    from .segment_contains_expression import SegmentContainsExpression
+    from .segment_ends_with_expression import SegmentEndsWithExpression
+    from .segment_exists_expression import SegmentExistsExpression
+    from .segment_match_conditions import SegmentMatchConditions
+    from .segment_match_expression import SegmentMatchExpression
+    from .segment_not_match_conditions import SegmentNotMatchConditions
+    from .segment_rule import SegmentRule
+    from .segment_starts_with_expression import SegmentStartsWithExpression
+    from .segment_status_enum import SegmentStatusEnum
+    from .segment_type_enum import SegmentTypeEnum
+    from .segment_type_filter_enum import SegmentTypeFilterEnum
     from .self_service_profile import SelfServiceProfile
     from .self_service_profile_allowed_strategy_enum import SelfServiceProfileAllowedStrategyEnum
     from .self_service_profile_branding import SelfServiceProfileBranding
@@ -5961,6 +6250,9 @@ if typing.TYPE_CHECKING:
     from .self_service_profile_sso_ticket_provisioning_scope_enum import (
         SelfServiceProfileSsoTicketProvisioningScopeEnum,
     )
+    from .self_service_profile_sso_ticket_universal_logout_config import (
+        SelfServiceProfileSsoTicketUniversalLogoutConfig,
+    )
     from .self_service_profile_user_attribute import SelfServiceProfileUserAttribute
     from .self_service_profile_user_attributes import SelfServiceProfileUserAttributes
     from .session_actor_claim_value import SessionActorClaimValue
@@ -5978,6 +6270,7 @@ if typing.TYPE_CHECKING:
     from .session_metadata import SessionMetadata
     from .session_response_content import SessionResponseContent
     from .set_custom_signing_keys_response_content import SetCustomSigningKeysResponseContent
+    from .set_email_factor_settings_response_content import SetEmailFactorSettingsResponseContent
     from .set_email_template_response_content import SetEmailTemplateResponseContent
     from .set_guardian_factor_duo_settings_response_content import SetGuardianFactorDuoSettingsResponseContent
     from .set_guardian_factor_phone_message_types_response_content import (
@@ -6011,8 +6304,10 @@ if typing.TYPE_CHECKING:
     )
     from .set_guardian_policies_request_content import SetGuardianPoliciesRequestContent
     from .set_guardian_policies_response_content import SetGuardianPoliciesResponseContent
+    from .set_guardian_settings_response_content import SetGuardianSettingsResponseContent
     from .set_network_acls_response_content import SetNetworkAclsResponseContent
     from .set_partials_request_content import SetPartialsRequestContent
+    from .set_phone_factor_settings_response_content import SetPhoneFactorSettingsResponseContent
     from .set_rules_config_response_content import SetRulesConfigResponseContent
     from .set_self_service_profile_custom_text_request_content import SetSelfServiceProfileCustomTextRequestContent
     from .set_self_service_profile_custom_text_response_content import SetSelfServiceProfileCustomTextResponseContent
@@ -6020,6 +6315,22 @@ if typing.TYPE_CHECKING:
     from .set_user_authentication_methods import SetUserAuthenticationMethods
     from .set_user_authentication_methods_request_content import SetUserAuthenticationMethodsRequestContent
     from .sets_custom_texts_by_language_request_content import SetsCustomTextsByLanguageRequestContent
+    from .sidebar import Sidebar
+    from .sidebar_component import (
+        SidebarComponent,
+        SidebarComponent_SidebarComponentAuth0ExternalLink,
+        SidebarComponent_SidebarComponentAuth0ExternalLinkV2,
+        SidebarComponent_SidebarComponentAuth0InternalLink,
+        SidebarComponent_SidebarComponentAuth0InternalLinkV2,
+    )
+    from .sidebar_component_auth_0_external_link import SidebarComponentAuth0ExternalLink
+    from .sidebar_component_auth_0_external_link_config import SidebarComponentAuth0ExternalLinkConfig
+    from .sidebar_component_auth_0_external_link_v_2 import SidebarComponentAuth0ExternalLinkV2
+    from .sidebar_component_auth_0_external_link_v_2_config import SidebarComponentAuth0ExternalLinkV2Config
+    from .sidebar_component_auth_0_internal_link import SidebarComponentAuth0InternalLink
+    from .sidebar_component_auth_0_internal_link_config import SidebarComponentAuth0InternalLinkConfig
+    from .sidebar_component_auth_0_internal_link_v_2 import SidebarComponentAuth0InternalLinkV2
+    from .sidebar_component_auth_0_internal_link_v_2_config import SidebarComponentAuth0InternalLinkV2Config
     from .signing_algorithm_enum import SigningAlgorithmEnum
     from .signing_keys import SigningKeys
     from .signing_keys_date import SigningKeysDate
@@ -6040,6 +6351,7 @@ if typing.TYPE_CHECKING:
     from .synchronize_groups_enum import SynchronizeGroupsEnum
     from .synchronized_group_payload import SynchronizedGroupPayload
     from .synchronized_group_selection_id import SynchronizedGroupSelectionId
+    from .system_role_owner_id import SystemRoleOwnerId
     from .tenant_oidc_logout_settings import TenantOidcLogoutSettings
     from .tenant_settings_country_codes import TenantSettingsCountryCodes
     from .tenant_settings_country_codes_mode import TenantSettingsCountryCodesMode
@@ -6058,6 +6370,7 @@ if typing.TYPE_CHECKING:
     from .tenant_settings_password_page import TenantSettingsPasswordPage
     from .tenant_settings_resource_parameter_profile import TenantSettingsResourceParameterProfile
     from .tenant_settings_sessions import TenantSettingsSessions
+    from .tenant_settings_sessions_anonymous import TenantSettingsSessionsAnonymous
     from .tenant_settings_supported_locales_enum import TenantSettingsSupportedLocalesEnum
     from .test_action_payload import TestActionPayload
     from .test_action_response_content import TestActionResponseContent
@@ -6086,6 +6399,7 @@ if typing.TYPE_CHECKING:
     from .update_action_module_response_content import UpdateActionModuleResponseContent
     from .update_action_response_content import UpdateActionResponseContent
     from .update_acul_response_content import UpdateAculResponseContent
+    from .update_anonymous_sessions import UpdateAnonymousSessions
     from .update_attack_protection_captcha_response_content import UpdateAttackProtectionCaptchaResponseContent
     from .update_bot_detection_settings_response_content import UpdateBotDetectionSettingsResponseContent
     from .update_branding_colors import UpdateBrandingColors
@@ -6172,6 +6486,9 @@ if typing.TYPE_CHECKING:
     from .update_enabled_client_connections_request_content import UpdateEnabledClientConnectionsRequestContent
     from .update_enabled_client_connections_request_content_item import UpdateEnabledClientConnectionsRequestContentItem
     from .update_event_stream_response_content import UpdateEventStreamResponseContent
+    from .update_experiment_response_content import UpdateExperimentResponseContent
+    from .update_feature_flag_parameters import UpdateFeatureFlagParameters
+    from .update_feature_flag_response_content import UpdateFeatureFlagResponseContent
     from .update_flow_response_content import UpdateFlowResponseContent
     from .update_flows_vault_connection_response_content import UpdateFlowsVaultConnectionResponseContent
     from .update_flows_vault_connection_setup import UpdateFlowsVaultConnectionSetup
@@ -6210,6 +6527,7 @@ if typing.TYPE_CHECKING:
     from .update_role_response_content import UpdateRoleResponseContent
     from .update_rule_response_content import UpdateRuleResponseContent
     from .update_scim_configuration_response_content import UpdateScimConfigurationResponseContent
+    from .update_segment_response_content import UpdateSegmentResponseContent
     from .update_self_service_profile_response_content import UpdateSelfServiceProfileResponseContent
     from .update_session_response_content import UpdateSessionResponseContent
     from .update_settings_response_content import UpdateSettingsResponseContent
@@ -6225,6 +6543,8 @@ if typing.TYPE_CHECKING:
     from .update_user_attribute_profile_response_content import UpdateUserAttributeProfileResponseContent
     from .update_user_authentication_method_response_content import UpdateUserAuthenticationMethodResponseContent
     from .update_user_response_content import UpdateUserResponseContent
+    from .update_variation_overrides_map import UpdateVariationOverridesMap
+    from .update_variation_response_content import UpdateVariationResponseContent
     from .update_verifiable_credential_template_response_content import (
         UpdateVerifiableCredentialTemplateResponseContent,
     )
@@ -6283,10 +6603,20 @@ if typing.TYPE_CHECKING:
     from .username_attribute_identifier import UsernameAttributeIdentifier
     from .username_validation import UsernameValidation
     from .users_enrollment import UsersEnrollment
+    from .validate_experiment_response_content import ValidateExperimentResponseContent
+    from .variation import Variation
+    from .variation_overrides_map import VariationOverridesMap
     from .verifiable_credential_template_response import VerifiableCredentialTemplateResponse
     from .verification_method_enum import VerificationMethodEnum
     from .verify_custom_domain_response_content import VerifyCustomDomainResponseContent
     from .verify_email_ticket_response_content import VerifyEmailTicketResponseContent
+    from .webtask import Webtask
+    from .webtask_container import WebtaskContainer
+    from .webtask_name import WebtaskName
+    from .webtask_response_meta import WebtaskResponseMeta
+    from .webtask_response_secrets import WebtaskResponseSecrets
+    from .webtask_token import WebtaskToken
+    from .webtask_url import WebtaskUrl
     from .x_509_certificate_credential import X509CertificateCredential
     from .x_509_certificate_credential_type_enum import X509CertificateCredentialTypeEnum
     from .xss_protection_config import XssProtectionConfig
@@ -6345,9 +6675,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AculOrganizationMetadata": ".acul_organization_metadata",
     "AculRenderingModeEnum": ".acul_rendering_mode_enum",
     "AddOrganizationConnectionResponseContent": ".add_organization_connection_response_content",
+    "AdvanceRampResponseContent": ".advance_ramp_response_content",
     "AgentMetadata": ".agent_metadata",
     "AgentResponseContent": ".agent_response_content",
+    "AllocationItem": ".allocation_item",
+    "AllocationRequestItem": ".allocation_request_item",
+    "AllocationStrategyEnum": ".allocation_strategy_enum",
     "AnomalyIpFormat": ".anomaly_ip_format",
+    "AnonymousSessions": ".anonymous_sessions",
     "AppMetadata": ".app_metadata",
     "AssessorsTypeEnum": ".assessors_type_enum",
     "AssociateOrganizationClientGrantResponseContent": ".associate_organization_client_grant_response_content",
@@ -6366,6 +6701,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AttackProtectionUpdateCaptchaHcaptcha": ".attack_protection_update_captcha_hcaptcha",
     "AttackProtectionUpdateCaptchaRecaptchaEnterprise": ".attack_protection_update_captcha_recaptcha_enterprise",
     "AttackProtectionUpdateCaptchaRecaptchaV2": ".attack_protection_update_captcha_recaptcha_v_2",
+    "AuthenticationFlowEnum": ".authentication_flow_enum",
     "AuthenticationMethodTypeEnum": ".authentication_method_type_enum",
     "AuthenticationTypeEnum": ".authentication_type_enum",
     "B2BIntegrationConfiguration": ".b_2_b_integration_configuration",
@@ -6418,6 +6754,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BreachedPasswordDetectionPreUserRegistrationStage": ".breached_password_detection_pre_user_registration_stage",
     "BreachedPasswordDetectionShieldsEnum": ".breached_password_detection_shields_enum",
     "BreachedPasswordDetectionStage": ".breached_password_detection_stage",
+    "BruteForceProtectionFormSubmissionModeEnum": ".brute_force_protection_form_submission_mode_enum",
     "BruteForceProtectionModeEnum": ".brute_force_protection_mode_enum",
     "BruteForceProtectionShieldsEnum": ".brute_force_protection_shields_enum",
     "BulkUpdateAculResponseContent": ".bulk_update_acul_response_content",
@@ -6425,6 +6762,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CertificateSubjectDnCredentialTypeEnum": ".certificate_subject_dn_credential_type_enum",
     "ChangePasswordTicketIdentity": ".change_password_ticket_identity",
     "ChangePasswordTicketResponseContent": ".change_password_ticket_response_content",
+    "CimdExternalMetadataCreatedByEnum": ".cimd_external_metadata_created_by_enum",
     "CimdMappedClientAuthenticationMethods": ".cimd_mapped_client_authentication_methods",
     "CimdMappedClientAuthenticationMethodsPrivateKeyJwt": ".cimd_mapped_client_authentication_methods_private_key_jwt",
     "CimdMappedClientFields": ".cimd_mapped_client_fields",
@@ -6464,6 +6802,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ClientAddonZendesk": ".client_addon_zendesk",
     "ClientAddonZoom": ".client_addon_zoom",
     "ClientAddons": ".client_addons",
+    "ClientAnonymousSessionTransferNetworkBindingEnum": ".client_anonymous_session_transfer_network_binding_enum",
     "ClientAppTypeEnum": ".client_app_type_enum",
     "ClientAsyncApprovalNotificationsChannelsApiPatchConfiguration": ".client_async_approval_notifications_channels_api_patch_configuration",
     "ClientAsyncApprovalNotificationsChannelsApiPostConfiguration": ".client_async_approval_notifications_channels_api_post_configuration",
@@ -6487,12 +6826,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ClientDefaultOrganizationFlowsEnum": ".client_default_organization_flows_enum",
     "ClientEncryptionKey": ".client_encryption_key",
     "ClientExternalMetadataCreatedByEnum": ".client_external_metadata_created_by_enum",
+    "ClientExternalMetadataStatusEnum": ".client_external_metadata_status_enum",
     "ClientExternalMetadataTypeEnum": ".client_external_metadata_type_enum",
     "ClientGrantAllowAnyOrganizationEnum": ".client_grant_allow_any_organization_enum",
     "ClientGrantDefaultForEnum": ".client_grant_default_for_enum",
     "ClientGrantOrganizationNullableUsageEnum": ".client_grant_organization_nullable_usage_enum",
     "ClientGrantOrganizationUsageEnum": ".client_grant_organization_usage_enum",
     "ClientGrantResponseContent": ".client_grant_response_content",
+    "ClientGrantSortFieldEnum": ".client_grant_sort_field_enum",
     "ClientGrantSubjectTypeEnum": ".client_grant_subject_type_enum",
     "ClientJwtConfiguration": ".client_jwt_configuration",
     "ClientJwtConfigurationScopes": ".client_jwt_configuration_scopes",
@@ -6513,14 +6854,41 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ClientOidcBackchannelLogoutInitiatorsModeEnum": ".client_oidc_backchannel_logout_initiators_mode_enum",
     "ClientOidcBackchannelLogoutSessionMetadata": ".client_oidc_backchannel_logout_session_metadata",
     "ClientOidcBackchannelLogoutSettings": ".client_oidc_backchannel_logout_settings",
+    "ClientOidcSupport": ".client_oidc_support",
+    "ClientOidcSupportAllowedScopesEnum": ".client_oidc_support_allowed_scopes_enum",
+    "ClientOidcSupportPatch": ".client_oidc_support_patch",
+    "ClientOidcSupportPost": ".client_oidc_support_post",
     "ClientOrganizationDiscoveryEnum": ".client_organization_discovery_enum",
     "ClientOrganizationRequireBehaviorEnum": ".client_organization_require_behavior_enum",
     "ClientOrganizationRequireBehaviorPatchEnum": ".client_organization_require_behavior_patch_enum",
     "ClientOrganizationUsageEnum": ".client_organization_usage_enum",
     "ClientOrganizationUsagePatchEnum": ".client_organization_usage_patch_enum",
+    "ClientProfile": ".client_profile",
+    "ClientProfileApplyPolicy": ".client_profile_apply_policy",
+    "ClientProfileApplyPolicyExternalMetadataCreatedByEnum": ".client_profile_apply_policy_external_metadata_created_by_enum",
+    "ClientProfileApplyPolicyExternalMetadataTypeEnum": ".client_profile_apply_policy_external_metadata_type_enum",
+    "ClientProfileClientConfiguration": ".client_profile_client_configuration",
+    "ClientProfileClientConfigurationOidcSupport": ".client_profile_client_configuration_oidc_support",
+    "ClientProfileClientConfigurationOidcSupportAllowedScopesEnum": ".client_profile_client_configuration_oidc_support_allowed_scopes_enum",
+    "ClientProfileClientConfigurationOidcSupportDefaultValue": ".client_profile_client_configuration_oidc_support_default_value",
+    "ClientProfileClientConfigurationOrganizationDiscoveryMethodEnum": ".client_profile_client_configuration_organization_discovery_method_enum",
+    "ClientProfileClientConfigurationOrganizationDiscoveryMethods": ".client_profile_client_configuration_organization_discovery_methods",
+    "ClientProfileClientConfigurationOrganizationRequireBehavior": ".client_profile_client_configuration_organization_require_behavior",
+    "ClientProfileClientConfigurationOrganizationRequireBehaviorEnum": ".client_profile_client_configuration_organization_require_behavior_enum",
+    "ClientProfileClientConfigurationOrganizationUsage": ".client_profile_client_configuration_organization_usage",
+    "ClientProfileClientConfigurationOrganizationUsageEnum": ".client_profile_client_configuration_organization_usage_enum",
+    "ClientProfileClientConfigurationRefreshToken": ".client_profile_client_configuration_refresh_token",
+    "ClientProfileClientConfigurationRequireProofOfPossession": ".client_profile_client_configuration_require_proof_of_possession",
+    "ClientProfileDescription": ".client_profile_description",
+    "ClientProfileId": ".client_profile_id",
+    "ClientProfileName": ".client_profile_name",
+    "ClientProfileRefreshTokenIdleTokenLifetime": ".client_profile_refresh_token_idle_token_lifetime",
+    "ClientProfileRefreshTokenLeeway": ".client_profile_refresh_token_leeway",
+    "ClientProfileRefreshTokenTokenLifetime": ".client_profile_refresh_token_token_lifetime",
     "ClientRedirectionPolicyEnum": ".client_redirection_policy_enum",
     "ClientRefreshTokenConfiguration": ".client_refresh_token_configuration",
     "ClientRefreshTokenPolicy": ".client_refresh_token_policy",
+    "ClientSearchResponse": ".client_search_response",
     "ClientSessionTransferAllowedAuthenticationMethodsEnum": ".client_session_transfer_allowed_authentication_methods_enum",
     "ClientSessionTransferConfiguration": ".client_session_transfer_configuration",
     "ClientSessionTransferDelegationConfiguration": ".client_session_transfer_delegation_configuration",
@@ -6530,6 +6898,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ClientSignedRequestObjectWithPublicKey": ".client_signed_request_object_with_public_key",
     "ClientSigningKey": ".client_signing_key",
     "ClientSigningKeys": ".client_signing_keys",
+    "ClientSortFieldEnum": ".client_sort_field_enum",
     "ClientThirdPartySecurityModeEnum": ".client_third_party_security_mode_enum",
     "ClientTokenEndpointAuthMethodEnum": ".client_token_endpoint_auth_method_enum",
     "ClientTokenEndpointAuthMethodOrNullEnum": ".client_token_endpoint_auth_method_or_null_enum",
@@ -6594,6 +6963,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionClientIdOidc": ".connection_client_id_oidc",
     "ConnectionClientIdPaypal": ".connection_client_id_paypal",
     "ConnectionClientIdSalesforce": ".connection_client_id_salesforce",
+    "ConnectionClientIdSamlxaaRequestingApp": ".connection_client_id_samlxaa_requesting_app",
     "ConnectionClientIdWindowsLive": ".connection_client_id_windows_live",
     "ConnectionClientProtocolSaml": ".connection_client_protocol_saml",
     "ConnectionClientSecret": ".connection_client_secret",
@@ -6611,6 +6981,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionClientSecretOidc": ".connection_client_secret_oidc",
     "ConnectionClientSecretPaypal": ".connection_client_secret_paypal",
     "ConnectionClientSecretSalesforce": ".connection_client_secret_salesforce",
+    "ConnectionClientSecretSamlxaaRequestingApp": ".connection_client_secret_samlxaa_requesting_app",
     "ConnectionClientSecretWindowsLive": ".connection_client_secret_windows_live",
     "ConnectionCommon": ".connection_common",
     "ConnectionCommunityBaseUrlSalesforce": ".connection_community_base_url_salesforce",
@@ -6626,7 +6997,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionDebugSaml": ".connection_debug_saml",
     "ConnectionDecryptionKeySaml": ".connection_decryption_key_saml",
     "ConnectionDecryptionKeySamlCert": ".connection_decryption_key_saml_cert",
-    "ConnectionDeletionBehaviorEnum": ".connection_deletion_behavior_enum",
     "ConnectionDestinationUrlSaml": ".connection_destination_url_saml",
     "ConnectionDigestAlgorithmEnumSaml": ".connection_digest_algorithm_enum_saml",
     "ConnectionDigestAlgorithmSaml": ".connection_digest_algorithm_saml",
@@ -6804,6 +7174,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionOptionsWordpress": ".connection_options_wordpress",
     "ConnectionOptionsYahoo": ".connection_options_yahoo",
     "ConnectionOptionsYandex": ".connection_options_yandex",
+    "ConnectionOtpChannelSettings": ".connection_otp_channel_settings",
+    "ConnectionOtpSettings": ".connection_otp_settings",
     "ConnectionPasskeyAuthenticationMethod": ".connection_passkey_authentication_method",
     "ConnectionPasskeyChallengeUiEnum": ".connection_passkey_challenge_ui_enum",
     "ConnectionPasskeyOptions": ".connection_passkey_options",
@@ -6836,6 +7208,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionProfileOrganizationAssignMembershipOnLoginEnum": ".connection_profile_organization_assign_membership_on_login_enum",
     "ConnectionProfileOrganizationShowAsButtonEnum": ".connection_profile_organization_show_as_button_enum",
     "ConnectionProfileProvisioning": ".connection_profile_provisioning",
+    "ConnectionProfileProvisioningGoogleWorkspace": ".connection_profile_provisioning_google_workspace",
+    "ConnectionProfileProvisioningGoogleWorkspaceSyncUsers": ".connection_profile_provisioning_google_workspace_sync_users",
     "ConnectionProfileProvisioningScim": ".connection_profile_provisioning_scim",
     "ConnectionProfileProvisioningScimTokenDefaultExpiry": ".connection_profile_provisioning_scim_token_default_expiry",
     "ConnectionProfileProvisioningScimTokenMaxAllowedExpiry": ".connection_profile_provisioning_scim_token_max_allowed_expiry",
@@ -7037,6 +7411,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionThumbprints": ".connection_thumbprints",
     "ConnectionThumbprintsAd": ".connection_thumbprints_ad",
     "ConnectionThumbprintsSaml": ".connection_thumbprints_saml",
+    "ConnectionThumbprintsSha384": ".connection_thumbprints_sha_384",
+    "ConnectionThumbprintsSha384Ad": ".connection_thumbprints_sha_384_ad",
+    "ConnectionThumbprintsSha384Saml": ".connection_thumbprints_sha_384_saml",
     "ConnectionTokenEndpoint": ".connection_token_endpoint",
     "ConnectionTokenEndpointAuthMethodEnum": ".connection_token_endpoint_auth_method_enum",
     "ConnectionTokenEndpointAuthMethodsSupported": ".connection_token_endpoint_auth_methods_supported",
@@ -7079,10 +7456,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionsDiscoveryUrl": ".connections_discovery_url",
     "ConnectionsMetadata": ".connections_metadata",
     "ConnectionsOidcMetadata": ".connections_oidc_metadata",
+    "ConsentSigningKey": ".consent_signing_key",
     "ContentSecurityPolicyConfig": ".content_security_policy_config",
     "CreateActionModuleResponseContent": ".create_action_module_response_content",
     "CreateActionModuleVersionResponseContent": ".create_action_module_version_response_content",
     "CreateActionResponseContent": ".create_action_response_content",
+    "CreateAnonymousSessions": ".create_anonymous_sessions",
     "CreateBrandingPhoneProviderResponseContent": ".create_branding_phone_provider_response_content",
     "CreateBrandingThemeResponseContent": ".create_branding_theme_response_content",
     "CreateClientAuthenticationMethodSelfSignedTlsClientAuth": ".create_client_authentication_method_self_signed_tls_client_auth",
@@ -7218,8 +7597,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateEventStreamResponseContent": ".create_event_stream_response_content",
     "CreateEventStreamTestEventResponseContent": ".create_event_stream_test_event_response_content",
     "CreateEventStreamWebHookRequestContent": ".create_event_stream_web_hook_request_content",
+    "CreateExperimentResponseContent": ".create_experiment_response_content",
     "CreateExportUsersFields": ".create_export_users_fields",
     "CreateExportUsersResponseContent": ".create_export_users_response_content",
+    "CreateFeatureFlagParameters": ".create_feature_flag_parameters",
+    "CreateFeatureFlagResponseContent": ".create_feature_flag_response_content",
     "CreateFlowResponseContent": ".create_flow_response_content",
     "CreateFlowsVaultConnectionActivecampaign": ".create_flows_vault_connection_activecampaign",
     "CreateFlowsVaultConnectionActivecampaignApiKey": ".create_flows_vault_connection_activecampaign_api_key",
@@ -7328,6 +7710,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateScimConfigurationRequestContent": ".create_scim_configuration_request_content",
     "CreateScimConfigurationResponseContent": ".create_scim_configuration_response_content",
     "CreateScimTokenResponseContent": ".create_scim_token_response_content",
+    "CreateSegmentResponseContent": ".create_segment_response_content",
     "CreateSelfServiceProfileResponseContent": ".create_self_service_profile_response_content",
     "CreateSelfServiceProfileSsoTicketResponseContent": ".create_self_service_profile_sso_ticket_response_content",
     "CreateTokenExchangeProfileResponseContent": ".create_token_exchange_profile_response_content",
@@ -7335,6 +7718,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateUserAttributeProfileResponseContent": ".create_user_attribute_profile_response_content",
     "CreateUserAuthenticationMethodResponseContent": ".create_user_authentication_method_response_content",
     "CreateUserResponseContent": ".create_user_response_content",
+    "CreateVariationResponseContent": ".create_variation_response_content",
     "CreateVerifiableCredentialTemplateResponseContent": ".create_verifiable_credential_template_response_content",
     "CreateVerificationEmailResponseContent": ".create_verification_email_response_content",
     "CreatedAuthenticationMethodTypeEnum": ".created_authentication_method_type_enum",
@@ -7374,6 +7758,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CustomSigningKeyTypeEnum": ".custom_signing_key_type_enum",
     "CustomSigningKeyUseEnum": ".custom_signing_key_use_enum",
     "DailyStats": ".daily_stats",
+    "DefaultConfigEnum": ".default_config_enum",
     "DefaultMethodEmailIdentifierEnum": ".default_method_email_identifier_enum",
     "DefaultMethodPhoneNumberIdentifierEnum": ".default_method_phone_number_identifier_enum",
     "DefaultTokenQuota": ".default_token_quota",
@@ -8161,6 +8546,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventContextRequest": ".event_stream_cloud_event_context_request",
     "EventStreamCloudEventContextRequestGeo": ".event_stream_cloud_event_context_request_geo",
     "EventStreamCloudEventContextTenant": ".event_stream_cloud_event_context_tenant",
+    "EventStreamCloudEventContextTransaction": ".event_stream_cloud_event_context_transaction",
+    "EventStreamCloudEventContextTransactionProtocolEnum": ".event_stream_cloud_event_context_transaction_protocol_enum",
+    "EventStreamCloudEventContextTransactionResponseModeEnum": ".event_stream_cloud_event_context_transaction_response_mode_enum",
+    "EventStreamCloudEventContextTransactionResponseTypeItemEnum": ".event_stream_cloud_event_context_transaction_response_type_item_enum",
     "EventStreamCloudEventData": ".event_stream_cloud_event_data",
     "EventStreamCloudEventErrorCodeEnum": ".event_stream_cloud_event_error_code_enum",
     "EventStreamCloudEventErrorDetail": ".event_stream_cloud_event_error_detail",
@@ -8345,6 +8734,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel1Enum": ".event_stream_cloud_event_org_connection_added_object_organization_access_level_1_enum",
     "EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel2Enum": ".event_stream_cloud_event_org_connection_added_object_organization_access_level_2_enum",
     "EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel3Enum": ".event_stream_cloud_event_org_connection_added_object_organization_access_level_3_enum",
+    "EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel": ".event_stream_cloud_event_org_connection_added_object_organization_member_access_level",
+    "EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel0Enum": ".event_stream_cloud_event_org_connection_added_object_organization_member_access_level_0_enum",
+    "EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel1Enum": ".event_stream_cloud_event_org_connection_added_object_organization_member_access_level_1_enum",
+    "EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel2Enum": ".event_stream_cloud_event_org_connection_added_object_organization_member_access_level_2_enum",
+    "EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel3Enum": ".event_stream_cloud_event_org_connection_added_object_organization_member_access_level_3_enum",
     "EventStreamCloudEventOrgConnectionAddedPreviousObject": ".event_stream_cloud_event_org_connection_added_previous_object",
     "EventStreamCloudEventOrgConnectionAddedPreviousObjectConnection": ".event_stream_cloud_event_org_connection_added_previous_object_connection",
     "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganization": ".event_stream_cloud_event_org_connection_added_previous_object_organization",
@@ -8353,6 +8747,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel1Enum": ".event_stream_cloud_event_org_connection_added_previous_object_organization_access_level_1_enum",
     "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel2Enum": ".event_stream_cloud_event_org_connection_added_previous_object_organization_access_level_2_enum",
     "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel3Enum": ".event_stream_cloud_event_org_connection_added_previous_object_organization_access_level_3_enum",
+    "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel": ".event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_level",
+    "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel0Enum": ".event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_level_0_enum",
+    "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel1Enum": ".event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_level_1_enum",
+    "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel2Enum": ".event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_level_2_enum",
+    "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel3Enum": ".event_stream_cloud_event_org_connection_added_previous_object_organization_member_access_level_3_enum",
     "EventStreamCloudEventOrgConnectionAddedTypeEnum": ".event_stream_cloud_event_org_connection_added_type_enum",
     "EventStreamCloudEventOrgConnectionRemoved": ".event_stream_cloud_event_org_connection_removed",
     "EventStreamCloudEventOrgConnectionRemovedCloudEvent": ".event_stream_cloud_event_org_connection_removed_cloud_event",
@@ -8377,6 +8776,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel1Enum": ".event_stream_cloud_event_org_connection_updated_object_organization_access_level_1_enum",
     "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel2Enum": ".event_stream_cloud_event_org_connection_updated_object_organization_access_level_2_enum",
     "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel3Enum": ".event_stream_cloud_event_org_connection_updated_object_organization_access_level_3_enum",
+    "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel": ".event_stream_cloud_event_org_connection_updated_object_organization_member_access_level",
+    "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel0Enum": ".event_stream_cloud_event_org_connection_updated_object_organization_member_access_level_0_enum",
+    "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel1Enum": ".event_stream_cloud_event_org_connection_updated_object_organization_member_access_level_1_enum",
+    "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel2Enum": ".event_stream_cloud_event_org_connection_updated_object_organization_member_access_level_2_enum",
+    "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel3Enum": ".event_stream_cloud_event_org_connection_updated_object_organization_member_access_level_3_enum",
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObject": ".event_stream_cloud_event_org_connection_updated_previous_object",
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectConnection": ".event_stream_cloud_event_org_connection_updated_previous_object_connection",
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganization": ".event_stream_cloud_event_org_connection_updated_previous_object_organization",
@@ -8385,6 +8789,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel1Enum": ".event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level_1_enum",
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel2Enum": ".event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level_2_enum",
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel3Enum": ".event_stream_cloud_event_org_connection_updated_previous_object_organization_access_level_3_enum",
+    "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel": ".event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_level",
+    "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel0Enum": ".event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_level_0_enum",
+    "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel1Enum": ".event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_level_1_enum",
+    "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel2Enum": ".event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_level_2_enum",
+    "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel3Enum": ".event_stream_cloud_event_org_connection_updated_previous_object_organization_member_access_level_3_enum",
     "EventStreamCloudEventOrgConnectionUpdatedTypeEnum": ".event_stream_cloud_event_org_connection_updated_type_enum",
     "EventStreamCloudEventOrgCreated": ".event_stream_cloud_event_org_created",
     "EventStreamCloudEventOrgCreatedCloudEvent": ".event_stream_cloud_event_org_created_cloud_event",
@@ -8765,9 +9174,19 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamWebhookDestination": ".event_stream_webhook_destination",
     "EventStreamWebhookDestinationTypeEnum": ".event_stream_webhook_destination_type_enum",
     "EventStreamWebhookResponseContent": ".event_stream_webhook_response_content",
+    "ExperimentListItem": ".experiment_list_item",
+    "ExperimentStatusEnum": ".experiment_status_enum",
+    "ExperimentTransitionStatusEnum": ".experiment_transition_status_enum",
+    "ExperimentValidationError": ".experiment_validation_error",
     "ExpressConfiguration": ".express_configuration",
     "ExpressConfigurationOrNull": ".express_configuration_or_null",
     "ExtensibilityEmailProviderCredentials": ".extensibility_email_provider_credentials",
+    "FeatureFlag": ".feature_flag",
+    "FeatureFlagConfigParam": ".feature_flag_config_param",
+    "FeatureFlagConfigParamTypeEnum": ".feature_flag_config_param_type_enum",
+    "FeatureFlagConfigParams": ".feature_flag_config_params",
+    "FeatureFlagStatusEnum": ".feature_flag_status_enum",
+    "FeatureFlagTypeEnum": ".feature_flag_type_enum",
     "FedCmLogin": ".fed_cm_login",
     "FedCmLoginGoogle": ".fed_cm_login_google",
     "FedCmLoginGooglePatch": ".fed_cm_login_google_patch",
@@ -9364,11 +9783,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetDefaultDomainResponseContent": ".get_default_domain_response_content",
     "GetDirectoryProvisioningDefaultMappingResponseContent": ".get_directory_provisioning_default_mapping_response_content",
     "GetDirectoryProvisioningResponseContent": ".get_directory_provisioning_response_content",
+    "GetEmailFactorSettingsResponseContent": ".get_email_factor_settings_response_content",
     "GetEmailProviderResponseContent": ".get_email_provider_response_content",
     "GetEmailTemplateResponseContent": ".get_email_template_response_content",
     "GetEncryptionKeyResponseContent": ".get_encryption_key_response_content",
     "GetEventStreamDeliveryHistoryResponseContent": ".get_event_stream_delivery_history_response_content",
     "GetEventStreamResponseContent": ".get_event_stream_response_content",
+    "GetExperimentResponseContent": ".get_experiment_response_content",
+    "GetFeatureFlagResponseContent": ".get_feature_flag_response_content",
     "GetFlowExecutionRequestParametersHydrateEnum": ".get_flow_execution_request_parameters_hydrate_enum",
     "GetFlowExecutionResponseContent": ".get_flow_execution_response_content",
     "GetFlowRequestParametersHydrateEnum": ".get_flow_request_parameters_hydrate_enum",
@@ -9389,6 +9811,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetGuardianFactorsProviderSmsResponseContent": ".get_guardian_factors_provider_sms_response_content",
     "GetGuardianFactorsProviderSmsTwilioResponseContent": ".get_guardian_factors_provider_sms_twilio_response_content",
     "GetGuardianFactorsProviderSnsResponseContent": ".get_guardian_factors_provider_sns_response_content",
+    "GetGuardianSettingsResponseContent": ".get_guardian_settings_response_content",
     "GetHookResponseContent": ".get_hook_response_content",
     "GetHookSecretResponseContent": ".get_hook_secret_response_content",
     "GetJobErrorResponseContent": ".get_job_error_response_content",
@@ -9409,6 +9832,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetOrganizationInvitationResponseContent": ".get_organization_invitation_response_content",
     "GetOrganizationResponseContent": ".get_organization_response_content",
     "GetPartialsResponseContent": ".get_partials_response_content",
+    "GetPhoneFactorSettingsResponseContent": ".get_phone_factor_settings_response_content",
     "GetPhoneProviderProtectionResponseContent": ".get_phone_provider_protection_response_content",
     "GetPhoneTemplateResponseContent": ".get_phone_template_response_content",
     "GetRateLimitPolicyResponseContent": ".get_rate_limit_policy_response_content",
@@ -9422,6 +9846,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetScimConfigurationDefaultMappingResponseContent": ".get_scim_configuration_default_mapping_response_content",
     "GetScimConfigurationResponseContent": ".get_scim_configuration_response_content",
     "GetScimTokensResponseContent": ".get_scim_tokens_response_content",
+    "GetSegmentResponseContent": ".get_segment_response_content",
     "GetSelfServiceProfileResponseContent": ".get_self_service_profile_response_content",
     "GetSessionResponseContent": ".get_session_response_content",
     "GetSettingsResponseContent": ".get_settings_response_content",
@@ -9437,7 +9862,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetUserAuthenticationMethodResponseContent": ".get_user_authentication_method_response_content",
     "GetUserGroupsPaginatedResponseContent": ".get_user_groups_paginated_response_content",
     "GetUserResponseContent": ".get_user_response_content",
+    "GetVariationResponseContent": ".get_variation_response_content",
     "GetVerifiableCredentialTemplateResponseContent": ".get_verifiable_credential_template_response_content",
+    "GetWebtaskResponseContent": ".get_webtask_response_content",
+    "GoogleAccountLinkingConfiguration": ".google_account_linking_configuration",
+    "GoogleAccountLinkingConfigurationCreate": ".google_account_linking_configuration_create",
+    "GoogleAccountLinkingConfigurationOrNull": ".google_account_linking_configuration_or_null",
     "Group": ".group",
     "GroupMember": ".group_member",
     "GroupMemberTypeEnum": ".group_member_type_enum",
@@ -9460,6 +9890,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IdentityProviderEnum": ".identity_provider_enum",
     "IdentityProviderOnlyAuth0Enum": ".identity_provider_only_auth_0_enum",
     "ImportEncryptionKeyResponseContent": ".import_encryption_key_response_content",
+    "IncludeUserProfileSizeHeaderEnum": ".include_user_profile_size_header_enum",
     "Integration": ".integration",
     "IntegrationFeatureTypeEnum": ".integration_feature_type_enum",
     "IntegrationRelease": ".integration_release",
@@ -9467,6 +9898,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IntegrationRequiredParamOption": ".integration_required_param_option",
     "IntegrationRequiredParamTypeEnum": ".integration_required_param_type_enum",
     "IntegrationSemVer": ".integration_sem_ver",
+    "InternalServerErrorBody": ".internal_server_error_body",
+    "InternalServerErrorBodyError": ".internal_server_error_body_error",
     "JobFileFormatEnum": ".job_file_format_enum",
     "LinkedClientConfiguration": ".linked_client_configuration",
     "ListActionBindingsPaginatedResponseContent": ".list_action_bindings_paginated_response_content",
@@ -9480,6 +9913,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListClientConnectionsResponseContent": ".list_client_connections_response_content",
     "ListClientGrantOrganizationsPaginatedResponseContent": ".list_client_grant_organizations_paginated_response_content",
     "ListClientGrantPaginatedResponseContent": ".list_client_grant_paginated_response_content",
+    "ListClientProfilesPaginatedResponseContent": ".list_client_profiles_paginated_response_content",
     "ListClientsOffsetPaginatedResponseContent": ".list_clients_offset_paginated_response_content",
     "ListConnectionProfileTemplateResponseContent": ".list_connection_profile_template_response_content",
     "ListConnectionProfilesPaginatedResponseContent": ".list_connection_profiles_paginated_response_content",
@@ -9490,6 +9924,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListEncryptionKeyOffsetPaginatedResponseContent": ".list_encryption_key_offset_paginated_response_content",
     "ListEventStreamDeliveriesResponseContent": ".list_event_stream_deliveries_response_content",
     "ListEventStreamsResponseContent": ".list_event_streams_response_content",
+    "ListExperimentsResponseContent": ".list_experiments_response_content",
+    "ListFeatureFlagsResponseContent": ".list_feature_flags_response_content",
     "ListFlowExecutionsPaginatedResponseContent": ".list_flow_executions_paginated_response_content",
     "ListFlowsOffsetPaginatedResponseContent": ".list_flows_offset_paginated_response_content",
     "ListFlowsRequestParametersHydrateEnum": ".list_flows_request_parameters_hydrate_enum",
@@ -9515,9 +9951,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListOrganizationMembersPaginatedResponseContent": ".list_organization_members_paginated_response_content",
     "ListOrganizationRoleGroupsResponseContent": ".list_organization_role_groups_response_content",
     "ListOrganizationRoleMembersResponseContent": ".list_organization_role_members_response_content",
-    "ListOrganizationTemplatesPaginatedResponseContent": ".list_organization_templates_paginated_response_content",
     "ListOrganizationsPaginatedResponseContent": ".list_organizations_paginated_response_content",
     "ListPhoneTemplatesResponseContent": ".list_phone_templates_response_content",
+    "ListPortalsResponseContent": ".list_portals_response_content",
     "ListRateLimitPoliciesPaginatedResponseContent": ".list_rate_limit_policies_paginated_response_content",
     "ListRefreshTokensPaginatedResponseContent": ".list_refresh_tokens_paginated_response_content",
     "ListResourceServerOffsetPaginatedResponseContent": ".list_resource_server_offset_paginated_response_content",
@@ -9527,10 +9963,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListRolesOffsetPaginatedResponseContent": ".list_roles_offset_paginated_response_content",
     "ListRulesOffsetPaginatedResponseContent": ".list_rules_offset_paginated_response_content",
     "ListScimConfigurationsResponseContent": ".list_scim_configurations_response_content",
+    "ListSegmentsResponseContent": ".list_segments_response_content",
     "ListSelfServiceProfileCustomTextResponseContent": ".list_self_service_profile_custom_text_response_content",
     "ListSelfServiceProfilesPaginatedResponseContent": ".list_self_service_profiles_paginated_response_content",
     "ListSynchronizedGroupsResponseContent": ".list_synchronized_groups_response_content",
-    "ListTemplateOrganizationsPaginatedResponseContent": ".list_template_organizations_paginated_response_content",
     "ListTokenExchangeProfileResponseContent": ".list_token_exchange_profile_response_content",
     "ListUserAttributeProfileTemplateResponseContent": ".list_user_attribute_profile_template_response_content",
     "ListUserAttributeProfilesPaginatedResponseContent": ".list_user_attribute_profiles_paginated_response_content",
@@ -9538,6 +9974,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListUserBlocksByIdentifierResponseContent": ".list_user_blocks_by_identifier_response_content",
     "ListUserBlocksResponseContent": ".list_user_blocks_response_content",
     "ListUserConnectedAccountsResponseContent": ".list_user_connected_accounts_response_content",
+    "ListUserConsentSigningKeysResponseContent": ".list_user_consent_signing_keys_response_content",
     "ListUserEffectivePermissionRoleSourcesResponseContent": ".list_user_effective_permission_role_sources_response_content",
     "ListUserEffectivePermissionsResponseContent": ".list_user_effective_permissions_response_content",
     "ListUserEffectiveRolesResponseContent": ".list_user_effective_roles_response_content",
@@ -9548,6 +9985,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListUserRolesOffsetPaginatedResponseContent": ".list_user_roles_offset_paginated_response_content",
     "ListUserSessionsPaginatedResponseContent": ".list_user_sessions_paginated_response_content",
     "ListUsersOffsetPaginatedResponseContent": ".list_users_offset_paginated_response_content",
+    "ListVariationsResponseContent": ".list_variations_response_content",
     "ListVerifiableCredentialTemplatesPaginatedResponseContent": ".list_verifiable_credential_templates_paginated_response_content",
     "Log": ".log",
     "LogDate": ".log_date",
@@ -9645,7 +10083,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrganizationClientMetadataOrganizationUsageEnum": ".organization_client_metadata_organization_usage_enum",
     "OrganizationConnection": ".organization_connection",
     "OrganizationConnectionInformation": ".organization_connection_information",
-    "OrganizationDeletionBehaviorEnum": ".organization_deletion_behavior_enum",
     "OrganizationDiscoveryDomain": ".organization_discovery_domain",
     "OrganizationDiscoveryDomainStatus": ".organization_discovery_domain_status",
     "OrganizationEnabledConnection": ".organization_enabled_connection",
@@ -9653,24 +10090,69 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrganizationInvitationInvitee": ".organization_invitation_invitee",
     "OrganizationInvitationInviter": ".organization_invitation_inviter",
     "OrganizationMember": ".organization_member",
+    "OrganizationMemberAccessLevelEnum": ".organization_member_access_level_enum",
+    "OrganizationMemberAccessLevelEnumWithNull": ".organization_member_access_level_enum_with_null",
     "OrganizationMemberEffectiveRole": ".organization_member_effective_role",
     "OrganizationMemberEffectiveRoleSource": ".organization_member_effective_role_source",
     "OrganizationMemberRole": ".organization_member_role",
     "OrganizationMetadata": ".organization_metadata",
-    "OrganizationTemplate": ".organization_template",
-    "OrganizationTemplateAllowedStrategyEnum": ".organization_template_allowed_strategy_enum",
-    "OrganizationTemplateAssignedOrganization": ".organization_template_assigned_organization",
-    "OrganizationTemplateRoleVisibilityEnum": ".organization_template_role_visibility_enum",
-    "OrganizationTemplateRoleVisibilityOverride": ".organization_template_role_visibility_override",
-    "OrganizationTemplateRoleVisibilityPolicy": ".organization_template_role_visibility_policy",
-    "OrganizationTemplateUseForOrganizationDiscovery": ".organization_template_use_for_organization_discovery",
+    "OrganizationSortFieldEnum": ".organization_sort_field_enum",
     "OrganizationThirdPartyClientAccessEnum": ".organization_third_party_client_access_enum",
     "OrganizationUsageEnum": ".organization_usage_enum",
+    "PageComponent": ".page_component",
+    "PageComponentAuth0Form": ".page_component_auth_0_form",
+    "PageComponentAuth0FormConfig": ".page_component_auth_0_form_config",
+    "PageComponentAuth0MediaImage": ".page_component_auth_0_media_image",
+    "PageComponentAuth0MediaImageConfig": ".page_component_auth_0_media_image_config",
+    "PageComponentAuth0MyAccountMfaManagement": ".page_component_auth_0_my_account_mfa_management",
+    "PageComponentAuth0MyAccountMfaManagementConfig": ".page_component_auth_0_my_account_mfa_management_config",
+    "PageComponentAuth0MyAccountPasskeyManagement": ".page_component_auth_0_my_account_passkey_management",
+    "PageComponentAuth0MyAccountPasskeyManagementConfig": ".page_component_auth_0_my_account_passkey_management_config",
+    "PageComponentAuth0MyOrganizationDetailsEdit": ".page_component_auth_0_my_organization_details_edit",
+    "PageComponentAuth0MyOrganizationDetailsEditConfig": ".page_component_auth_0_my_organization_details_edit_config",
+    "PageComponentAuth0MyOrganizationDomainTable": ".page_component_auth_0_my_organization_domain_table",
+    "PageComponentAuth0MyOrganizationDomainTableConfig": ".page_component_auth_0_my_organization_domain_table_config",
+    "PageComponentAuth0MyOrganizationMemberManagement": ".page_component_auth_0_my_organization_member_management",
+    "PageComponentAuth0MyOrganizationMemberManagementConfig": ".page_component_auth_0_my_organization_member_management_config",
+    "PageComponentAuth0StructureSection": ".page_component_auth_0_structure_section",
+    "PageComponentAuth0StructureSectionConfig": ".page_component_auth_0_structure_section_config",
+    "PageComponentAuth0StructureSectionVariantEnum": ".page_component_auth_0_structure_section_variant_enum",
+    "PageComponentAuth0StructureSeparator": ".page_component_auth_0_structure_separator",
+    "PageComponentAuth0StructureSeparatorConfig": ".page_component_auth_0_structure_separator_config",
+    "PageComponentAuth0StructureSeparatorVariantEnum": ".page_component_auth_0_structure_separator_variant_enum",
+    "PageComponentAuth0TypographyHeading": ".page_component_auth_0_typography_heading",
+    "PageComponentAuth0TypographyHeadingConfig": ".page_component_auth_0_typography_heading_config",
+    "PageComponentAuth0TypographyRichText": ".page_component_auth_0_typography_rich_text",
+    "PageComponentAuth0TypographyRichTextConfig": ".page_component_auth_0_typography_rich_text_config",
+    "PageComponentNoChildren": ".page_component_no_children",
+    "PageComponentNoChildren_PageComponentAuth0Form": ".page_component_no_children",
+    "PageComponentNoChildren_PageComponentAuth0MediaImage": ".page_component_no_children",
+    "PageComponentNoChildren_PageComponentAuth0MyAccountMfaManagement": ".page_component_no_children",
+    "PageComponentNoChildren_PageComponentAuth0MyAccountPasskeyManagement": ".page_component_no_children",
+    "PageComponentNoChildren_PageComponentAuth0MyOrganizationDetailsEdit": ".page_component_no_children",
+    "PageComponentNoChildren_PageComponentAuth0MyOrganizationDomainTable": ".page_component_no_children",
+    "PageComponentNoChildren_PageComponentAuth0MyOrganizationMemberManagement": ".page_component_no_children",
+    "PageComponentNoChildren_PageComponentAuth0StructureSeparator": ".page_component_no_children",
+    "PageComponentNoChildren_PageComponentAuth0TypographyHeading": ".page_component_no_children",
+    "PageComponentNoChildren_PageComponentAuth0TypographyRichText": ".page_component_no_children",
+    "PageComponent_PageComponentAuth0Form": ".page_component",
+    "PageComponent_PageComponentAuth0MediaImage": ".page_component",
+    "PageComponent_PageComponentAuth0MyAccountMfaManagement": ".page_component",
+    "PageComponent_PageComponentAuth0MyAccountPasskeyManagement": ".page_component",
+    "PageComponent_PageComponentAuth0MyOrganizationDetailsEdit": ".page_component",
+    "PageComponent_PageComponentAuth0MyOrganizationDomainTable": ".page_component",
+    "PageComponent_PageComponentAuth0MyOrganizationMemberManagement": ".page_component",
+    "PageComponent_PageComponentAuth0StructureSection": ".page_component",
+    "PageComponent_PageComponentAuth0StructureSeparator": ".page_component",
+    "PageComponent_PageComponentAuth0TypographyHeading": ".page_component",
+    "PageComponent_PageComponentAuth0TypographyRichText": ".page_component",
+    "PageSlug": ".page_slug",
     "PartialGroupsEnum": ".partial_groups_enum",
     "PartialPhoneTemplateContent": ".partial_phone_template_content",
     "PasswordCharacterTypeEnum": ".password_character_type_enum",
     "PasswordCharacterTypeRulePolicyEnum": ".password_character_type_rule_policy_enum",
     "PasswordDefaultDictionariesEnum": ".password_default_dictionaries_enum",
+    "PasswordDictionaryMatchTypeEnum": ".password_dictionary_match_type_enum",
     "PasswordIdenticalCharactersPolicyEnum": ".password_identical_characters_policy_enum",
     "PasswordMaxLengthExceededPolicyEnum": ".password_max_length_exceeded_policy_enum",
     "PasswordSequentialCharactersPolicyEnum": ".password_sequential_characters_policy_enum",
@@ -9699,6 +10181,24 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PhoneTemplateBody": ".phone_template_body",
     "PhoneTemplateContent": ".phone_template_content",
     "PhoneTemplateNotificationTypeEnum": ".phone_template_notification_type_enum",
+    "Portal": ".portal",
+    "PortalClientSecretPost": ".portal_client_secret_post",
+    "PortalClientSecretPostRequest": ".portal_client_secret_post_request",
+    "PortalClientSecretPostRequestTokenEndpointAuthMethod": ".portal_client_secret_post_request_token_endpoint_auth_method",
+    "PortalClientSecretPostTokenEndpointAuthMethod": ".portal_client_secret_post_token_endpoint_auth_method",
+    "PortalCustomCode": ".portal_custom_code",
+    "PortalCustomCodeNullable": ".portal_custom_code_nullable",
+    "PortalDateTime": ".portal_date_time",
+    "PortalId": ".portal_id",
+    "PortalName": ".portal_name",
+    "PortalNavigation": ".portal_navigation",
+    "PortalNavigationNullable": ".portal_navigation_nullable",
+    "PortalPage": ".portal_page",
+    "PortalPagesByType": ".portal_pages_by_type",
+    "PortalPagesByTypeNullable": ".portal_pages_by_type_nullable",
+    "PortalSlug": ".portal_slug",
+    "PortalSummary": ".portal_summary",
+    "Position": ".position",
     "PostClientCredentialResponseContent": ".post_client_credential_response_content",
     "PostConnectionKeysAlgEnum": ".post_connection_keys_alg_enum",
     "PostConnectionKeysRequestContent": ".post_connection_keys_request_content",
@@ -9735,13 +10235,23 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ResetPhoneTemplateRequestContent": ".reset_phone_template_request_content",
     "ResetPhoneTemplateResponseContent": ".reset_phone_template_response_content",
     "ResourceServer": ".resource_server",
+    "ResourceServerAccessToken": ".resource_server_access_token",
+    "ResourceServerAccessTokenClaimsMapping": ".resource_server_access_token_claims_mapping",
+    "ResourceServerAccessTokenCustomClaimsMapping": ".resource_server_access_token_custom_claims_mapping",
+    "ResourceServerAccessTokenCustomClaimsMappingRule": ".resource_server_access_token_custom_claims_mapping_rule",
+    "ResourceServerAgentSubjectClaimsResponseEnum": ".resource_server_agent_subject_claims_response_enum",
+    "ResourceServerAgentSubjectClaimsSchemaEnum": ".resource_server_agent_subject_claims_schema_enum",
     "ResourceServerAuthorizationPolicy": ".resource_server_authorization_policy",
     "ResourceServerConsentPolicyEnum": ".resource_server_consent_policy_enum",
     "ResourceServerProofOfPossession": ".resource_server_proof_of_possession",
     "ResourceServerProofOfPossessionMechanismEnum": ".resource_server_proof_of_possession_mechanism_enum",
     "ResourceServerProofOfPossessionRequiredForEnum": ".resource_server_proof_of_possession_required_for_enum",
     "ResourceServerScope": ".resource_server_scope",
+    "ResourceServerSearchResponse": ".resource_server_search_response",
+    "ResourceServerSortFieldEnum": ".resource_server_sort_field_enum",
     "ResourceServerSubjectTypeAuthorization": ".resource_server_subject_type_authorization",
+    "ResourceServerSubjectTypeAuthorizationAnonymousUser": ".resource_server_subject_type_authorization_anonymous_user",
+    "ResourceServerSubjectTypeAuthorizationAnonymousUserPolicyEnum": ".resource_server_subject_type_authorization_anonymous_user_policy_enum",
     "ResourceServerSubjectTypeAuthorizationClient": ".resource_server_subject_type_authorization_client",
     "ResourceServerSubjectTypeAuthorizationClientPolicyEnum": ".resource_server_subject_type_authorization_client_policy_enum",
     "ResourceServerSubjectTypeAuthorizationUser": ".resource_server_subject_type_authorization_user",
@@ -9752,11 +10262,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ResourceServerTokenEncryptionAlgorithmEnum": ".resource_server_token_encryption_algorithm_enum",
     "ResourceServerTokenEncryptionFormatEnum": ".resource_server_token_encryption_format_enum",
     "ResourceServerTokenEncryptionKey": ".resource_server_token_encryption_key",
+    "ResourceServerTypeEnum": ".resource_server_type_enum",
     "ResourceServerVerificationKeyPemCertificate": ".resource_server_verification_key_pem_certificate",
     "RevokedSigningKeysResponseContent": ".revoked_signing_keys_response_content",
     "Role": ".role",
     "RoleGroup": ".role_group",
     "RoleMember": ".role_member",
+    "RoleOwnerId": ".role_owner_id",
+    "RoleOwnerIdFilter": ".role_owner_id_filter",
     "RoleTypeEnum": ".role_type_enum",
     "RoleUser": ".role_user",
     "RollbackActionModuleResponseContent": ".rollback_action_module_response_content",
@@ -9771,7 +10284,25 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ScimMappingItem": ".scim_mapping_item",
     "ScimTokenItem": ".scim_token_item",
     "ScreenGroupNameEnum": ".screen_group_name_enum",
+    "SearchClientGrantsResponseContent": ".search_client_grants_response_content",
+    "SearchClientsResponseContent": ".search_clients_response_content",
     "SearchEngineVersionsEnum": ".search_engine_versions_enum",
+    "SearchOrganization": ".search_organization",
+    "SearchOrganizationsPaginatedResponseContent": ".search_organizations_paginated_response_content",
+    "SearchParserEnum": ".search_parser_enum",
+    "SearchResourceServersResponseContent": ".search_resource_servers_response_content",
+    "Segment": ".segment",
+    "SegmentContainsExpression": ".segment_contains_expression",
+    "SegmentEndsWithExpression": ".segment_ends_with_expression",
+    "SegmentExistsExpression": ".segment_exists_expression",
+    "SegmentMatchConditions": ".segment_match_conditions",
+    "SegmentMatchExpression": ".segment_match_expression",
+    "SegmentNotMatchConditions": ".segment_not_match_conditions",
+    "SegmentRule": ".segment_rule",
+    "SegmentStartsWithExpression": ".segment_starts_with_expression",
+    "SegmentStatusEnum": ".segment_status_enum",
+    "SegmentTypeEnum": ".segment_type_enum",
+    "SegmentTypeFilterEnum": ".segment_type_filter_enum",
     "SelfServiceProfile": ".self_service_profile",
     "SelfServiceProfileAllowedStrategyEnum": ".self_service_profile_allowed_strategy_enum",
     "SelfServiceProfileBranding": ".self_service_profile_branding",
@@ -9791,6 +10322,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SelfServiceProfileSsoTicketIdpInitiatedOptions": ".self_service_profile_sso_ticket_idp_initiated_options",
     "SelfServiceProfileSsoTicketProvisioningConfig": ".self_service_profile_sso_ticket_provisioning_config",
     "SelfServiceProfileSsoTicketProvisioningScopeEnum": ".self_service_profile_sso_ticket_provisioning_scope_enum",
+    "SelfServiceProfileSsoTicketUniversalLogoutConfig": ".self_service_profile_sso_ticket_universal_logout_config",
     "SelfServiceProfileUserAttribute": ".self_service_profile_user_attribute",
     "SelfServiceProfileUserAttributes": ".self_service_profile_user_attributes",
     "SessionActorClaimValue": ".session_actor_claim_value",
@@ -9808,6 +10340,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SessionMetadata": ".session_metadata",
     "SessionResponseContent": ".session_response_content",
     "SetCustomSigningKeysResponseContent": ".set_custom_signing_keys_response_content",
+    "SetEmailFactorSettingsResponseContent": ".set_email_factor_settings_response_content",
     "SetEmailTemplateResponseContent": ".set_email_template_response_content",
     "SetGuardianFactorDuoSettingsResponseContent": ".set_guardian_factor_duo_settings_response_content",
     "SetGuardianFactorPhoneMessageTypesResponseContent": ".set_guardian_factor_phone_message_types_response_content",
@@ -9825,8 +10358,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SetGuardianFactorsProviderSmsTwilioResponseContent": ".set_guardian_factors_provider_sms_twilio_response_content",
     "SetGuardianPoliciesRequestContent": ".set_guardian_policies_request_content",
     "SetGuardianPoliciesResponseContent": ".set_guardian_policies_response_content",
+    "SetGuardianSettingsResponseContent": ".set_guardian_settings_response_content",
     "SetNetworkAclsResponseContent": ".set_network_acls_response_content",
     "SetPartialsRequestContent": ".set_partials_request_content",
+    "SetPhoneFactorSettingsResponseContent": ".set_phone_factor_settings_response_content",
     "SetRulesConfigResponseContent": ".set_rules_config_response_content",
     "SetSelfServiceProfileCustomTextRequestContent": ".set_self_service_profile_custom_text_request_content",
     "SetSelfServiceProfileCustomTextResponseContent": ".set_self_service_profile_custom_text_response_content",
@@ -9834,6 +10369,20 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SetUserAuthenticationMethods": ".set_user_authentication_methods",
     "SetUserAuthenticationMethodsRequestContent": ".set_user_authentication_methods_request_content",
     "SetsCustomTextsByLanguageRequestContent": ".sets_custom_texts_by_language_request_content",
+    "Sidebar": ".sidebar",
+    "SidebarComponent": ".sidebar_component",
+    "SidebarComponentAuth0ExternalLink": ".sidebar_component_auth_0_external_link",
+    "SidebarComponentAuth0ExternalLinkConfig": ".sidebar_component_auth_0_external_link_config",
+    "SidebarComponentAuth0ExternalLinkV2": ".sidebar_component_auth_0_external_link_v_2",
+    "SidebarComponentAuth0ExternalLinkV2Config": ".sidebar_component_auth_0_external_link_v_2_config",
+    "SidebarComponentAuth0InternalLink": ".sidebar_component_auth_0_internal_link",
+    "SidebarComponentAuth0InternalLinkConfig": ".sidebar_component_auth_0_internal_link_config",
+    "SidebarComponentAuth0InternalLinkV2": ".sidebar_component_auth_0_internal_link_v_2",
+    "SidebarComponentAuth0InternalLinkV2Config": ".sidebar_component_auth_0_internal_link_v_2_config",
+    "SidebarComponent_SidebarComponentAuth0ExternalLink": ".sidebar_component",
+    "SidebarComponent_SidebarComponentAuth0ExternalLinkV2": ".sidebar_component",
+    "SidebarComponent_SidebarComponentAuth0InternalLink": ".sidebar_component",
+    "SidebarComponent_SidebarComponentAuth0InternalLinkV2": ".sidebar_component",
     "SigningAlgorithmEnum": ".signing_algorithm_enum",
     "SigningKeys": ".signing_keys",
     "SigningKeysDate": ".signing_keys_date",
@@ -9852,6 +10401,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SynchronizeGroupsEnum": ".synchronize_groups_enum",
     "SynchronizedGroupPayload": ".synchronized_group_payload",
     "SynchronizedGroupSelectionId": ".synchronized_group_selection_id",
+    "SystemRoleOwnerId": ".system_role_owner_id",
     "TenantOidcLogoutSettings": ".tenant_oidc_logout_settings",
     "TenantSettingsCountryCodes": ".tenant_settings_country_codes",
     "TenantSettingsCountryCodesMode": ".tenant_settings_country_codes_mode",
@@ -9868,6 +10418,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TenantSettingsPasswordPage": ".tenant_settings_password_page",
     "TenantSettingsResourceParameterProfile": ".tenant_settings_resource_parameter_profile",
     "TenantSettingsSessions": ".tenant_settings_sessions",
+    "TenantSettingsSessionsAnonymous": ".tenant_settings_sessions_anonymous",
     "TenantSettingsSupportedLocalesEnum": ".tenant_settings_supported_locales_enum",
     "TestActionPayload": ".test_action_payload",
     "TestActionResponseContent": ".test_action_response_content",
@@ -9896,6 +10447,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateActionModuleResponseContent": ".update_action_module_response_content",
     "UpdateActionResponseContent": ".update_action_response_content",
     "UpdateAculResponseContent": ".update_acul_response_content",
+    "UpdateAnonymousSessions": ".update_anonymous_sessions",
     "UpdateAttackProtectionCaptchaResponseContent": ".update_attack_protection_captcha_response_content",
     "UpdateBotDetectionSettingsResponseContent": ".update_bot_detection_settings_response_content",
     "UpdateBrandingColors": ".update_branding_colors",
@@ -9978,6 +10530,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateEnabledClientConnectionsRequestContent": ".update_enabled_client_connections_request_content",
     "UpdateEnabledClientConnectionsRequestContentItem": ".update_enabled_client_connections_request_content_item",
     "UpdateEventStreamResponseContent": ".update_event_stream_response_content",
+    "UpdateExperimentResponseContent": ".update_experiment_response_content",
+    "UpdateFeatureFlagParameters": ".update_feature_flag_parameters",
+    "UpdateFeatureFlagResponseContent": ".update_feature_flag_response_content",
     "UpdateFlowResponseContent": ".update_flow_response_content",
     "UpdateFlowsVaultConnectionResponseContent": ".update_flows_vault_connection_response_content",
     "UpdateFlowsVaultConnectionSetup": ".update_flows_vault_connection_setup",
@@ -10006,6 +10561,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateRoleResponseContent": ".update_role_response_content",
     "UpdateRuleResponseContent": ".update_rule_response_content",
     "UpdateScimConfigurationResponseContent": ".update_scim_configuration_response_content",
+    "UpdateSegmentResponseContent": ".update_segment_response_content",
     "UpdateSelfServiceProfileResponseContent": ".update_self_service_profile_response_content",
     "UpdateSessionResponseContent": ".update_session_response_content",
     "UpdateSettingsResponseContent": ".update_settings_response_content",
@@ -10017,6 +10573,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateUserAttributeProfileResponseContent": ".update_user_attribute_profile_response_content",
     "UpdateUserAuthenticationMethodResponseContent": ".update_user_authentication_method_response_content",
     "UpdateUserResponseContent": ".update_user_response_content",
+    "UpdateVariationOverridesMap": ".update_variation_overrides_map",
+    "UpdateVariationResponseContent": ".update_variation_response_content",
     "UpdateVerifiableCredentialTemplateResponseContent": ".update_verifiable_credential_template_response_content",
     "UserAppMetadataSchema": ".user_app_metadata_schema",
     "UserAttributeProfile": ".user_attribute_profile",
@@ -10067,10 +10625,20 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UsernameAttributeIdentifier": ".username_attribute_identifier",
     "UsernameValidation": ".username_validation",
     "UsersEnrollment": ".users_enrollment",
+    "ValidateExperimentResponseContent": ".validate_experiment_response_content",
+    "Variation": ".variation",
+    "VariationOverridesMap": ".variation_overrides_map",
     "VerifiableCredentialTemplateResponse": ".verifiable_credential_template_response",
     "VerificationMethodEnum": ".verification_method_enum",
     "VerifyCustomDomainResponseContent": ".verify_custom_domain_response_content",
     "VerifyEmailTicketResponseContent": ".verify_email_ticket_response_content",
+    "Webtask": ".webtask",
+    "WebtaskContainer": ".webtask_container",
+    "WebtaskName": ".webtask_name",
+    "WebtaskResponseMeta": ".webtask_response_meta",
+    "WebtaskResponseSecrets": ".webtask_response_secrets",
+    "WebtaskToken": ".webtask_token",
+    "WebtaskUrl": ".webtask_url",
     "X509CertificateCredential": ".x_509_certificate_credential",
     "X509CertificateCredentialTypeEnum": ".x_509_certificate_credential_type_enum",
     "XssProtectionConfig": ".xss_protection_config",
@@ -10153,9 +10721,14 @@ __all__ = [
     "AculOrganizationMetadata",
     "AculRenderingModeEnum",
     "AddOrganizationConnectionResponseContent",
+    "AdvanceRampResponseContent",
     "AgentMetadata",
     "AgentResponseContent",
+    "AllocationItem",
+    "AllocationRequestItem",
+    "AllocationStrategyEnum",
     "AnomalyIpFormat",
+    "AnonymousSessions",
     "AppMetadata",
     "AssessorsTypeEnum",
     "AssociateOrganizationClientGrantResponseContent",
@@ -10174,6 +10747,7 @@ __all__ = [
     "AttackProtectionUpdateCaptchaHcaptcha",
     "AttackProtectionUpdateCaptchaRecaptchaEnterprise",
     "AttackProtectionUpdateCaptchaRecaptchaV2",
+    "AuthenticationFlowEnum",
     "AuthenticationMethodTypeEnum",
     "AuthenticationTypeEnum",
     "B2BIntegrationConfiguration",
@@ -10226,6 +10800,7 @@ __all__ = [
     "BreachedPasswordDetectionPreUserRegistrationStage",
     "BreachedPasswordDetectionShieldsEnum",
     "BreachedPasswordDetectionStage",
+    "BruteForceProtectionFormSubmissionModeEnum",
     "BruteForceProtectionModeEnum",
     "BruteForceProtectionShieldsEnum",
     "BulkUpdateAculResponseContent",
@@ -10233,6 +10808,7 @@ __all__ = [
     "CertificateSubjectDnCredentialTypeEnum",
     "ChangePasswordTicketIdentity",
     "ChangePasswordTicketResponseContent",
+    "CimdExternalMetadataCreatedByEnum",
     "CimdMappedClientAuthenticationMethods",
     "CimdMappedClientAuthenticationMethodsPrivateKeyJwt",
     "CimdMappedClientFields",
@@ -10272,6 +10848,7 @@ __all__ = [
     "ClientAddonZendesk",
     "ClientAddonZoom",
     "ClientAddons",
+    "ClientAnonymousSessionTransferNetworkBindingEnum",
     "ClientAppTypeEnum",
     "ClientAsyncApprovalNotificationsChannelsApiPatchConfiguration",
     "ClientAsyncApprovalNotificationsChannelsApiPostConfiguration",
@@ -10295,12 +10872,14 @@ __all__ = [
     "ClientDefaultOrganizationFlowsEnum",
     "ClientEncryptionKey",
     "ClientExternalMetadataCreatedByEnum",
+    "ClientExternalMetadataStatusEnum",
     "ClientExternalMetadataTypeEnum",
     "ClientGrantAllowAnyOrganizationEnum",
     "ClientGrantDefaultForEnum",
     "ClientGrantOrganizationNullableUsageEnum",
     "ClientGrantOrganizationUsageEnum",
     "ClientGrantResponseContent",
+    "ClientGrantSortFieldEnum",
     "ClientGrantSubjectTypeEnum",
     "ClientJwtConfiguration",
     "ClientJwtConfigurationScopes",
@@ -10321,14 +10900,41 @@ __all__ = [
     "ClientOidcBackchannelLogoutInitiatorsModeEnum",
     "ClientOidcBackchannelLogoutSessionMetadata",
     "ClientOidcBackchannelLogoutSettings",
+    "ClientOidcSupport",
+    "ClientOidcSupportAllowedScopesEnum",
+    "ClientOidcSupportPatch",
+    "ClientOidcSupportPost",
     "ClientOrganizationDiscoveryEnum",
     "ClientOrganizationRequireBehaviorEnum",
     "ClientOrganizationRequireBehaviorPatchEnum",
     "ClientOrganizationUsageEnum",
     "ClientOrganizationUsagePatchEnum",
+    "ClientProfile",
+    "ClientProfileApplyPolicy",
+    "ClientProfileApplyPolicyExternalMetadataCreatedByEnum",
+    "ClientProfileApplyPolicyExternalMetadataTypeEnum",
+    "ClientProfileClientConfiguration",
+    "ClientProfileClientConfigurationOidcSupport",
+    "ClientProfileClientConfigurationOidcSupportAllowedScopesEnum",
+    "ClientProfileClientConfigurationOidcSupportDefaultValue",
+    "ClientProfileClientConfigurationOrganizationDiscoveryMethodEnum",
+    "ClientProfileClientConfigurationOrganizationDiscoveryMethods",
+    "ClientProfileClientConfigurationOrganizationRequireBehavior",
+    "ClientProfileClientConfigurationOrganizationRequireBehaviorEnum",
+    "ClientProfileClientConfigurationOrganizationUsage",
+    "ClientProfileClientConfigurationOrganizationUsageEnum",
+    "ClientProfileClientConfigurationRefreshToken",
+    "ClientProfileClientConfigurationRequireProofOfPossession",
+    "ClientProfileDescription",
+    "ClientProfileId",
+    "ClientProfileName",
+    "ClientProfileRefreshTokenIdleTokenLifetime",
+    "ClientProfileRefreshTokenLeeway",
+    "ClientProfileRefreshTokenTokenLifetime",
     "ClientRedirectionPolicyEnum",
     "ClientRefreshTokenConfiguration",
     "ClientRefreshTokenPolicy",
+    "ClientSearchResponse",
     "ClientSessionTransferAllowedAuthenticationMethodsEnum",
     "ClientSessionTransferConfiguration",
     "ClientSessionTransferDelegationConfiguration",
@@ -10338,6 +10944,7 @@ __all__ = [
     "ClientSignedRequestObjectWithPublicKey",
     "ClientSigningKey",
     "ClientSigningKeys",
+    "ClientSortFieldEnum",
     "ClientThirdPartySecurityModeEnum",
     "ClientTokenEndpointAuthMethodEnum",
     "ClientTokenEndpointAuthMethodOrNullEnum",
@@ -10402,6 +11009,7 @@ __all__ = [
     "ConnectionClientIdOidc",
     "ConnectionClientIdPaypal",
     "ConnectionClientIdSalesforce",
+    "ConnectionClientIdSamlxaaRequestingApp",
     "ConnectionClientIdWindowsLive",
     "ConnectionClientProtocolSaml",
     "ConnectionClientSecret",
@@ -10419,6 +11027,7 @@ __all__ = [
     "ConnectionClientSecretOidc",
     "ConnectionClientSecretPaypal",
     "ConnectionClientSecretSalesforce",
+    "ConnectionClientSecretSamlxaaRequestingApp",
     "ConnectionClientSecretWindowsLive",
     "ConnectionCommon",
     "ConnectionCommunityBaseUrlSalesforce",
@@ -10434,7 +11043,6 @@ __all__ = [
     "ConnectionDebugSaml",
     "ConnectionDecryptionKeySaml",
     "ConnectionDecryptionKeySamlCert",
-    "ConnectionDeletionBehaviorEnum",
     "ConnectionDestinationUrlSaml",
     "ConnectionDigestAlgorithmEnumSaml",
     "ConnectionDigestAlgorithmSaml",
@@ -10612,6 +11220,8 @@ __all__ = [
     "ConnectionOptionsWordpress",
     "ConnectionOptionsYahoo",
     "ConnectionOptionsYandex",
+    "ConnectionOtpChannelSettings",
+    "ConnectionOtpSettings",
     "ConnectionPasskeyAuthenticationMethod",
     "ConnectionPasskeyChallengeUiEnum",
     "ConnectionPasskeyOptions",
@@ -10644,6 +11254,8 @@ __all__ = [
     "ConnectionProfileOrganizationAssignMembershipOnLoginEnum",
     "ConnectionProfileOrganizationShowAsButtonEnum",
     "ConnectionProfileProvisioning",
+    "ConnectionProfileProvisioningGoogleWorkspace",
+    "ConnectionProfileProvisioningGoogleWorkspaceSyncUsers",
     "ConnectionProfileProvisioningScim",
     "ConnectionProfileProvisioningScimTokenDefaultExpiry",
     "ConnectionProfileProvisioningScimTokenMaxAllowedExpiry",
@@ -10845,6 +11457,9 @@ __all__ = [
     "ConnectionThumbprints",
     "ConnectionThumbprintsAd",
     "ConnectionThumbprintsSaml",
+    "ConnectionThumbprintsSha384",
+    "ConnectionThumbprintsSha384Ad",
+    "ConnectionThumbprintsSha384Saml",
     "ConnectionTokenEndpoint",
     "ConnectionTokenEndpointAuthMethodEnum",
     "ConnectionTokenEndpointAuthMethodsSupported",
@@ -10887,10 +11502,12 @@ __all__ = [
     "ConnectionsDiscoveryUrl",
     "ConnectionsMetadata",
     "ConnectionsOidcMetadata",
+    "ConsentSigningKey",
     "ContentSecurityPolicyConfig",
     "CreateActionModuleResponseContent",
     "CreateActionModuleVersionResponseContent",
     "CreateActionResponseContent",
+    "CreateAnonymousSessions",
     "CreateBrandingPhoneProviderResponseContent",
     "CreateBrandingThemeResponseContent",
     "CreateClientAuthenticationMethodSelfSignedTlsClientAuth",
@@ -11026,8 +11643,11 @@ __all__ = [
     "CreateEventStreamResponseContent",
     "CreateEventStreamTestEventResponseContent",
     "CreateEventStreamWebHookRequestContent",
+    "CreateExperimentResponseContent",
     "CreateExportUsersFields",
     "CreateExportUsersResponseContent",
+    "CreateFeatureFlagParameters",
+    "CreateFeatureFlagResponseContent",
     "CreateFlowResponseContent",
     "CreateFlowsVaultConnectionActivecampaign",
     "CreateFlowsVaultConnectionActivecampaignApiKey",
@@ -11136,6 +11756,7 @@ __all__ = [
     "CreateScimConfigurationRequestContent",
     "CreateScimConfigurationResponseContent",
     "CreateScimTokenResponseContent",
+    "CreateSegmentResponseContent",
     "CreateSelfServiceProfileResponseContent",
     "CreateSelfServiceProfileSsoTicketResponseContent",
     "CreateTokenExchangeProfileResponseContent",
@@ -11143,6 +11764,7 @@ __all__ = [
     "CreateUserAttributeProfileResponseContent",
     "CreateUserAuthenticationMethodResponseContent",
     "CreateUserResponseContent",
+    "CreateVariationResponseContent",
     "CreateVerifiableCredentialTemplateResponseContent",
     "CreateVerificationEmailResponseContent",
     "CreatedAuthenticationMethodTypeEnum",
@@ -11182,6 +11804,7 @@ __all__ = [
     "CustomSigningKeyTypeEnum",
     "CustomSigningKeyUseEnum",
     "DailyStats",
+    "DefaultConfigEnum",
     "DefaultMethodEmailIdentifierEnum",
     "DefaultMethodPhoneNumberIdentifierEnum",
     "DefaultTokenQuota",
@@ -11969,6 +12592,10 @@ __all__ = [
     "EventStreamCloudEventContextRequest",
     "EventStreamCloudEventContextRequestGeo",
     "EventStreamCloudEventContextTenant",
+    "EventStreamCloudEventContextTransaction",
+    "EventStreamCloudEventContextTransactionProtocolEnum",
+    "EventStreamCloudEventContextTransactionResponseModeEnum",
+    "EventStreamCloudEventContextTransactionResponseTypeItemEnum",
     "EventStreamCloudEventData",
     "EventStreamCloudEventErrorCodeEnum",
     "EventStreamCloudEventErrorDetail",
@@ -12153,6 +12780,11 @@ __all__ = [
     "EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel1Enum",
     "EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel2Enum",
     "EventStreamCloudEventOrgConnectionAddedObjectOrganizationAccessLevel3Enum",
+    "EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel",
+    "EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel0Enum",
+    "EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel1Enum",
+    "EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel2Enum",
+    "EventStreamCloudEventOrgConnectionAddedObjectOrganizationMemberAccessLevel3Enum",
     "EventStreamCloudEventOrgConnectionAddedPreviousObject",
     "EventStreamCloudEventOrgConnectionAddedPreviousObjectConnection",
     "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganization",
@@ -12161,6 +12793,11 @@ __all__ = [
     "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel1Enum",
     "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel2Enum",
     "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationAccessLevel3Enum",
+    "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel",
+    "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel0Enum",
+    "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel1Enum",
+    "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel2Enum",
+    "EventStreamCloudEventOrgConnectionAddedPreviousObjectOrganizationMemberAccessLevel3Enum",
     "EventStreamCloudEventOrgConnectionAddedTypeEnum",
     "EventStreamCloudEventOrgConnectionRemoved",
     "EventStreamCloudEventOrgConnectionRemovedCloudEvent",
@@ -12185,6 +12822,11 @@ __all__ = [
     "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel1Enum",
     "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel2Enum",
     "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationAccessLevel3Enum",
+    "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel",
+    "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel0Enum",
+    "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel1Enum",
+    "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel2Enum",
+    "EventStreamCloudEventOrgConnectionUpdatedObjectOrganizationMemberAccessLevel3Enum",
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObject",
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectConnection",
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganization",
@@ -12193,6 +12835,11 @@ __all__ = [
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel1Enum",
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel2Enum",
     "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationAccessLevel3Enum",
+    "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel",
+    "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel0Enum",
+    "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel1Enum",
+    "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel2Enum",
+    "EventStreamCloudEventOrgConnectionUpdatedPreviousObjectOrganizationMemberAccessLevel3Enum",
     "EventStreamCloudEventOrgConnectionUpdatedTypeEnum",
     "EventStreamCloudEventOrgCreated",
     "EventStreamCloudEventOrgCreatedCloudEvent",
@@ -12573,9 +13220,19 @@ __all__ = [
     "EventStreamWebhookDestination",
     "EventStreamWebhookDestinationTypeEnum",
     "EventStreamWebhookResponseContent",
+    "ExperimentListItem",
+    "ExperimentStatusEnum",
+    "ExperimentTransitionStatusEnum",
+    "ExperimentValidationError",
     "ExpressConfiguration",
     "ExpressConfigurationOrNull",
     "ExtensibilityEmailProviderCredentials",
+    "FeatureFlag",
+    "FeatureFlagConfigParam",
+    "FeatureFlagConfigParamTypeEnum",
+    "FeatureFlagConfigParams",
+    "FeatureFlagStatusEnum",
+    "FeatureFlagTypeEnum",
     "FedCmLogin",
     "FedCmLoginGoogle",
     "FedCmLoginGooglePatch",
@@ -13172,11 +13829,14 @@ __all__ = [
     "GetDefaultDomainResponseContent",
     "GetDirectoryProvisioningDefaultMappingResponseContent",
     "GetDirectoryProvisioningResponseContent",
+    "GetEmailFactorSettingsResponseContent",
     "GetEmailProviderResponseContent",
     "GetEmailTemplateResponseContent",
     "GetEncryptionKeyResponseContent",
     "GetEventStreamDeliveryHistoryResponseContent",
     "GetEventStreamResponseContent",
+    "GetExperimentResponseContent",
+    "GetFeatureFlagResponseContent",
     "GetFlowExecutionRequestParametersHydrateEnum",
     "GetFlowExecutionResponseContent",
     "GetFlowRequestParametersHydrateEnum",
@@ -13197,6 +13857,7 @@ __all__ = [
     "GetGuardianFactorsProviderSmsResponseContent",
     "GetGuardianFactorsProviderSmsTwilioResponseContent",
     "GetGuardianFactorsProviderSnsResponseContent",
+    "GetGuardianSettingsResponseContent",
     "GetHookResponseContent",
     "GetHookSecretResponseContent",
     "GetJobErrorResponseContent",
@@ -13217,6 +13878,7 @@ __all__ = [
     "GetOrganizationInvitationResponseContent",
     "GetOrganizationResponseContent",
     "GetPartialsResponseContent",
+    "GetPhoneFactorSettingsResponseContent",
     "GetPhoneProviderProtectionResponseContent",
     "GetPhoneTemplateResponseContent",
     "GetRateLimitPolicyResponseContent",
@@ -13230,6 +13892,7 @@ __all__ = [
     "GetScimConfigurationDefaultMappingResponseContent",
     "GetScimConfigurationResponseContent",
     "GetScimTokensResponseContent",
+    "GetSegmentResponseContent",
     "GetSelfServiceProfileResponseContent",
     "GetSessionResponseContent",
     "GetSettingsResponseContent",
@@ -13245,7 +13908,12 @@ __all__ = [
     "GetUserAuthenticationMethodResponseContent",
     "GetUserGroupsPaginatedResponseContent",
     "GetUserResponseContent",
+    "GetVariationResponseContent",
     "GetVerifiableCredentialTemplateResponseContent",
+    "GetWebtaskResponseContent",
+    "GoogleAccountLinkingConfiguration",
+    "GoogleAccountLinkingConfigurationCreate",
+    "GoogleAccountLinkingConfigurationOrNull",
     "Group",
     "GroupMember",
     "GroupMemberTypeEnum",
@@ -13268,6 +13936,7 @@ __all__ = [
     "IdentityProviderEnum",
     "IdentityProviderOnlyAuth0Enum",
     "ImportEncryptionKeyResponseContent",
+    "IncludeUserProfileSizeHeaderEnum",
     "Integration",
     "IntegrationFeatureTypeEnum",
     "IntegrationRelease",
@@ -13275,6 +13944,8 @@ __all__ = [
     "IntegrationRequiredParamOption",
     "IntegrationRequiredParamTypeEnum",
     "IntegrationSemVer",
+    "InternalServerErrorBody",
+    "InternalServerErrorBodyError",
     "JobFileFormatEnum",
     "LinkedClientConfiguration",
     "ListActionBindingsPaginatedResponseContent",
@@ -13288,6 +13959,7 @@ __all__ = [
     "ListClientConnectionsResponseContent",
     "ListClientGrantOrganizationsPaginatedResponseContent",
     "ListClientGrantPaginatedResponseContent",
+    "ListClientProfilesPaginatedResponseContent",
     "ListClientsOffsetPaginatedResponseContent",
     "ListConnectionProfileTemplateResponseContent",
     "ListConnectionProfilesPaginatedResponseContent",
@@ -13298,6 +13970,8 @@ __all__ = [
     "ListEncryptionKeyOffsetPaginatedResponseContent",
     "ListEventStreamDeliveriesResponseContent",
     "ListEventStreamsResponseContent",
+    "ListExperimentsResponseContent",
+    "ListFeatureFlagsResponseContent",
     "ListFlowExecutionsPaginatedResponseContent",
     "ListFlowsOffsetPaginatedResponseContent",
     "ListFlowsRequestParametersHydrateEnum",
@@ -13323,9 +13997,9 @@ __all__ = [
     "ListOrganizationMembersPaginatedResponseContent",
     "ListOrganizationRoleGroupsResponseContent",
     "ListOrganizationRoleMembersResponseContent",
-    "ListOrganizationTemplatesPaginatedResponseContent",
     "ListOrganizationsPaginatedResponseContent",
     "ListPhoneTemplatesResponseContent",
+    "ListPortalsResponseContent",
     "ListRateLimitPoliciesPaginatedResponseContent",
     "ListRefreshTokensPaginatedResponseContent",
     "ListResourceServerOffsetPaginatedResponseContent",
@@ -13335,10 +14009,10 @@ __all__ = [
     "ListRolesOffsetPaginatedResponseContent",
     "ListRulesOffsetPaginatedResponseContent",
     "ListScimConfigurationsResponseContent",
+    "ListSegmentsResponseContent",
     "ListSelfServiceProfileCustomTextResponseContent",
     "ListSelfServiceProfilesPaginatedResponseContent",
     "ListSynchronizedGroupsResponseContent",
-    "ListTemplateOrganizationsPaginatedResponseContent",
     "ListTokenExchangeProfileResponseContent",
     "ListUserAttributeProfileTemplateResponseContent",
     "ListUserAttributeProfilesPaginatedResponseContent",
@@ -13346,6 +14020,7 @@ __all__ = [
     "ListUserBlocksByIdentifierResponseContent",
     "ListUserBlocksResponseContent",
     "ListUserConnectedAccountsResponseContent",
+    "ListUserConsentSigningKeysResponseContent",
     "ListUserEffectivePermissionRoleSourcesResponseContent",
     "ListUserEffectivePermissionsResponseContent",
     "ListUserEffectiveRolesResponseContent",
@@ -13356,6 +14031,7 @@ __all__ = [
     "ListUserRolesOffsetPaginatedResponseContent",
     "ListUserSessionsPaginatedResponseContent",
     "ListUsersOffsetPaginatedResponseContent",
+    "ListVariationsResponseContent",
     "ListVerifiableCredentialTemplatesPaginatedResponseContent",
     "Log",
     "LogDate",
@@ -13453,7 +14129,6 @@ __all__ = [
     "OrganizationClientMetadataOrganizationUsageEnum",
     "OrganizationConnection",
     "OrganizationConnectionInformation",
-    "OrganizationDeletionBehaviorEnum",
     "OrganizationDiscoveryDomain",
     "OrganizationDiscoveryDomainStatus",
     "OrganizationEnabledConnection",
@@ -13461,24 +14136,69 @@ __all__ = [
     "OrganizationInvitationInvitee",
     "OrganizationInvitationInviter",
     "OrganizationMember",
+    "OrganizationMemberAccessLevelEnum",
+    "OrganizationMemberAccessLevelEnumWithNull",
     "OrganizationMemberEffectiveRole",
     "OrganizationMemberEffectiveRoleSource",
     "OrganizationMemberRole",
     "OrganizationMetadata",
-    "OrganizationTemplate",
-    "OrganizationTemplateAllowedStrategyEnum",
-    "OrganizationTemplateAssignedOrganization",
-    "OrganizationTemplateRoleVisibilityEnum",
-    "OrganizationTemplateRoleVisibilityOverride",
-    "OrganizationTemplateRoleVisibilityPolicy",
-    "OrganizationTemplateUseForOrganizationDiscovery",
+    "OrganizationSortFieldEnum",
     "OrganizationThirdPartyClientAccessEnum",
     "OrganizationUsageEnum",
+    "PageComponent",
+    "PageComponentAuth0Form",
+    "PageComponentAuth0FormConfig",
+    "PageComponentAuth0MediaImage",
+    "PageComponentAuth0MediaImageConfig",
+    "PageComponentAuth0MyAccountMfaManagement",
+    "PageComponentAuth0MyAccountMfaManagementConfig",
+    "PageComponentAuth0MyAccountPasskeyManagement",
+    "PageComponentAuth0MyAccountPasskeyManagementConfig",
+    "PageComponentAuth0MyOrganizationDetailsEdit",
+    "PageComponentAuth0MyOrganizationDetailsEditConfig",
+    "PageComponentAuth0MyOrganizationDomainTable",
+    "PageComponentAuth0MyOrganizationDomainTableConfig",
+    "PageComponentAuth0MyOrganizationMemberManagement",
+    "PageComponentAuth0MyOrganizationMemberManagementConfig",
+    "PageComponentAuth0StructureSection",
+    "PageComponentAuth0StructureSectionConfig",
+    "PageComponentAuth0StructureSectionVariantEnum",
+    "PageComponentAuth0StructureSeparator",
+    "PageComponentAuth0StructureSeparatorConfig",
+    "PageComponentAuth0StructureSeparatorVariantEnum",
+    "PageComponentAuth0TypographyHeading",
+    "PageComponentAuth0TypographyHeadingConfig",
+    "PageComponentAuth0TypographyRichText",
+    "PageComponentAuth0TypographyRichTextConfig",
+    "PageComponentNoChildren",
+    "PageComponentNoChildren_PageComponentAuth0Form",
+    "PageComponentNoChildren_PageComponentAuth0MediaImage",
+    "PageComponentNoChildren_PageComponentAuth0MyAccountMfaManagement",
+    "PageComponentNoChildren_PageComponentAuth0MyAccountPasskeyManagement",
+    "PageComponentNoChildren_PageComponentAuth0MyOrganizationDetailsEdit",
+    "PageComponentNoChildren_PageComponentAuth0MyOrganizationDomainTable",
+    "PageComponentNoChildren_PageComponentAuth0MyOrganizationMemberManagement",
+    "PageComponentNoChildren_PageComponentAuth0StructureSeparator",
+    "PageComponentNoChildren_PageComponentAuth0TypographyHeading",
+    "PageComponentNoChildren_PageComponentAuth0TypographyRichText",
+    "PageComponent_PageComponentAuth0Form",
+    "PageComponent_PageComponentAuth0MediaImage",
+    "PageComponent_PageComponentAuth0MyAccountMfaManagement",
+    "PageComponent_PageComponentAuth0MyAccountPasskeyManagement",
+    "PageComponent_PageComponentAuth0MyOrganizationDetailsEdit",
+    "PageComponent_PageComponentAuth0MyOrganizationDomainTable",
+    "PageComponent_PageComponentAuth0MyOrganizationMemberManagement",
+    "PageComponent_PageComponentAuth0StructureSection",
+    "PageComponent_PageComponentAuth0StructureSeparator",
+    "PageComponent_PageComponentAuth0TypographyHeading",
+    "PageComponent_PageComponentAuth0TypographyRichText",
+    "PageSlug",
     "PartialGroupsEnum",
     "PartialPhoneTemplateContent",
     "PasswordCharacterTypeEnum",
     "PasswordCharacterTypeRulePolicyEnum",
     "PasswordDefaultDictionariesEnum",
+    "PasswordDictionaryMatchTypeEnum",
     "PasswordIdenticalCharactersPolicyEnum",
     "PasswordMaxLengthExceededPolicyEnum",
     "PasswordSequentialCharactersPolicyEnum",
@@ -13507,6 +14227,24 @@ __all__ = [
     "PhoneTemplateBody",
     "PhoneTemplateContent",
     "PhoneTemplateNotificationTypeEnum",
+    "Portal",
+    "PortalClientSecretPost",
+    "PortalClientSecretPostRequest",
+    "PortalClientSecretPostRequestTokenEndpointAuthMethod",
+    "PortalClientSecretPostTokenEndpointAuthMethod",
+    "PortalCustomCode",
+    "PortalCustomCodeNullable",
+    "PortalDateTime",
+    "PortalId",
+    "PortalName",
+    "PortalNavigation",
+    "PortalNavigationNullable",
+    "PortalPage",
+    "PortalPagesByType",
+    "PortalPagesByTypeNullable",
+    "PortalSlug",
+    "PortalSummary",
+    "Position",
     "PostClientCredentialResponseContent",
     "PostConnectionKeysAlgEnum",
     "PostConnectionKeysRequestContent",
@@ -13543,13 +14281,23 @@ __all__ = [
     "ResetPhoneTemplateRequestContent",
     "ResetPhoneTemplateResponseContent",
     "ResourceServer",
+    "ResourceServerAccessToken",
+    "ResourceServerAccessTokenClaimsMapping",
+    "ResourceServerAccessTokenCustomClaimsMapping",
+    "ResourceServerAccessTokenCustomClaimsMappingRule",
+    "ResourceServerAgentSubjectClaimsResponseEnum",
+    "ResourceServerAgentSubjectClaimsSchemaEnum",
     "ResourceServerAuthorizationPolicy",
     "ResourceServerConsentPolicyEnum",
     "ResourceServerProofOfPossession",
     "ResourceServerProofOfPossessionMechanismEnum",
     "ResourceServerProofOfPossessionRequiredForEnum",
     "ResourceServerScope",
+    "ResourceServerSearchResponse",
+    "ResourceServerSortFieldEnum",
     "ResourceServerSubjectTypeAuthorization",
+    "ResourceServerSubjectTypeAuthorizationAnonymousUser",
+    "ResourceServerSubjectTypeAuthorizationAnonymousUserPolicyEnum",
     "ResourceServerSubjectTypeAuthorizationClient",
     "ResourceServerSubjectTypeAuthorizationClientPolicyEnum",
     "ResourceServerSubjectTypeAuthorizationUser",
@@ -13560,11 +14308,14 @@ __all__ = [
     "ResourceServerTokenEncryptionAlgorithmEnum",
     "ResourceServerTokenEncryptionFormatEnum",
     "ResourceServerTokenEncryptionKey",
+    "ResourceServerTypeEnum",
     "ResourceServerVerificationKeyPemCertificate",
     "RevokedSigningKeysResponseContent",
     "Role",
     "RoleGroup",
     "RoleMember",
+    "RoleOwnerId",
+    "RoleOwnerIdFilter",
     "RoleTypeEnum",
     "RoleUser",
     "RollbackActionModuleResponseContent",
@@ -13579,7 +14330,25 @@ __all__ = [
     "ScimMappingItem",
     "ScimTokenItem",
     "ScreenGroupNameEnum",
+    "SearchClientGrantsResponseContent",
+    "SearchClientsResponseContent",
     "SearchEngineVersionsEnum",
+    "SearchOrganization",
+    "SearchOrganizationsPaginatedResponseContent",
+    "SearchParserEnum",
+    "SearchResourceServersResponseContent",
+    "Segment",
+    "SegmentContainsExpression",
+    "SegmentEndsWithExpression",
+    "SegmentExistsExpression",
+    "SegmentMatchConditions",
+    "SegmentMatchExpression",
+    "SegmentNotMatchConditions",
+    "SegmentRule",
+    "SegmentStartsWithExpression",
+    "SegmentStatusEnum",
+    "SegmentTypeEnum",
+    "SegmentTypeFilterEnum",
     "SelfServiceProfile",
     "SelfServiceProfileAllowedStrategyEnum",
     "SelfServiceProfileBranding",
@@ -13599,6 +14368,7 @@ __all__ = [
     "SelfServiceProfileSsoTicketIdpInitiatedOptions",
     "SelfServiceProfileSsoTicketProvisioningConfig",
     "SelfServiceProfileSsoTicketProvisioningScopeEnum",
+    "SelfServiceProfileSsoTicketUniversalLogoutConfig",
     "SelfServiceProfileUserAttribute",
     "SelfServiceProfileUserAttributes",
     "SessionActorClaimValue",
@@ -13616,6 +14386,7 @@ __all__ = [
     "SessionMetadata",
     "SessionResponseContent",
     "SetCustomSigningKeysResponseContent",
+    "SetEmailFactorSettingsResponseContent",
     "SetEmailTemplateResponseContent",
     "SetGuardianFactorDuoSettingsResponseContent",
     "SetGuardianFactorPhoneMessageTypesResponseContent",
@@ -13633,8 +14404,10 @@ __all__ = [
     "SetGuardianFactorsProviderSmsTwilioResponseContent",
     "SetGuardianPoliciesRequestContent",
     "SetGuardianPoliciesResponseContent",
+    "SetGuardianSettingsResponseContent",
     "SetNetworkAclsResponseContent",
     "SetPartialsRequestContent",
+    "SetPhoneFactorSettingsResponseContent",
     "SetRulesConfigResponseContent",
     "SetSelfServiceProfileCustomTextRequestContent",
     "SetSelfServiceProfileCustomTextResponseContent",
@@ -13642,6 +14415,20 @@ __all__ = [
     "SetUserAuthenticationMethods",
     "SetUserAuthenticationMethodsRequestContent",
     "SetsCustomTextsByLanguageRequestContent",
+    "Sidebar",
+    "SidebarComponent",
+    "SidebarComponentAuth0ExternalLink",
+    "SidebarComponentAuth0ExternalLinkConfig",
+    "SidebarComponentAuth0ExternalLinkV2",
+    "SidebarComponentAuth0ExternalLinkV2Config",
+    "SidebarComponentAuth0InternalLink",
+    "SidebarComponentAuth0InternalLinkConfig",
+    "SidebarComponentAuth0InternalLinkV2",
+    "SidebarComponentAuth0InternalLinkV2Config",
+    "SidebarComponent_SidebarComponentAuth0ExternalLink",
+    "SidebarComponent_SidebarComponentAuth0ExternalLinkV2",
+    "SidebarComponent_SidebarComponentAuth0InternalLink",
+    "SidebarComponent_SidebarComponentAuth0InternalLinkV2",
     "SigningAlgorithmEnum",
     "SigningKeys",
     "SigningKeysDate",
@@ -13660,6 +14447,7 @@ __all__ = [
     "SynchronizeGroupsEnum",
     "SynchronizedGroupPayload",
     "SynchronizedGroupSelectionId",
+    "SystemRoleOwnerId",
     "TenantOidcLogoutSettings",
     "TenantSettingsCountryCodes",
     "TenantSettingsCountryCodesMode",
@@ -13676,6 +14464,7 @@ __all__ = [
     "TenantSettingsPasswordPage",
     "TenantSettingsResourceParameterProfile",
     "TenantSettingsSessions",
+    "TenantSettingsSessionsAnonymous",
     "TenantSettingsSupportedLocalesEnum",
     "TestActionPayload",
     "TestActionResponseContent",
@@ -13704,6 +14493,7 @@ __all__ = [
     "UpdateActionModuleResponseContent",
     "UpdateActionResponseContent",
     "UpdateAculResponseContent",
+    "UpdateAnonymousSessions",
     "UpdateAttackProtectionCaptchaResponseContent",
     "UpdateBotDetectionSettingsResponseContent",
     "UpdateBrandingColors",
@@ -13786,6 +14576,9 @@ __all__ = [
     "UpdateEnabledClientConnectionsRequestContent",
     "UpdateEnabledClientConnectionsRequestContentItem",
     "UpdateEventStreamResponseContent",
+    "UpdateExperimentResponseContent",
+    "UpdateFeatureFlagParameters",
+    "UpdateFeatureFlagResponseContent",
     "UpdateFlowResponseContent",
     "UpdateFlowsVaultConnectionResponseContent",
     "UpdateFlowsVaultConnectionSetup",
@@ -13814,6 +14607,7 @@ __all__ = [
     "UpdateRoleResponseContent",
     "UpdateRuleResponseContent",
     "UpdateScimConfigurationResponseContent",
+    "UpdateSegmentResponseContent",
     "UpdateSelfServiceProfileResponseContent",
     "UpdateSessionResponseContent",
     "UpdateSettingsResponseContent",
@@ -13825,6 +14619,8 @@ __all__ = [
     "UpdateUserAttributeProfileResponseContent",
     "UpdateUserAuthenticationMethodResponseContent",
     "UpdateUserResponseContent",
+    "UpdateVariationOverridesMap",
+    "UpdateVariationResponseContent",
     "UpdateVerifiableCredentialTemplateResponseContent",
     "UserAppMetadataSchema",
     "UserAttributeProfile",
@@ -13875,10 +14671,20 @@ __all__ = [
     "UsernameAttributeIdentifier",
     "UsernameValidation",
     "UsersEnrollment",
+    "ValidateExperimentResponseContent",
+    "Variation",
+    "VariationOverridesMap",
     "VerifiableCredentialTemplateResponse",
     "VerificationMethodEnum",
     "VerifyCustomDomainResponseContent",
     "VerifyEmailTicketResponseContent",
+    "Webtask",
+    "WebtaskContainer",
+    "WebtaskName",
+    "WebtaskResponseMeta",
+    "WebtaskResponseSecrets",
+    "WebtaskToken",
+    "WebtaskUrl",
     "X509CertificateCredential",
     "X509CertificateCredentialTypeEnum",
     "XssProtectionConfig",

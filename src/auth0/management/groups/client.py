@@ -73,7 +73,7 @@ class GroupsClient:
             Whether specified fields are to be included (true) or excluded (false).
 
         include_totals : typing.Optional[bool]
-            Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+            Return results inside an object that contains the total result count (true) or as a direct array of results (false, default). The returned total reflects at most 1,000 results.
 
         from_ : typing.Optional[str]
             Optional Id from which to start selection.
@@ -108,10 +108,10 @@ class GroupsClient:
             take=1,
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(
             connection_id=connection_id,
@@ -260,7 +260,7 @@ class AsyncGroupsClient:
             Whether specified fields are to be included (true) or excluded (false).
 
         include_totals : typing.Optional[bool]
-            Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+            Return results inside an object that contains the total result count (true) or as a direct array of results (false, default). The returned total reflects at most 1,000 results.
 
         from_ : typing.Optional[str]
             Optional Id from which to start selection.
@@ -300,11 +300,10 @@ class AsyncGroupsClient:
                 take=1,
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())

@@ -74,10 +74,10 @@ class BindingsClient:
             per_page=1,
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(trigger_id, page=page, per_page=per_page, request_options=request_options)
 
@@ -185,11 +185,10 @@ class AsyncBindingsClient:
                 per_page=1,
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())

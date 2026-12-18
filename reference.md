@@ -1,6 +1,6 @@
 # Reference
 ## Actions
-<details><summary><code>client.actions.<a href="src/auth0.management/actions/client.py">list</a>(...) -> ListActionsPaginatedResponseContent</code></summary>
+<details><summary><code>client.actions.<a href="src/auth0/management/actions/client.py#L54-L125">list</a>(...) -> ListActionsPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -27,23 +27,7 @@ Retrieve all actions.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.list(
-    trigger_id="post-login",
-    action_name="actionName",
-    deployed=True,
-    page=1,
-    per_page=1,
-    installed=True,
-)
-
+client.actions.list(...)
 ```
 </dd>
 </dl>
@@ -118,7 +102,7 @@ client.actions.list(
 </dl>
 </details>
 
-<details><summary><code>client.actions.<a href="src/auth0.management/actions/client.py">create</a>(...) -> CreateActionResponseContent</code></summary>
+<details><summary><code>client.actions.<a href="src/auth0/management/actions/client.py#L127-L204">create</a>(...) -> CreateActionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -145,23 +129,7 @@ Create an action. Once an action is created, it must be deployed, and then bound
 <dd>
 
 ```python
-from auth0.management import Auth0, ActionTrigger
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.create(
-    name="name",
-    supported_triggers=[
-        ActionTrigger(
-            id="post-login",
-        )
-    ],
-)
-
+client.actions.create(...)
 ```
 </dd>
 </dl>
@@ -252,7 +220,7 @@ client.actions.create(
 </dl>
 </details>
 
-<details><summary><code>client.actions.<a href="src/auth0.management/actions/client.py">get</a>(...) -> GetActionResponseContent</code></summary>
+<details><summary><code>client.actions.<a href="src/auth0/management/actions/client.py#L206-L235">get</a>(...) -> GetActionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -279,18 +247,7 @@ Retrieve an action by its ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.get(
-    id="id",
-)
-
+client.actions.get(...)
 ```
 </dd>
 </dl>
@@ -325,7 +282,7 @@ client.actions.get(
 </dl>
 </details>
 
-<details><summary><code>client.actions.<a href="src/auth0.management/actions/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.actions.<a href="src/auth0/management/actions/client.py#L237-L271">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -352,19 +309,7 @@ Deletes an action and all of its associated versions. An action must be unbound 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.delete(
-    id="id",
-    force=True,
-)
-
+client.actions.delete(...)
 ```
 </dd>
 </dl>
@@ -407,7 +352,7 @@ client.actions.delete(
 </dl>
 </details>
 
-<details><summary><code>client.actions.<a href="src/auth0.management/actions/client.py">update</a>(...) -> UpdateActionResponseContent</code></summary>
+<details><summary><code>client.actions.<a href="src/auth0/management/actions/client.py#L273-L345">update</a>(...) -> UpdateActionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -434,18 +379,7 @@ Update an existing action. If this action is currently bound to a trigger, updat
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.update(
-    id="id",
-)
-
+client.actions.update(...)
 ```
 </dd>
 </dl>
@@ -536,7 +470,7 @@ client.actions.update(
 </dl>
 </details>
 
-<details><summary><code>client.actions.<a href="src/auth0.management/actions/client.py">deploy</a>(...) -> DeployActionResponseContent</code></summary>
+<details><summary><code>client.actions.<a href="src/auth0/management/actions/client.py#L347-L378">deploy</a>(...) -> DeployActionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -563,18 +497,7 @@ Deploy an action. Deploying an action will create a new immutable version of the
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.deploy(
-    id="id",
-)
-
+client.actions.deploy(...)
 ```
 </dd>
 </dl>
@@ -609,7 +532,7 @@ client.actions.deploy(
 </dl>
 </details>
 
-<details><summary><code>client.actions.<a href="src/auth0.management/actions/client.py">test</a>(...) -> TestActionResponseContent</code></summary>
+<details><summary><code>client.actions.<a href="src/auth0/management/actions/client.py#L380-L414">test</a>(...) -> TestActionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -636,21 +559,7 @@ Test an action. After updating an action, it can be tested prior to being deploy
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.test(
-    id="id",
-    payload={
-        "key": "value"
-    },
-)
-
+client.actions.test(...)
 ```
 </dd>
 </dl>
@@ -694,7 +603,7 @@ client.actions.test(
 </details>
 
 ## Agents
-<details><summary><code>client.agents.<a href="src/auth0.management/agents/client.py">list</a>(...) -> ListAgentsResponseContent</code></summary>
+<details><summary><code>client.agents.<a href="src/auth0/management/agents/client.py#L32-L75">list</a>(...) -> ListAgentsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -721,19 +630,7 @@ Get agents
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.agents.list(
-    from_="from",
-    take=1,
-)
-
+client.agents.list(...)
 ```
 </dd>
 </dl>
@@ -776,7 +673,7 @@ client.agents.list(
 </dl>
 </details>
 
-<details><summary><code>client.agents.<a href="src/auth0.management/agents/client.py">create</a>(...) -> AgentResponseContent</code></summary>
+<details><summary><code>client.agents.<a href="src/auth0/management/agents/client.py#L77-L128">create</a>(...) -> AgentResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -803,18 +700,7 @@ Create an agent
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.agents.create(
-    name="name",
-)
-
+client.agents.create(...)
 ```
 </dd>
 </dl>
@@ -873,7 +759,7 @@ client.agents.create(
 </dl>
 </details>
 
-<details><summary><code>client.agents.<a href="src/auth0.management/agents/client.py">read</a>(...) -> AgentResponseContent</code></summary>
+<details><summary><code>client.agents.<a href="src/auth0/management/agents/client.py#L130-L159">read</a>(...) -> AgentResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -900,18 +786,7 @@ Get an agent
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.agents.read(
-    id="id",
-)
-
+client.agents.read(...)
 ```
 </dd>
 </dl>
@@ -946,7 +821,7 @@ client.agents.read(
 </dl>
 </details>
 
-<details><summary><code>client.agents.<a href="src/auth0.management/agents/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.agents.<a href="src/auth0/management/agents/client.py#L161-L189">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -973,18 +848,7 @@ Delete an agent
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.agents.delete(
-    id="id",
-)
-
+client.agents.delete(...)
 ```
 </dd>
 </dl>
@@ -1019,7 +883,7 @@ client.agents.delete(
 </dl>
 </details>
 
-<details><summary><code>client.agents.<a href="src/auth0.management/agents/client.py">update</a>(...) -> AgentResponseContent</code></summary>
+<details><summary><code>client.agents.<a href="src/auth0/management/agents/client.py#L191-L233">update</a>(...) -> AgentResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -1046,18 +910,7 @@ Update an agent
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.agents.update(
-    id="id",
-)
-
+client.agents.update(...)
 ```
 </dd>
 </dl>
@@ -1109,7 +962,7 @@ client.agents.update(
 </details>
 
 ## Branding
-<details><summary><code>client.branding.<a href="src/auth0.management/branding/client.py">get</a>() -> GetBrandingResponseContent</code></summary>
+<details><summary><code>client.branding.<a href="src/auth0/management/branding/client.py#L42-L66">get</a>() -> GetBrandingResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -1136,16 +989,7 @@ Retrieve branding settings.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.branding.get()
-
 ```
 </dd>
 </dl>
@@ -1172,7 +1016,7 @@ client.branding.get()
 </dl>
 </details>
 
-<details><summary><code>client.branding.<a href="src/auth0.management/branding/client.py">update</a>(...) -> UpdateBrandingResponseContent</code></summary>
+<details><summary><code>client.branding.<a href="src/auth0/management/branding/client.py#L68-L112">update</a>(...) -> UpdateBrandingResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -1199,16 +1043,7 @@ Update branding settings.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.update()
-
+client.branding.update(...)
 ```
 </dd>
 </dl>
@@ -1268,7 +1103,7 @@ client.branding.update()
 </details>
 
 ## ClientGrants
-<details><summary><code>client.client_grants.<a href="src/auth0.management/client_grants/client.py">list</a>(...) -> ListClientGrantPaginatedResponseContent</code></summary>
+<details><summary><code>client.client_grants.<a href="src/auth0/management/client_grants/client.py#L48-L131">list</a>(...) -> ListClientGrantPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -1295,25 +1130,7 @@ Retrieve a list of [client grants](https://auth0.com/docs/get-started/applicatio
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.client_grants.list(
-    include_totals=True,
-    from_="from",
-    take=1,
-    audience="audience",
-    client_id="client_id",
-    allow_any_organization=True,
-    subject_type="client",
-    default_for="third_party_clients",
-)
-
+client.client_grants.list(...)
 ```
 </dd>
 </dl>
@@ -1404,7 +1221,7 @@ client.client_grants.list(
 </dl>
 </details>
 
-<details><summary><code>client.client_grants.<a href="src/auth0.management/client_grants/client.py">create</a>(...) -> CreateClientGrantResponseContent</code></summary>
+<details><summary><code>client.client_grants.<a href="src/auth0/management/client_grants/client.py#L133-L207">create</a>(...) -> CreateClientGrantResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -1431,18 +1248,7 @@ Create a client grant for a machine-to-machine login flow. To learn more, read [
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.client_grants.create(
-    audience="audience",
-)
-
+client.client_grants.create(...)
 ```
 </dd>
 </dl>
@@ -1541,7 +1347,118 @@ client.client_grants.create(
 </dl>
 </details>
 
-<details><summary><code>client.client_grants.<a href="src/auth0.management/client_grants/client.py">get</a>(...) -> GetClientGrantResponseContent</code></summary>
+<details><summary><code>client.client_grants.<a href="src/auth0/management/client_grants/client.py#L209-L287">search</a>(...) -> SearchClientGrantsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search client grants using SCIM or Lucene filter syntax with low-latency, eventually consistent results. Use the parser parameter to specify "scim" or "lucene" syntax (default: "lucene"). This endpoint provides an alternative to the standard GET /client-grants endpoint with better performance for complex queries.
+Results may not reflect recent updates immediately.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.client_grants.search(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `typing.Optional[str]` — Filter expression in SCIM or Lucene syntax (depending on parser parameter). SCIM examples: `audience eq "https://api.example.com"`, `client_id eq "cli_abc"`, `subject_type eq "client"`, `allow_any_organization eq true`, `default_for eq "third_party_clients"`, `audience co "example" and organization_id eq "org_123"`. SCIM operators: eq, ne, sw, ew, co, pr, gt, ge, lt, le, and, or. <br /><br /><b>Supported Fields</b>:<ul><li><i>audience</i> - Filter by audience (eq, ne, sw, co, ew, pr)</li><li><i>client_id</i> - Filter by client ID (eq, ne, sw, pr)</li><li><i>subject_type</i> - Filter by subject type (eq, ne, sw, pr)</li><li><i>allow_any_organization</i> - Filter by allow_any_organization (eq, ne, pr)</li><li><i>organization_id</i> - Filter by organization ID (eq, ne, sw, pr)</li><li><i>updated_at</i> - Filter by last update date (eq, ne, gt, ge, lt, le, pr)</li><li><i>default_for</i> - Filter by default grant group (eq, ne, sw, pr)</li></ul>Maximum 5 filter operations per query. Results are eventually consistent and may not reflect recent updates.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parser:** `typing.Optional[SearchParserEnum]` — Query parser to use for the filter expression. Use "scim" for SCIM filter syntax or "lucene" for Lucene query syntax (default).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `typing.Optional[str]` — Comma-separated list of fields to include or exclude in the response. Works with the include_fields parameter to control projection mode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_fields:** `typing.Optional[bool]` — Controls field projection mode. Set to true to include only fields specified in the fields parameter. Set to false to exclude fields specified in the fields parameter. Defaults to true if not specified.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `typing.Optional[int]` — Maximum number of results to return per page (1-100). Defaults to 50.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `typing.Optional[str]` — Cursor for the next page of results. Use the value from the next field in the previous response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[ClientGrantSortFieldEnum]` — Field name to sort results by in ascending order. Defaults to insertion order (oldest first) if not provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.client_grants.<a href="src/auth0/management/client_grants/client.py#L289-L319">get</a>(...) -> GetClientGrantResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -1569,18 +1486,7 @@ scopes associated with the application/API pair.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.client_grants.get(
-    id="id",
-)
-
+client.client_grants.get(...)
 ```
 </dd>
 </dl>
@@ -1615,7 +1521,7 @@ client.client_grants.get(
 </dl>
 </details>
 
-<details><summary><code>client.client_grants.<a href="src/auth0.management/client_grants/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.client_grants.<a href="src/auth0/management/client_grants/client.py#L321-L349">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -1642,18 +1548,7 @@ Delete the [Client Credential Flow](https://www.auth0.com/docs/get-started/authe
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.client_grants.delete(
-    id="id",
-)
-
+client.client_grants.delete(...)
 ```
 </dd>
 </dl>
@@ -1688,7 +1583,7 @@ client.client_grants.delete(
 </dl>
 </details>
 
-<details><summary><code>client.client_grants.<a href="src/auth0.management/client_grants/client.py">update</a>(...) -> UpdateClientGrantResponseContent</code></summary>
+<details><summary><code>client.client_grants.<a href="src/auth0/management/client_grants/client.py#L351-L412">update</a>(...) -> UpdateClientGrantResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -1715,18 +1610,7 @@ Update a client grant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.client_grants.update(
-    id="id",
-)
-
+client.client_grants.update(...)
 ```
 </dd>
 </dl>
@@ -1801,8 +1685,383 @@ client.client_grants.update(
 </dl>
 </details>
 
+## ClientProfiles
+<details><summary><code>client.client_profiles.<a href="src/auth0/management/client_profiles/client.py#L36-L79">list</a>(...) -> ListClientProfilesPaginatedResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a paginated list of client profiles for the tenant. Uses checkpoint pagination: pass the <code>next</code> cursor from a previous response as the <code>from</code> query parameter to retrieve the following page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.client_profiles.list(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**from:** `typing.Optional[str]` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `typing.Optional[int]` — Number of results per page. Defaults to 50.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.client_profiles.<a href="src/auth0/management/client_profiles/client.py#L81-L138">create</a>(...) -> ClientProfile</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a client profile. At most one profile is allowed per tenant in this release; attempting to create a second returns <code>409 Conflict</code>. The profile governs Dynamic CIMD clients matched by its <code>apply_policy</code> at runtime.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.client_profiles.create(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `ClientProfileName` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**client_configuration:** `ClientProfileClientConfiguration` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**apply_policy:** `ClientProfileApplyPolicy` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[ClientProfileDescription]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.client_profiles.<a href="src/auth0/management/client_profiles/client.py#L140-L169">get</a>(...) -> ClientProfile</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a single client profile by its identifier. Returns <code>404</code> if no profile with the given ID exists for the tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.client_profiles.get(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `ClientProfileId` — ID of the client profile.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.client_profiles.<a href="src/auth0/management/client_profiles/client.py#L171-L199">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a client profile. Idempotent: returns <code>204 No Content</code> whether or not a profile with the given ID existed. Deleting the profile removes fleet governance for matched clients immediately.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.client_profiles.delete(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `ClientProfileId` — ID of the client profile.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.client_profiles.<a href="src/auth0/management/client_profiles/client.py#L201-L254">update</a>(...) -> ClientProfile</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a client profile. Supports partial updates at the top level (JSON Merge Patch); omitted top-level fields remain unchanged. Nested objects such as <code>client_configuration</code> must be supplied in full.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.client_profiles.update(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `ClientProfileId` — ID of the client profile.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[ClientProfileName]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[ClientProfileDescription]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**client_configuration:** `typing.Optional[ClientProfileClientConfiguration]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**apply_policy:** `typing.Optional[ClientProfileApplyPolicy]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Clients
-<details><summary><code>client.clients.<a href="src/auth0.management/clients/client.py">list</a>(...) -> ListClientsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.clients.<a href="src/auth0/management/clients/client.py#L107-L232">list</a>(...) -> ListClientsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -1853,27 +2112,7 @@ For more information, read [Applications in Auth0](https://www.auth0.com/docs/ge
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.list(
-    fields="fields",
-    include_fields=True,
-    page=1,
-    per_page=1,
-    include_totals=True,
-    is_global=True,
-    is_first_party=True,
-    app_type="app_type",
-    external_client_id="external_client_id",
-    q="q",
-)
-
+client.clients.list(...)
 ```
 </dd>
 </dl>
@@ -1960,6 +2199,14 @@ client.clients.list(
 <dl>
 <dd>
 
+**agent_id:** `typing.Optional[str]` — Optional filter by the agent associated with the client.<br /><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Only <i>fields</i>, <i>include_fields</i>, <i>page</i>, <i>per_page</i>, and <i>include_totals</i> are supported alongside it</li><li>Checkpoint pagination (<i>from</i>, <i>take</i>) is not supported</li></ul>
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **q:** `typing.Optional[str]` — Advanced Query in <a href="https://lucene.apache.org/core/2_9_4/queryparsersyntax.html">Lucene</a> syntax.<br /><b>Permitted Queries</b>:<br /><ul><li><i>client_grant.organization_id:{organization_id}</i></li><li><i>client_grant.allow_any_organization:true</i></li></ul><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Requires use of the <i>from</i> and <i>take</i> paging parameters (checkpoint paginatinon)</li><li>Reduced rate limits apply. See <a href="https://auth0.com/docs/troubleshoot/customer-support/operational-policies/rate-limit-policy/rate-limit-configurations/enterprise-public">Rate Limit Configurations</a></li></ul><i><b>Note</b>: Recent updates may not be immediately reflected in query results</i>
     
 </dd>
@@ -1980,7 +2227,7 @@ client.clients.list(
 </dl>
 </details>
 
-<details><summary><code>client.clients.<a href="src/auth0.management/clients/client.py">create</a>(...) -> CreateClientResponseContent</code></summary>
+<details><summary><code>client.clients.<a href="src/auth0/management/clients/client.py#L234-L563">create</a>(...) -> CreateClientResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -2020,18 +2267,7 @@ SSO Integrations created via this endpoint will accept login requests and share 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.create(
-    name="name",
-)
-
+client.clients.create(...)
 ```
 </dd>
 </dl>
@@ -2458,6 +2694,22 @@ See https://auth0.com/docs/secure/security-guidance/measures-against-app-imperso
 <dl>
 <dd>
 
+**anonymous_sessions:** `typing.Optional[CreateAnonymousSessions]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enforce_anon_session_transfer_network_binding:** `typing.Optional[ClientAnonymousSessionTransferNetworkBindingEnum]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **third_party_security_mode:** `typing.Optional[ClientThirdPartySecurityModeEnum]` 
     
 </dd>
@@ -2498,7 +2750,31 @@ See https://auth0.com/docs/secure/security-guidance/measures-against-app-imperso
 <dl>
 <dd>
 
+**google_account_linking:** `typing.Optional[GoogleAccountLinkingConfigurationCreate]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **async_approval_notification_channels:** `typing.Optional[ClientAsyncApprovalNotificationsChannelsApiPostConfiguration]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**agent_id:** `typing.Optional[str]` — ID of the agent to associate with this client.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**oidc_support:** `typing.Optional[ClientOidcSupportPost]` 
     
 </dd>
 </dl>
@@ -2518,7 +2794,7 @@ See https://auth0.com/docs/secure/security-guidance/measures-against-app-imperso
 </dl>
 </details>
 
-<details><summary><code>client.clients.<a href="src/auth0.management/clients/client.py">preview_cimd_metadata</a>(...) -> PreviewCimdMetadataResponseContent</code></summary>
+<details><summary><code>client.clients.<a href="src/auth0/management/clients/client.py#L565-L602">preview_cimd_metadata</a>(...) -> PreviewCimdMetadataResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -2549,18 +2825,7 @@ See https://auth0.com/docs/secure/security-guidance/measures-against-app-imperso
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.preview_cimd_metadata(
-    external_client_id="external_client_id",
-)
-
+client.clients.preview_cimd_metadata(...)
 ```
 </dd>
 </dl>
@@ -2595,7 +2860,7 @@ client.clients.preview_cimd_metadata(
 </dl>
 </details>
 
-<details><summary><code>client.clients.<a href="src/auth0.management/clients/client.py">register_cimd_client</a>(...) -> RegisterCimdClientResponseContent</code></summary>
+<details><summary><code>client.clients.<a href="src/auth0/management/clients/client.py#L604-L647">register_cimd_client</a>(...) -> RegisterCimdClientResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -2632,18 +2897,7 @@ This endpoint automatically:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.register_cimd_client(
-    external_client_id="external_client_id",
-)
-
+client.clients.register_cimd_client(...)
 ```
 </dd>
 </dl>
@@ -2678,7 +2932,128 @@ client.clients.register_cimd_client(
 </dl>
 </details>
 
-<details><summary><code>client.clients.<a href="src/auth0.management/clients/client.py">get</a>(...) -> GetClientResponseContent</code></summary>
+<details><summary><code>client.clients.<a href="src/auth0/management/clients/client.py#L649-L737">search</a>(...) -> SearchClientsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search clients using SCIM or Lucene filter syntax with low-latency, eventually consistent results.
+Use the parser parameter to specify "scim" or "lucene" syntax (default: "lucene").
+This endpoint provides an alternative to the standard GET /clients endpoint with better performance
+for complex queries. Results may not reflect recent updates immediately.
+
+- This endpoint only supports `read:clients` and `read:client_summary` scopes. The `read:client_keys` and `read:client_credentials` scopes are not supported.
+- The following fields are never returned by this endpoint:
+  - `client_secret`
+  - `encryption_key`
+  - `signing_keys`
+  - `owners`
+  - `addons`
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.clients.search(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `typing.Optional[str]` — Filter expression in SCIM or Lucene syntax (depending on parser parameter). SCIM examples: `name eq "Auth0"`, `name sw "auth" and app_type eq "spa"`. SCIM operators: eq, ne, sw, ew, co, pr, gt, ge, lt, le, and, or. <br /><br /><b>Supported Fields</b>:<br /><ul><li><i>client_id</i> - Auth0 client ID (case-sensitive, exact match)</li><li><i>external_client_id</i> - URL of the Client ID Metadata Document (CIMD); case-sensitive, exact match</li><li><i>name</i> - Client name (supports contains, starts-with, ends-with operators; sortable)</li><li><i>app_type</i> - Application type (e.g. "spa", "native", "non_interactive")</li><li><i>is_first_party</i> - Whether the client is first-party (boolean)</li><li><i>updated_at</i> - Last update timestamp (supports date range operators; sortable)</li><li><i>metadata.{key}</i> - Filter by client metadata key-value pairs (max 2-level key depth, values indexed up to 64 characters)</li><li><i>client_grant.organization_id</i> - Filter by associated organization ID</li><li><i>client_grant.allow_any_organization</i> - Filter by allow any organization setting</li></ul>Maximum 5 filter operations per query. Results are eventually consistent and may not reflect recent updates.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parser:** `typing.Optional[SearchParserEnum]` — Query parser to use for the filter expression. Use "scim" for SCIM filter syntax or "lucene" for Lucene query syntax (default).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `typing.Optional[str]` — Comma-separated list of fields to include or exclude in the response. Works with the include_fields parameter to control projection mode. Maximum 50 fields.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_fields:** `typing.Optional[bool]` — Controls field projection mode. Set to true to include only fields specified in the fields parameter. Set to false to exclude fields specified in the fields parameter. Defaults to true if not specified.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `typing.Optional[int]` — Maximum number of results to return per page (1-100). Defaults to 50.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `typing.Optional[str]` — Cursor for the next page of results. Use the value from the next field in the previous response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[ClientSortFieldEnum]` — Field name to sort results by in ascending order. Defaults to insertion order (oldest first) if not provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.clients.<a href="src/auth0/management/clients/client.py#L739-L808">get</a>(...) -> GetClientResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -2728,20 +3103,7 @@ For more information, read [Applications in Auth0](https://www.auth0.com/docs/ge
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.get(
-    id="id",
-    fields="fields",
-    include_fields=True,
-)
-
+client.clients.get(...)
 ```
 </dd>
 </dl>
@@ -2792,7 +3154,7 @@ client.clients.get(
 </dl>
 </details>
 
-<details><summary><code>client.clients.<a href="src/auth0.management/clients/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.clients.<a href="src/auth0/management/clients/client.py#L810-L838">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -2819,18 +3181,7 @@ Delete a client and related configuration (rules, connections, etc).
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.delete(
-    id="id",
-)
-
+client.clients.delete(...)
 ```
 </dd>
 </dl>
@@ -2865,7 +3216,7 @@ client.clients.delete(
 </dl>
 </details>
 
-<details><summary><code>client.clients.<a href="src/auth0.management/clients/client.py">update</a>(...) -> UpdateClientResponseContent</code></summary>
+<details><summary><code>client.clients.<a href="src/auth0/management/clients/client.py#L840-L1171">update</a>(...) -> UpdateClientResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -2900,18 +3251,7 @@ Notes:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.update(
-    id="id",
-)
-
+client.clients.update(...)
 ```
 </dd>
 </dl>
@@ -3174,6 +3514,22 @@ client.clients.update(
 <dl>
 <dd>
 
+**anonymous_sessions:** `typing.Optional[UpdateAnonymousSessions]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**enforce_anon_session_transfer_network_binding:** `typing.Optional[ClientAnonymousSessionTransferNetworkBindingEnum]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **form_template:** `typing.Optional[str]` — Form template for WS-Federation protocol
     
 </dd>
@@ -3370,6 +3726,14 @@ See https://auth0.com/docs/secure/security-guidance/measures-against-app-imperso
 <dl>
 <dd>
 
+**google_account_linking:** `typing.Optional[GoogleAccountLinkingConfigurationOrNull]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **async_approval_notification_channels:** `typing.Optional[ClientAsyncApprovalNotificationsChannelsApiPatchConfiguration]` 
     
 </dd>
@@ -3394,6 +3758,22 @@ See https://auth0.com/docs/secure/security-guidance/measures-against-app-imperso
 <dl>
 <dd>
 
+**agent_id:** `typing.Optional[str]` — ID of the agent to associate with this client, or null to remove the association.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**oidc_support:** `typing.Optional[ClientOidcSupportPatch]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -3406,7 +3786,7 @@ See https://auth0.com/docs/secure/security-guidance/measures-against-app-imperso
 </dl>
 </details>
 
-<details><summary><code>client.clients.<a href="src/auth0.management/clients/client.py">rotate_secret</a>(...) -> RotateClientSecretResponseContent</code></summary>
+<details><summary><code>client.clients.<a href="src/auth0/management/clients/client.py#L1173-L1208">rotate_secret</a>(...) -> RotateClientSecretResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -3437,18 +3817,7 @@ For more information, read [Rotate Client Secrets](https://www.auth0.com/docs/ge
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.rotate_secret(
-    id="id",
-)
-
+client.clients.rotate_secret(...)
 ```
 </dd>
 </dl>
@@ -3484,7 +3853,7 @@ client.clients.rotate_secret(
 </details>
 
 ## ConnectionProfiles
-<details><summary><code>client.connection_profiles.<a href="src/auth0.management/connection_profiles/client.py">list</a>(...) -> ListConnectionProfilesPaginatedResponseContent</code></summary>
+<details><summary><code>client.connection_profiles.<a href="src/auth0/management/connection_profiles/client.py#L44-L87">list</a>(...) -> ListConnectionProfilesPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -3511,19 +3880,7 @@ Retrieve a list of Connection Profiles. This endpoint supports Checkpoint pagina
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connection_profiles.list(
-    from_="from",
-    take=1,
-)
-
+client.connection_profiles.list(...)
 ```
 </dd>
 </dl>
@@ -3566,7 +3923,7 @@ client.connection_profiles.list(
 </dl>
 </details>
 
-<details><summary><code>client.connection_profiles.<a href="src/auth0.management/connection_profiles/client.py">create</a>(...) -> CreateConnectionProfileResponseContent</code></summary>
+<details><summary><code>client.connection_profiles.<a href="src/auth0/management/connection_profiles/client.py#L89-L153">create</a>(...) -> CreateConnectionProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -3593,18 +3950,7 @@ Create a Connection Profile.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connection_profiles.create(
-    name="name",
-)
-
+client.connection_profiles.create(...)
 ```
 </dd>
 </dl>
@@ -3695,7 +4041,7 @@ client.connection_profiles.create(
 </dl>
 </details>
 
-<details><summary><code>client.connection_profiles.<a href="src/auth0.management/connection_profiles/client.py">list_templates</a>() -> ListConnectionProfileTemplateResponseContent</code></summary>
+<details><summary><code>client.connection_profiles.<a href="src/auth0/management/connection_profiles/client.py#L155-L181">list_templates</a>() -> ListConnectionProfileTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -3722,16 +4068,7 @@ Retrieve a list of Connection Profile Templates.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.connection_profiles.list_templates()
-
 ```
 </dd>
 </dl>
@@ -3758,7 +4095,7 @@ client.connection_profiles.list_templates()
 </dl>
 </details>
 
-<details><summary><code>client.connection_profiles.<a href="src/auth0.management/connection_profiles/client.py">get_template</a>(...) -> GetConnectionProfileTemplateResponseContent</code></summary>
+<details><summary><code>client.connection_profiles.<a href="src/auth0/management/connection_profiles/client.py#L183-L214">get_template</a>(...) -> GetConnectionProfileTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -3785,18 +4122,7 @@ Retrieve a Connection Profile Template.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connection_profiles.get_template(
-    id="id",
-)
-
+client.connection_profiles.get_template(...)
 ```
 </dd>
 </dl>
@@ -3831,7 +4157,7 @@ client.connection_profiles.get_template(
 </dl>
 </details>
 
-<details><summary><code>client.connection_profiles.<a href="src/auth0.management/connection_profiles/client.py">get</a>(...) -> GetConnectionProfileResponseContent</code></summary>
+<details><summary><code>client.connection_profiles.<a href="src/auth0/management/connection_profiles/client.py#L216-L247">get</a>(...) -> GetConnectionProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -3858,18 +4184,7 @@ Retrieve details about a single Connection Profile specified by ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connection_profiles.get(
-    id="id",
-)
-
+client.connection_profiles.get(...)
 ```
 </dd>
 </dl>
@@ -3904,7 +4219,7 @@ client.connection_profiles.get(
 </dl>
 </details>
 
-<details><summary><code>client.connection_profiles.<a href="src/auth0.management/connection_profiles/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.connection_profiles.<a href="src/auth0/management/connection_profiles/client.py#L249-L277">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -3931,18 +4246,7 @@ Delete a single Connection Profile specified by ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connection_profiles.delete(
-    id="id",
-)
-
+client.connection_profiles.delete(...)
 ```
 </dd>
 </dl>
@@ -3977,7 +4281,7 @@ client.connection_profiles.delete(
 </dl>
 </details>
 
-<details><summary><code>client.connection_profiles.<a href="src/auth0.management/connection_profiles/client.py">update</a>(...) -> UpdateConnectionProfileResponseContent</code></summary>
+<details><summary><code>client.connection_profiles.<a href="src/auth0/management/connection_profiles/client.py#L279-L348">update</a>(...) -> UpdateConnectionProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -4004,18 +4308,7 @@ Update the details of a specific Connection Profile.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connection_profiles.update(
-    id="id",
-)
-
+client.connection_profiles.update(...)
 ```
 </dd>
 </dl>
@@ -4115,7 +4408,7 @@ client.connection_profiles.update(
 </details>
 
 ## Connections
-<details><summary><code>client.connections.<a href="src/auth0.management/connections/client.py">list</a>(...) -> ListConnectionsCheckpointPaginatedResponseContent</code></summary>
+<details><summary><code>client.connections.<a href="src/auth0/management/connections/client.py#L60-L153">list</a>(...) -> ListConnectionsCheckpointPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -4158,26 +4451,7 @@ To search by checkpoint, use the following parameters:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.list(
-    include_totals=True,
-    from_="from",
-    take=1,
-    strategy=[
-        "ad"
-    ],
-    name="name",
-    fields="fields",
-    include_fields=True,
-)
-
+client.connections.list(...)
 ```
 </dd>
 </dl>
@@ -4260,7 +4534,7 @@ client.connections.list(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/auth0.management/connections/client.py">create</a>(...) -> CreateConnectionResponseContent</code></summary>
+<details><summary><code>client.connections.<a href="src/auth0/management/connections/client.py#L155-L248">create</a>(...) -> CreateConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -4289,19 +4563,7 @@ Creates a new connection according to the JSON object received in `body`.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.create(
-    name="name",
-    strategy="ad",
-)
-
+client.connections.create(...)
 ```
 </dd>
 </dl>
@@ -4432,7 +4694,7 @@ client.connections.create(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/auth0.management/connections/client.py">get</a>(...) -> GetConnectionResponseContent</code></summary>
+<details><summary><code>client.connections.<a href="src/auth0/management/connections/client.py#L250-L296">get</a>(...) -> GetConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -4459,20 +4721,7 @@ Retrieve details for a specified [connection](https://auth0.com/docs/authenticat
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.get(
-    id="id",
-    fields="fields",
-    include_fields=True,
-)
-
+client.connections.get(...)
 ```
 </dd>
 </dl>
@@ -4523,7 +4772,7 @@ client.connections.get(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/auth0.management/connections/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.connections.<a href="src/auth0/management/connections/client.py#L298-L328">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -4552,18 +4801,7 @@ Removes a specific [connection](https://auth0.com/docs/authenticate/identity-pro
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.delete(
-    id="id",
-)
-
+client.connections.delete(...)
 ```
 </dd>
 </dl>
@@ -4598,7 +4836,7 @@ client.connections.delete(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/auth0.management/connections/client.py">update</a>(...) -> UpdateConnectionResponseContent</code></summary>
+<details><summary><code>client.connections.<a href="src/auth0/management/connections/client.py#L330-L418">update</a>(...) -> UpdateConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -4627,18 +4865,7 @@ Update details for a specific [connection](https://auth0.com/docs/authenticate/i
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.update(
-    id="id",
-)
-
+client.connections.update(...)
 ```
 </dd>
 </dl>
@@ -4761,7 +4988,7 @@ client.connections.update(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/auth0.management/connections/client.py">check_status</a>(...)</code></summary>
+<details><summary><code>client.connections.<a href="src/auth0/management/connections/client.py#L420-L448">check_status</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -4788,18 +5015,7 @@ Retrieves the status of an ad/ldap connection referenced by its `ID`. `200 OK` h
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.check_status(
-    id="id",
-)
-
+client.connections.check_status(...)
 ```
 </dd>
 </dl>
@@ -4835,7 +5051,7 @@ client.connections.check_status(
 </details>
 
 ## CustomDomains
-<details><summary><code>client.custom_domains.<a href="src/auth0.management/custom_domains/client.py">list</a>(...) -> ListCustomDomainsResponseContent</code></summary>
+<details><summary><code>client.custom_domains.<a href="src/auth0/management/custom_domains/client.py#L41-L92">list</a>(...) -> ListCustomDomainsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -4862,21 +5078,7 @@ Retrieve details on [custom domains](https://auth0.com/docs/custom-domains).
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.custom_domains.list(
-    q="q",
-    fields="fields",
-    include_fields=True,
-    sort="sort",
-)
-
+client.custom_domains.list(...)
 ```
 </dd>
 </dl>
@@ -4935,7 +5137,7 @@ client.custom_domains.list(
 </dl>
 </details>
 
-<details><summary><code>client.custom_domains.<a href="src/auth0.management/custom_domains/client.py">create</a>(...) -> CreateCustomDomainResponseContent</code></summary>
+<details><summary><code>client.custom_domains.<a href="src/auth0/management/custom_domains/client.py#L94-L169">create</a>(...) -> CreateCustomDomainResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -4974,19 +5176,7 @@ TLS Policies:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.custom_domains.create(
-    domain="domain",
-    type="auth0_managed_certs",
-)
-
+client.custom_domains.create(...)
 ```
 </dd>
 </dl>
@@ -5069,7 +5259,7 @@ client.custom_domains.create(
 </dl>
 </details>
 
-<details><summary><code>client.custom_domains.<a href="src/auth0.management/custom_domains/client.py">get_default</a>() -> GetDefaultDomainResponseContent</code></summary>
+<details><summary><code>client.custom_domains.<a href="src/auth0/management/custom_domains/client.py#L171-L197">get_default</a>() -> GetDefaultDomainResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -5096,16 +5286,7 @@ Retrieve the tenant's default domain.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.custom_domains.get_default()
-
 ```
 </dd>
 </dl>
@@ -5132,7 +5313,7 @@ client.custom_domains.get_default()
 </dl>
 </details>
 
-<details><summary><code>client.custom_domains.<a href="src/auth0.management/custom_domains/client.py">set_default</a>(...) -> UpdateDefaultDomainResponseContent</code></summary>
+<details><summary><code>client.custom_domains.<a href="src/auth0/management/custom_domains/client.py#L199-L230">set_default</a>(...) -> UpdateDefaultDomainResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -5159,18 +5340,7 @@ Set the default custom domain for the tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.custom_domains.set_default(
-    domain="domain",
-)
-
+client.custom_domains.set_default(...)
 ```
 </dd>
 </dl>
@@ -5205,7 +5375,7 @@ client.custom_domains.set_default(
 </dl>
 </details>
 
-<details><summary><code>client.custom_domains.<a href="src/auth0.management/custom_domains/client.py">get</a>(...) -> GetCustomDomainResponseContent</code></summary>
+<details><summary><code>client.custom_domains.<a href="src/auth0/management/custom_domains/client.py#L232-L263">get</a>(...) -> GetCustomDomainResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -5232,18 +5402,7 @@ Retrieve a custom domain configuration and status.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.custom_domains.get(
-    id="id",
-)
-
+client.custom_domains.get(...)
 ```
 </dd>
 </dl>
@@ -5278,7 +5437,7 @@ client.custom_domains.get(
 </dl>
 </details>
 
-<details><summary><code>client.custom_domains.<a href="src/auth0.management/custom_domains/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.custom_domains.<a href="src/auth0/management/custom_domains/client.py#L265-L293">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -5305,18 +5464,7 @@ Delete a custom domain and stop serving requests for it.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.custom_domains.delete(
-    id="id",
-)
-
+client.custom_domains.delete(...)
 ```
 </dd>
 </dl>
@@ -5351,7 +5499,7 @@ client.custom_domains.delete(
 </dl>
 </details>
 
-<details><summary><code>client.custom_domains.<a href="src/auth0.management/custom_domains/client.py">update</a>(...) -> UpdateCustomDomainResponseContent</code></summary>
+<details><summary><code>client.custom_domains.<a href="src/auth0/management/custom_domains/client.py#L295-L381">update</a>(...) -> UpdateCustomDomainResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -5409,18 +5557,7 @@ Some considerations:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.custom_domains.update(
-    id="id",
-)
-
+client.custom_domains.update(...)
 ```
 </dd>
 </dl>
@@ -5487,7 +5624,7 @@ client.custom_domains.update(
 </dl>
 </details>
 
-<details><summary><code>client.custom_domains.<a href="src/auth0.management/custom_domains/client.py">test</a>(...) -> TestCustomDomainResponseContent</code></summary>
+<details><summary><code>client.custom_domains.<a href="src/auth0/management/custom_domains/client.py#L383-L414">test</a>(...) -> TestCustomDomainResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -5514,18 +5651,7 @@ Run the test process on a custom domain.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.custom_domains.test(
-    id="id",
-)
-
+client.custom_domains.test(...)
 ```
 </dd>
 </dl>
@@ -5560,7 +5686,7 @@ client.custom_domains.test(
 </dl>
 </details>
 
-<details><summary><code>client.custom_domains.<a href="src/auth0.management/custom_domains/client.py">verify</a>(...) -> VerifyCustomDomainResponseContent</code></summary>
+<details><summary><code>client.custom_domains.<a href="src/auth0/management/custom_domains/client.py#L416-L454">verify</a>(...) -> VerifyCustomDomainResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -5594,18 +5720,7 @@ For `self_managed_certs`, when the custom domain is verified for the first time,
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.custom_domains.verify(
-    id="id",
-)
-
+client.custom_domains.verify(...)
 ```
 </dd>
 </dl>
@@ -5641,7 +5756,7 @@ client.custom_domains.verify(
 </details>
 
 ## DeviceCredentials
-<details><summary><code>client.device_credentials.<a href="src/auth0.management/device_credentials/client.py">list</a>(...) -> ListDeviceCredentialsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.device_credentials.<a href="src/auth0/management/device_credentials/client.py#L36-L119">list</a>(...) -> ListDeviceCredentialsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -5668,25 +5783,7 @@ Retrieve device credential information (`public_key`, `refresh_token`, or `rotat
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.device_credentials.list(
-    page=1,
-    per_page=1,
-    include_totals=True,
-    fields="fields",
-    include_fields=True,
-    user_id="user_id",
-    client_id="client_id",
-    type="public_key",
-)
-
+client.device_credentials.list(...)
 ```
 </dd>
 </dl>
@@ -5757,7 +5854,7 @@ client.device_credentials.list(
 <dl>
 <dd>
 
-**type:** `typing.Optional[DeviceCredentialTypeEnum]` — Type of credentials to retrieve. Must be `public_key`, `refresh_token` or `rotating_refresh_token`. The property will default to `refresh_token` when paging is requested
+**type:** `typing.Optional[DeviceCredentialTypeEnum]` — Type of credentials to retrieve. Must be `public_key`, `refresh_token` or `rotating_refresh_token`. If none is provided a combined list of `refresh_tokens` and `public_keys` will be returned (and no `rotating_refresh_token`), in this case `page`, `per_page` and `include_totals` will be ignored.
     
 </dd>
 </dl>
@@ -5777,7 +5874,7 @@ client.device_credentials.list(
 </dl>
 </details>
 
-<details><summary><code>client.device_credentials.<a href="src/auth0.management/device_credentials/client.py">create_public_key</a>(...) -> CreatePublicKeyDeviceCredentialResponseContent</code></summary>
+<details><summary><code>client.device_credentials.<a href="src/auth0/management/device_credentials/client.py#L121-L182">create_public_key</a>(...) -> CreatePublicKeyDeviceCredentialResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -5806,21 +5903,7 @@ When refresh token rotation is enabled, the endpoint becomes consistent. For mor
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.device_credentials.create_public_key(
-    device_name="device_name",
-    type="public_key",
-    value="value",
-    device_id="device_id",
-)
-
+client.device_credentials.create_public_key(...)
 ```
 </dd>
 </dl>
@@ -5887,7 +5970,7 @@ client.device_credentials.create_public_key(
 </dl>
 </details>
 
-<details><summary><code>client.device_credentials.<a href="src/auth0.management/device_credentials/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.device_credentials.<a href="src/auth0/management/device_credentials/client.py#L184-L212">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -5914,18 +5997,7 @@ Permanently delete a device credential (such as a refresh token or public key) w
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.device_credentials.delete(
-    id="id",
-)
-
+client.device_credentials.delete(...)
 ```
 </dd>
 </dl>
@@ -5961,7 +6033,7 @@ client.device_credentials.delete(
 </details>
 
 ## EmailTemplates
-<details><summary><code>client.email_templates.<a href="src/auth0.management/email_templates/client.py">create</a>(...) -> CreateEmailTemplateResponseContent</code></summary>
+<details><summary><code>client.email_templates.<a href="src/auth0/management/email_templates/client.py#L33-L109">create</a>(...) -> CreateEmailTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -5988,18 +6060,7 @@ Create an email template.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.email_templates.create(
-    template="verify_email",
-)
-
+client.email_templates.create(...)
 ```
 </dd>
 </dl>
@@ -6098,7 +6159,7 @@ client.email_templates.create(
 </dl>
 </details>
 
-<details><summary><code>client.email_templates.<a href="src/auth0.management/email_templates/client.py">get</a>(...) -> GetEmailTemplateResponseContent</code></summary>
+<details><summary><code>client.email_templates.<a href="src/auth0/management/email_templates/client.py#L111-L142">get</a>(...) -> GetEmailTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -6125,18 +6186,7 @@ Retrieve an email template by pre-defined name. These names are `verify_email`, 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.email_templates.get(
-    template_name="verify_email",
-)
-
+client.email_templates.get(...)
 ```
 </dd>
 </dl>
@@ -6171,7 +6221,7 @@ client.email_templates.get(
 </dl>
 </details>
 
-<details><summary><code>client.email_templates.<a href="src/auth0.management/email_templates/client.py">set</a>(...) -> SetEmailTemplateResponseContent</code></summary>
+<details><summary><code>client.email_templates.<a href="src/auth0/management/email_templates/client.py#L144-L226">set</a>(...) -> SetEmailTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -6198,19 +6248,7 @@ Update an email template.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.email_templates.set(
-    template_name="verify_email",
-    template="verify_email",
-)
-
+client.email_templates.set(...)
 ```
 </dd>
 </dl>
@@ -6317,7 +6355,7 @@ client.email_templates.set(
 </dl>
 </details>
 
-<details><summary><code>client.email_templates.<a href="src/auth0.management/email_templates/client.py">update</a>(...) -> UpdateEmailTemplateResponseContent</code></summary>
+<details><summary><code>client.email_templates.<a href="src/auth0/management/email_templates/client.py#L228-L309">update</a>(...) -> UpdateEmailTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -6344,18 +6382,7 @@ Modify an email template.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.email_templates.update(
-    template_name="verify_email",
-)
-
+client.email_templates.update(...)
 ```
 </dd>
 </dl>
@@ -6463,7 +6490,7 @@ client.email_templates.update(
 </details>
 
 ## EventStreams
-<details><summary><code>client.event_streams.<a href="src/auth0.management/event_streams/client.py">list</a>(...) -> ListEventStreamsResponseContent</code></summary>
+<details><summary><code>client.event_streams.<a href="src/auth0/management/event_streams/client.py#L49-L90">list</a>(...) -> ListEventStreamsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -6476,19 +6503,7 @@ client.email_templates.update(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.event_streams.list(
-    from_="from",
-    take=1,
-)
-
+client.event_streams.list(...)
 ```
 </dd>
 </dl>
@@ -6531,7 +6546,7 @@ client.event_streams.list(
 </dl>
 </details>
 
-<details><summary><code>client.event_streams.<a href="src/auth0.management/event_streams/client.py">create</a>(...) -> CreateEventStreamResponseContent</code></summary>
+<details><summary><code>client.event_streams.<a href="src/auth0/management/event_streams/client.py#L92-L137">create</a>(...) -> CreateEventStreamResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -6544,29 +6559,7 @@ client.event_streams.list(
 <dd>
 
 ```python
-from auth0.management import Auth0, CreateEventStreamWebHookRequestContent, EventStreamWebhookDestination, EventStreamWebhookConfiguration, EventStreamWebhookBasicAuth
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.event_streams.create(
-    request=CreateEventStreamWebHookRequestContent(
-        destination=EventStreamWebhookDestination(
-            type="webhook",
-            configuration=EventStreamWebhookConfiguration(
-                webhook_endpoint="webhook_endpoint",
-                webhook_authorization=EventStreamWebhookBasicAuth(
-                    method="basic",
-                    username="username",
-                ),
-            ),
-        ),
-    ),
-)
-
+client.event_streams.create(...)
 ```
 </dd>
 </dl>
@@ -6601,7 +6594,7 @@ client.event_streams.create(
 </dl>
 </details>
 
-<details><summary><code>client.event_streams.<a href="src/auth0.management/event_streams/client.py">get</a>(...) -> GetEventStreamResponseContent</code></summary>
+<details><summary><code>client.event_streams.<a href="src/auth0/management/event_streams/client.py#L139-L166">get</a>(...) -> GetEventStreamResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -6614,18 +6607,7 @@ client.event_streams.create(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.event_streams.get(
-    id="id",
-)
-
+client.event_streams.get(...)
 ```
 </dd>
 </dl>
@@ -6660,7 +6642,7 @@ client.event_streams.get(
 </dl>
 </details>
 
-<details><summary><code>client.event_streams.<a href="src/auth0.management/event_streams/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.event_streams.<a href="src/auth0/management/event_streams/client.py#L168-L194">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -6673,18 +6655,7 @@ client.event_streams.get(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.event_streams.delete(
-    id="id",
-)
-
+client.event_streams.delete(...)
 ```
 </dd>
 </dl>
@@ -6719,7 +6690,7 @@ client.event_streams.delete(
 </dl>
 </details>
 
-<details><summary><code>client.event_streams.<a href="src/auth0.management/event_streams/client.py">update</a>(...) -> UpdateEventStreamResponseContent</code></summary>
+<details><summary><code>client.event_streams.<a href="src/auth0/management/event_streams/client.py#L196-L249">update</a>(...) -> UpdateEventStreamResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -6732,18 +6703,7 @@ client.event_streams.delete(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.event_streams.update(
-    id="id",
-)
-
+client.event_streams.update(...)
 ```
 </dd>
 </dl>
@@ -6810,7 +6770,7 @@ client.event_streams.update(
 </dl>
 </details>
 
-<details><summary><code>client.event_streams.<a href="src/auth0.management/event_streams/client.py">test</a>(...) -> CreateEventStreamTestEventResponseContent</code></summary>
+<details><summary><code>client.event_streams.<a href="src/auth0/management/event_streams/client.py#L251-L290">test</a>(...) -> CreateEventStreamTestEventResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -6823,19 +6783,7 @@ client.event_streams.update(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.event_streams.test(
-    id="id",
-    event_type="connection.created",
-)
-
+client.event_streams.test(...)
 ```
 </dd>
 </dl>
@@ -6887,7 +6835,7 @@ client.event_streams.test(
 </details>
 
 ## Events
-<details><summary><code>client.events.<a href="src/auth0.management/events/client.py">subscribe</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.events.<a href="src/auth0/management/events/client.py#L27-L79">subscribe</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -6914,22 +6862,7 @@ Subscribe to events via Server-Sent Events (SSE)
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.events.subscribe(
-    from_="from",
-    from_timestamp="from_timestamp",
-    event_type=[
-        "connection.created"
-    ],
-)
-
+client.events.subscribe(...)
 ```
 </dd>
 </dl>
@@ -6981,7 +6914,7 @@ client.events.subscribe(
 </details>
 
 ## Flows
-<details><summary><code>client.flows.<a href="src/auth0.management/flows/client.py">list</a>(...) -> ListFlowsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.flows.<a href="src/auth0/management/flows/client.py#L45-L110">list</a>(...) -> ListFlowsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -6994,24 +6927,7 @@ client.events.subscribe(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.list(
-    page=1,
-    per_page=1,
-    include_totals=True,
-    hydrate=[
-        "form_count"
-    ],
-    synchronous=True,
-)
-
+client.flows.list(...)
 ```
 </dd>
 </dl>
@@ -7078,7 +6994,7 @@ client.flows.list(
 </dl>
 </details>
 
-<details><summary><code>client.flows.<a href="src/auth0.management/flows/client.py">create</a>(...) -> CreateFlowResponseContent</code></summary>
+<details><summary><code>client.flows.<a href="src/auth0/management/flows/client.py#L112-L146">create</a>(...) -> CreateFlowResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -7091,18 +7007,7 @@ client.flows.list(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.create(
-    name="name",
-)
-
+client.flows.create(...)
 ```
 </dd>
 </dl>
@@ -7145,7 +7050,7 @@ client.flows.create(
 </dl>
 </details>
 
-<details><summary><code>client.flows.<a href="src/auth0.management/flows/client.py">get</a>(...) -> GetFlowResponseContent</code></summary>
+<details><summary><code>client.flows.<a href="src/auth0/management/flows/client.py#L148-L187">get</a>(...) -> GetFlowResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -7158,21 +7063,7 @@ client.flows.create(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.get(
-    id="id",
-    hydrate=[
-        "form_count"
-    ],
-)
-
+client.flows.get(...)
 ```
 </dd>
 </dl>
@@ -7215,7 +7106,7 @@ client.flows.get(
 </dl>
 </details>
 
-<details><summary><code>client.flows.<a href="src/auth0.management/flows/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.flows.<a href="src/auth0/management/flows/client.py#L189-L215">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -7228,18 +7119,7 @@ client.flows.get(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.delete(
-    id="id",
-)
-
+client.flows.delete(...)
 ```
 </dd>
 </dl>
@@ -7274,7 +7154,7 @@ client.flows.delete(
 </dl>
 </details>
 
-<details><summary><code>client.flows.<a href="src/auth0.management/flows/client.py">update</a>(...) -> UpdateFlowResponseContent</code></summary>
+<details><summary><code>client.flows.<a href="src/auth0/management/flows/client.py#L217-L255">update</a>(...) -> UpdateFlowResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -7287,18 +7167,7 @@ client.flows.delete(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.update(
-    id="id",
-)
-
+client.flows.update(...)
 ```
 </dd>
 </dl>
@@ -7350,7 +7219,7 @@ client.flows.update(
 </details>
 
 ## Forms
-<details><summary><code>client.forms.<a href="src/auth0.management/forms/client.py">list</a>(...) -> ListFormsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.forms.<a href="src/auth0/management/forms/client.py#L49-L108">list</a>(...) -> ListFormsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -7363,23 +7232,7 @@ client.flows.update(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.forms.list(
-    page=1,
-    per_page=1,
-    include_totals=True,
-    hydrate=[
-        "flow_count"
-    ],
-)
-
+client.forms.list(...)
 ```
 </dd>
 </dl>
@@ -7438,7 +7291,7 @@ client.forms.list(
 </dl>
 </details>
 
-<details><summary><code>client.forms.<a href="src/auth0.management/forms/client.py">create</a>(...) -> CreateFormResponseContent</code></summary>
+<details><summary><code>client.forms.<a href="src/auth0/management/forms/client.py#L110-L172">create</a>(...) -> CreateFormResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -7451,18 +7304,7 @@ client.forms.list(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.forms.create(
-    name="name",
-)
-
+client.forms.create(...)
 ```
 </dd>
 </dl>
@@ -7553,7 +7395,7 @@ client.forms.create(
 </dl>
 </details>
 
-<details><summary><code>client.forms.<a href="src/auth0.management/forms/client.py">get</a>(...) -> GetFormResponseContent</code></summary>
+<details><summary><code>client.forms.<a href="src/auth0/management/forms/client.py#L174-L213">get</a>(...) -> GetFormResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -7566,21 +7408,7 @@ client.forms.create(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.forms.get(
-    id="id",
-    hydrate=[
-        "flow_count"
-    ],
-)
-
+client.forms.get(...)
 ```
 </dd>
 </dl>
@@ -7623,7 +7451,7 @@ client.forms.get(
 </dl>
 </details>
 
-<details><summary><code>client.forms.<a href="src/auth0.management/forms/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.forms.<a href="src/auth0/management/forms/client.py#L215-L241">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -7636,18 +7464,7 @@ client.forms.get(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.forms.delete(
-    id="id",
-)
-
+client.forms.delete(...)
 ```
 </dd>
 </dl>
@@ -7682,7 +7499,7 @@ client.forms.delete(
 </dl>
 </details>
 
-<details><summary><code>client.forms.<a href="src/auth0.management/forms/client.py">update</a>(...) -> UpdateFormResponseContent</code></summary>
+<details><summary><code>client.forms.<a href="src/auth0/management/forms/client.py#L243-L310">update</a>(...) -> UpdateFormResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -7695,18 +7512,7 @@ client.forms.delete(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.forms.update(
-    id="id",
-)
-
+client.forms.update(...)
 ```
 </dd>
 </dl>
@@ -7806,7 +7612,7 @@ client.forms.update(
 </details>
 
 ## UserGrants
-<details><summary><code>client.user_grants.<a href="src/auth0.management/user_grants/client.py">list</a>(...) -> ListUserGrantsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.user_grants.<a href="src/auth0/management/user_grants/client.py#L28-L99">list</a>(...) -> ListUserGrantsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -7833,23 +7639,7 @@ Retrieve the [grants](https://auth0.com/docs/api-auth/which-oauth-flow-to-use) a
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_grants.list(
-    per_page=1,
-    page=1,
-    include_totals=True,
-    user_id="user_id",
-    client_id="client_id",
-    audience="audience",
-)
-
+client.user_grants.list(...)
 ```
 </dd>
 </dl>
@@ -7924,7 +7714,7 @@ client.user_grants.list(
 </dl>
 </details>
 
-<details><summary><code>client.user_grants.<a href="src/auth0.management/user_grants/client.py">delete_by_user_id</a>(...)</code></summary>
+<details><summary><code>client.user_grants.<a href="src/auth0/management/user_grants/client.py#L101-L129">delete_by_user_id</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -7951,18 +7741,7 @@ Delete a grant associated with your account.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_grants.delete_by_user_id(
-    user_id="user_id",
-)
-
+client.user_grants.delete_by_user_id(...)
 ```
 </dd>
 </dl>
@@ -7997,7 +7776,7 @@ client.user_grants.delete_by_user_id(
 </dl>
 </details>
 
-<details><summary><code>client.user_grants.<a href="src/auth0.management/user_grants/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.user_grants.<a href="src/auth0/management/user_grants/client.py#L131-L159">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -8024,18 +7803,7 @@ Delete a grant associated with your account.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_grants.delete(
-    id="id",
-)
-
+client.user_grants.delete(...)
 ```
 </dd>
 </dl>
@@ -8071,7 +7839,7 @@ client.user_grants.delete(
 </details>
 
 ## Groups
-<details><summary><code>client.groups.<a href="src/auth0.management/groups/client.py">list</a>(...) -> ListGroupsPaginatedResponseContent</code></summary>
+<details><summary><code>client.groups.<a href="src/auth0/management/groups/client.py#L38-L127">list</a>(...) -> ListGroupsPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -8098,26 +7866,7 @@ List all groups in your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.groups.list(
-    connection_id="connection_id",
-    name="name",
-    external_id="external_id",
-    search="search",
-    fields="fields",
-    include_fields=True,
-    include_totals=True,
-    from_="from",
-    take=1,
-)
-
+client.groups.list(...)
 ```
 </dd>
 </dl>
@@ -8180,7 +7929,7 @@ client.groups.list(
 <dl>
 <dd>
 
-**include_totals:** `typing.Optional[bool]` — Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+**include_totals:** `typing.Optional[bool]` — Return results inside an object that contains the total result count (true) or as a direct array of results (false, default). The returned total reflects at most 1,000 results.
     
 </dd>
 </dl>
@@ -8216,7 +7965,7 @@ client.groups.list(
 </dl>
 </details>
 
-<details><summary><code>client.groups.<a href="src/auth0.management/groups/client.py">get</a>(...) -> GetGroupResponseContent</code></summary>
+<details><summary><code>client.groups.<a href="src/auth0/management/groups/client.py#L129-L158">get</a>(...) -> GetGroupResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -8243,18 +7992,7 @@ Retrieve a group by its ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.groups.get(
-    id="id",
-)
-
+client.groups.get(...)
 ```
 </dd>
 </dl>
@@ -8289,7 +8027,7 @@ client.groups.get(
 </dl>
 </details>
 
-<details><summary><code>client.groups.<a href="src/auth0.management/groups/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.groups.<a href="src/auth0/management/groups/client.py#L160-L188">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -8316,18 +8054,7 @@ Delete a group by its ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.groups.delete(
-    id="id",
-)
-
+client.groups.delete(...)
 ```
 </dd>
 </dl>
@@ -8362,8 +8089,149 @@ client.groups.delete(
 </dl>
 </details>
 
+## Guardian
+<details><summary><code>client.guardian.<a href="src/auth0/management/guardian/client.py#L40-L64">get</a>() -> GetGuardianSettingsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+TODO: Link this endpoint to relevant documentation when available.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.guardian.get()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardian.<a href="src/auth0/management/guardian/client.py#L66-L121">set</a>(...) -> SetGuardianSettingsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a tenant's guardian settings such as Remember Me 
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.guardian.set(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**display_remember_me_checkbox:** `bool` — Determines whether to display the "Remember Me" checkbox on the MFA prompt in Universal Login.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**remember_me_default_value:** `bool` — Determines the default state of the "Remember Me" checkbox on the MFA prompt in Universal Login.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mfa_session_inactivity_timeout:** `int` — Duration of inactivity after which the user will be prompted for MFA. Represented as seconds. Minimum duration is 1 hour, maximum is 30 days, and cannot exceed the overall timeout.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mfa_session_overall_timeout:** `int` — Maximum duration after which the user will be prompted for MFA regardless of activity. Represented as seconds. Minimum duration is 1 hour, maximum is 90 days.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Hooks
-<details><summary><code>client.hooks.<a href="src/auth0.management/hooks/client.py">list</a>(...) -> ListHooksOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.hooks.<a href="src/auth0/management/hooks/client.py#L42-L113">list</a>(...) -> ListHooksOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -8390,23 +8258,7 @@ Retrieve all [hooks](https://auth0.com/docs/hooks). Accepts a list of fields to 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.hooks.list(
-    page=1,
-    per_page=1,
-    include_totals=True,
-    enabled=True,
-    fields="fields",
-    trigger_id="credentials-exchange",
-)
-
+client.hooks.list(...)
 ```
 </dd>
 </dl>
@@ -8481,7 +8333,7 @@ client.hooks.list(
 </dl>
 </details>
 
-<details><summary><code>client.hooks.<a href="src/auth0.management/hooks/client.py">create</a>(...) -> CreateHookResponseContent</code></summary>
+<details><summary><code>client.hooks.<a href="src/auth0/management/hooks/client.py#L115-L173">create</a>(...) -> CreateHookResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -8508,20 +8360,7 @@ Create a new hook.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.hooks.create(
-    name="name",
-    script="script",
-    trigger_id="credentials-exchange",
-)
-
+client.hooks.create(...)
 ```
 </dd>
 </dl>
@@ -8588,7 +8427,7 @@ client.hooks.create(
 </dl>
 </details>
 
-<details><summary><code>client.hooks.<a href="src/auth0.management/hooks/client.py">get</a>(...) -> GetHookResponseContent</code></summary>
+<details><summary><code>client.hooks.<a href="src/auth0/management/hooks/client.py#L175-L210">get</a>(...) -> GetHookResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -8615,19 +8454,7 @@ Retrieve [a hook](https://auth0.com/docs/hooks) by its ID. Accepts a list of fie
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.hooks.get(
-    id="id",
-    fields="fields",
-)
-
+client.hooks.get(...)
 ```
 </dd>
 </dl>
@@ -8670,7 +8497,7 @@ client.hooks.get(
 </dl>
 </details>
 
-<details><summary><code>client.hooks.<a href="src/auth0.management/hooks/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.hooks.<a href="src/auth0/management/hooks/client.py#L212-L240">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -8697,18 +8524,7 @@ Delete a hook.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.hooks.delete(
-    id="id",
-)
-
+client.hooks.delete(...)
 ```
 </dd>
 </dl>
@@ -8743,7 +8559,7 @@ client.hooks.delete(
 </dl>
 </details>
 
-<details><summary><code>client.hooks.<a href="src/auth0.management/hooks/client.py">update</a>(...) -> UpdateHookResponseContent</code></summary>
+<details><summary><code>client.hooks.<a href="src/auth0/management/hooks/client.py#L242-L293">update</a>(...) -> UpdateHookResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -8770,18 +8586,7 @@ Update an existing hook.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.hooks.update(
-    id="id",
-)
-
+client.hooks.update(...)
 ```
 </dd>
 </dl>
@@ -8849,7 +8654,7 @@ client.hooks.update(
 </details>
 
 ## Jobs
-<details><summary><code>client.jobs.<a href="src/auth0.management/jobs/client.py">get</a>(...) -> GetJobResponseContent</code></summary>
+<details><summary><code>client.jobs.<a href="src/auth0/management/jobs/client.py#L39-L68">get</a>(...) -> GetJobResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -8876,18 +8681,7 @@ Retrieves a job. Useful to check its status.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.jobs.get(
-    id="id",
-)
-
+client.jobs.get(...)
 ```
 </dd>
 </dl>
@@ -8923,7 +8717,7 @@ client.jobs.get(
 </details>
 
 ## LogStreams
-<details><summary><code>client.log_streams.<a href="src/auth0.management/log_streams/client.py">list</a>() -> typing.List[LogStreamResponseSchema]</code></summary>
+<details><summary><code>client.log_streams.<a href="src/auth0/management/log_streams/client.py#L37-L131">list</a>() -> typing.List[LogStreamResponseSchema]</code></summary>
 <dl>
 <dd>
 
@@ -9020,16 +8814,7 @@ Retrieve details on [log streams](https://auth0.com/docs/logs/streams).
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.log_streams.list()
-
 ```
 </dd>
 </dl>
@@ -9056,7 +8841,7 @@ client.log_streams.list()
 </dl>
 </details>
 
-<details><summary><code>client.log_streams.<a href="src/auth0.management/log_streams/client.py">create</a>(...) -> CreateLogStreamResponseContent</code></summary>
+<details><summary><code>client.log_streams.<a href="src/auth0/management/log_streams/client.py#L133-L364">create</a>(...) -> CreateLogStreamResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -9279,23 +9064,7 @@ For a `Sumo Logic` Stream, the `sink` properties are listed in the payload below
 <dd>
 
 ```python
-from auth0.management import Auth0, CreateLogStreamHttpRequestBody, LogStreamHttpSink
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.log_streams.create(
-    request=CreateLogStreamHttpRequestBody(
-        type="http",
-        sink=LogStreamHttpSink(
-            http_endpoint="httpEndpoint",
-        ),
-    ),
-)
-
+client.log_streams.create(...)
 ```
 </dd>
 </dl>
@@ -9330,7 +9099,7 @@ client.log_streams.create(
 </dl>
 </details>
 
-<details><summary><code>client.log_streams.<a href="src/auth0.management/log_streams/client.py">get</a>(...) -> GetLogStreamResponseContent</code></summary>
+<details><summary><code>client.log_streams.<a href="src/auth0/management/log_streams/client.py#L366-L546">get</a>(...) -> GetLogStreamResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -9508,18 +9277,7 @@ The `status` of a log stream maybe any of the following:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.log_streams.get(
-    id="id",
-)
-
+client.log_streams.get(...)
 ```
 </dd>
 </dl>
@@ -9554,7 +9312,7 @@ client.log_streams.get(
 </dl>
 </details>
 
-<details><summary><code>client.log_streams.<a href="src/auth0.management/log_streams/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.log_streams.<a href="src/auth0/management/log_streams/client.py#L548-L576">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -9581,18 +9339,7 @@ Delete a log stream.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.log_streams.delete(
-    id="id",
-)
-
+client.log_streams.delete(...)
 ```
 </dd>
 </dl>
@@ -9627,7 +9374,7 @@ client.log_streams.delete(
 </dl>
 </details>
 
-<details><summary><code>client.log_streams.<a href="src/auth0.management/log_streams/client.py">update</a>(...) -> UpdateLogStreamResponseContent</code></summary>
+<details><summary><code>client.log_streams.<a href="src/auth0/management/log_streams/client.py#L578-L715">update</a>(...) -> UpdateLogStreamResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -9727,18 +9474,7 @@ Note: For log streams of type `eventbridge` and `eventgrid`, updating the `sink`
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.log_streams.update(
-    id="id",
-)
-
+client.log_streams.update(...)
 ```
 </dd>
 </dl>
@@ -9822,7 +9558,7 @@ client.log_streams.update(
 </details>
 
 ## Logs
-<details><summary><code>client.logs.<a href="src/auth0.management/logs/client.py">list</a>(...) -> ListLogOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.logs.<a href="src/auth0/management/logs/client.py#L29-L133">list</a>(...) -> ListLogOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -9874,24 +9610,7 @@ Auth0 [limits the number of logs](https://auth0.com/docs/logs/retrieve-log-event
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.logs.list(
-    page=1,
-    per_page=1,
-    sort="sort",
-    fields="fields",
-    include_fields=True,
-    include_totals=True,
-    search="search",
-)
-
+client.logs.list(...)
 ```
 </dd>
 </dl>
@@ -9978,7 +9697,7 @@ Values specified without quotes are matched using a case insensitive 'starts wit
 </dl>
 </details>
 
-<details><summary><code>client.logs.<a href="src/auth0.management/logs/client.py">get</a>(...) -> GetLogResponseContent</code></summary>
+<details><summary><code>client.logs.<a href="src/auth0/management/logs/client.py#L135-L164">get</a>(...) -> GetLogResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -10005,18 +9724,7 @@ Retrieve an individual log event.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.logs.get(
-    id="id",
-)
-
+client.logs.get(...)
 ```
 </dd>
 </dl>
@@ -10052,7 +9760,7 @@ client.logs.get(
 </details>
 
 ## NetworkAcls
-<details><summary><code>client.network_acls.<a href="src/auth0.management/network_acls/client.py">list</a>(...) -> ListNetworkAclsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.network_acls.<a href="src/auth0/management/network_acls/client.py#L35-L85">list</a>(...) -> ListNetworkAclsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -10079,20 +9787,7 @@ Get all access control list entries for your client.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.network_acls.list(
-    page=1,
-    per_page=1,
-    include_totals=True,
-)
-
+client.network_acls.list(...)
 ```
 </dd>
 </dl>
@@ -10143,7 +9838,7 @@ client.network_acls.list(
 </dl>
 </details>
 
-<details><summary><code>client.network_acls.<a href="src/auth0.management/network_acls/client.py">create</a>(...)</code></summary>
+<details><summary><code>client.network_acls.<a href="src/auth0/management/network_acls/client.py#L87-L137">create</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -10170,23 +9865,7 @@ Create a new access control list for your client.
 <dd>
 
 ```python
-from auth0.management import Auth0, NetworkAclRule, NetworkAclAction
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.network_acls.create(
-    description="description",
-    active=True,
-    rule=NetworkAclRule(
-        action=NetworkAclAction(),
-        scope="management",
-    ),
-)
-
+client.network_acls.create(...)
 ```
 </dd>
 </dl>
@@ -10245,7 +9924,7 @@ client.network_acls.create(
 </dl>
 </details>
 
-<details><summary><code>client.network_acls.<a href="src/auth0.management/network_acls/client.py">get</a>(...) -> GetNetworkAclsResponseContent</code></summary>
+<details><summary><code>client.network_acls.<a href="src/auth0/management/network_acls/client.py#L139-L168">get</a>(...) -> GetNetworkAclsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -10272,18 +9951,7 @@ Get a specific access control list entry for your client.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.network_acls.get(
-    id="id",
-)
-
+client.network_acls.get(...)
 ```
 </dd>
 </dl>
@@ -10318,7 +9986,7 @@ client.network_acls.get(
 </dl>
 </details>
 
-<details><summary><code>client.network_acls.<a href="src/auth0.management/network_acls/client.py">set</a>(...) -> SetNetworkAclsResponseContent</code></summary>
+<details><summary><code>client.network_acls.<a href="src/auth0/management/network_acls/client.py#L170-L226">set</a>(...) -> SetNetworkAclsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -10345,24 +10013,7 @@ Update existing access control list for your client.
 <dd>
 
 ```python
-from auth0.management import Auth0, NetworkAclRule, NetworkAclAction
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.network_acls.set(
-    id="id",
-    description="description",
-    active=True,
-    rule=NetworkAclRule(
-        action=NetworkAclAction(),
-        scope="management",
-    ),
-)
-
+client.network_acls.set(...)
 ```
 </dd>
 </dl>
@@ -10429,7 +10080,7 @@ client.network_acls.set(
 </dl>
 </details>
 
-<details><summary><code>client.network_acls.<a href="src/auth0.management/network_acls/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.network_acls.<a href="src/auth0/management/network_acls/client.py#L228-L256">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -10456,18 +10107,7 @@ Delete existing access control list for your client.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.network_acls.delete(
-    id="id",
-)
-
+client.network_acls.delete(...)
 ```
 </dd>
 </dl>
@@ -10502,7 +10142,7 @@ client.network_acls.delete(
 </dl>
 </details>
 
-<details><summary><code>client.network_acls.<a href="src/auth0.management/network_acls/client.py">update</a>(...) -> UpdateNetworkAclResponseContent</code></summary>
+<details><summary><code>client.network_acls.<a href="src/auth0/management/network_acls/client.py#L258-L308">update</a>(...) -> UpdateNetworkAclResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -10529,18 +10169,7 @@ Update existing access control list for your client.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.network_acls.update(
-    id="id",
-)
-
+client.network_acls.update(...)
 ```
 </dd>
 </dl>
@@ -10607,604 +10236,8 @@ client.network_acls.update(
 </dl>
 </details>
 
-## OrganizationTemplates
-<details><summary><code>client.organization_templates.<a href="src/auth0.management/organization_templates/client.py">list</a>(...) -> ListOrganizationTemplatesPaginatedResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve a list of Organization Templates. This endpoint supports Checkpoint pagination. Results are returned in a stable order, sorted by their identifier (`id`) in ascending order.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organization_templates.list(
-    from_="from",
-    take=1,
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**from:** `typing.Optional[str]` — Optional Id from which to start selection.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**take:** `typing.Optional[int]` — Number of results per page. Defaults to 5. Values greater than 10 are capped at 10.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.organization_templates.<a href="src/auth0.management/organization_templates/client.py">create</a>(...) -> OrganizationTemplate</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create an Organization Template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organization_templates.create(
-    name="name",
-    organization_deletion_behavior="allow",
-    enforce_permission_ceiling=True,
-    enforce_self_assignment_restriction=True,
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**name:** `str` — The name of the organization template.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**organization_deletion_behavior:** `OrganizationDeletionBehaviorEnum` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enforce_permission_ceiling:** `bool` — Whether to enforce permission ceiling for organizations using this template.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enforce_self_assignment_restriction:** `bool` — Whether to enforce self-assignment restrictions for organizations using this template.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**is_default:** `typing.Optional[bool]` — Whether this is the default template applied to new organizations.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**connection_deletion_behavior:** `typing.Optional[ConnectionDeletionBehaviorEnum]` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**connection_profile_id:** `typing.Optional[str]` — The connection profile to apply to new connections.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**user_attribute_profile_id:** `typing.Optional[str]` — The user attribute profile to apply to organizations.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**allowed_strategies:** `typing.Optional[typing.List[OrganizationTemplateAllowedStrategyEnum]]` — List of allowed connection strategies for this template.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**invitation_landing_client_id:** `typing.Optional[str]` — The client ID for the invitation landing page.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**admin_roles_assignment:** `typing.Optional[typing.List[str]]` — Default admin roles to assign to organization creators.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**use_for_organization_discovery:** `typing.Optional[OrganizationTemplateUseForOrganizationDiscovery]` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**role_visibility_policy:** `typing.Optional[OrganizationTemplateRoleVisibilityPolicy]` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.organization_templates.<a href="src/auth0.management/organization_templates/client.py">get</a>(...) -> OrganizationTemplate</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve details about a single Organization Template specified by ID.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organization_templates.get(
-    id="id",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `str` — Organization Template identifier.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.organization_templates.<a href="src/auth0.management/organization_templates/client.py">update</a>(...) -> OrganizationTemplate</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update the details of a specific Organization Template.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organization_templates.update(
-    id="id",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `str` — Organization Template identifier.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `typing.Optional[str]` — The name of the organization template.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**is_default:** `typing.Optional[bool]` — Whether this is the default template applied to new organizations.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**organization_deletion_behavior:** `typing.Optional[OrganizationDeletionBehaviorEnum]` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**connection_deletion_behavior:** `typing.Optional[ConnectionDeletionBehaviorEnum]` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enforce_permission_ceiling:** `typing.Optional[bool]` — Whether to enforce permission ceiling for organizations using this template.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**enforce_self_assignment_restriction:** `typing.Optional[bool]` — Whether to enforce self-assignment restrictions for organizations using this template.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**connection_profile_id:** `typing.Optional[str]` — The connection profile to apply to new connections.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**user_attribute_profile_id:** `typing.Optional[str]` — The user attribute profile to apply to organizations.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**allowed_strategies:** `typing.Optional[typing.List[OrganizationTemplateAllowedStrategyEnum]]` — List of allowed connection strategies for this template.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**invitation_landing_client_id:** `typing.Optional[str]` — The client ID for the invitation landing page.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**admin_roles_assignment:** `typing.Optional[typing.List[str]]` — Default admin roles to assign to organization creators.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**use_for_organization_discovery:** `typing.Optional[OrganizationTemplateUseForOrganizationDiscovery]` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**role_visibility_policy:** `typing.Optional[OrganizationTemplateRoleVisibilityPolicy]` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.organization_templates.<a href="src/auth0.management/organization_templates/client.py">list_organizations</a>(...) -> ListTemplateOrganizationsPaginatedResponseContent</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve a list of organizations assigned to an Organization Template. This endpoint supports Checkpoint pagination. Results are returned in a stable order, sorted by their identifier (`id`) in ascending order.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organization_templates.list_organizations(
-    id="id",
-    from_="from",
-    take=1,
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `str` — The ID of the organization template.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**from:** `typing.Optional[str]` — Optional Id from which to start selection.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**take:** `typing.Optional[int]` — Number of results per page. Defaults to 5. Values greater than 10 are capped at 10.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Organizations
-<details><summary><code>client.organizations.<a href="src/auth0.management/organizations/client.py">list</a>(...) -> ListOrganizationsPaginatedResponseContent</code></summary>
+<details><summary><code>client.organizations.<a href="src/auth0/management/organizations/client.py#L67-L148">list</a>(...) -> ListOrganizationsPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -11247,22 +10280,7 @@ To search by checkpoint, use the following parameters:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.list(
-    include_totals=True,
-    from_="from",
-    take=1,
-    sort="sort",
-    include_client_association_for="include_client_association_for",
-)
-
+client.organizations.list(...)
 ```
 </dd>
 </dl>
@@ -11329,7 +10347,7 @@ client.organizations.list(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/auth0.management/organizations/client.py">create</a>(...) -> CreateOrganizationResponseContent</code></summary>
+<details><summary><code>client.organizations.<a href="src/auth0/management/organizations/client.py#L150-L218">create</a>(...) -> CreateOrganizationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -11356,18 +10374,7 @@ Create a new Organization within your tenant.  To learn more about Organization 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.create(
-    name="name",
-)
-
+client.organizations.create(...)
 ```
 </dd>
 </dl>
@@ -11458,7 +10465,7 @@ client.organizations.create(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/auth0.management/organizations/client.py">get_by_name</a>(...) -> GetOrganizationByNameResponseContent</code></summary>
+<details><summary><code>client.organizations.<a href="src/auth0/management/organizations/client.py#L220-L251">get_by_name</a>(...) -> GetOrganizationByNameResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -11485,18 +10492,7 @@ Retrieve details about a single Organization specified by name.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.get_by_name(
-    name="name",
-)
-
+client.organizations.get_by_name(...)
 ```
 </dd>
 </dl>
@@ -11531,7 +10527,115 @@ client.organizations.get_by_name(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/auth0.management/organizations/client.py">get</a>(...) -> GetOrganizationResponseContent</code></summary>
+<details><summary><code>client.organizations.<a href="src/auth0/management/organizations/client.py#L253-L327">search</a>(...) -> SearchOrganizationsPaginatedResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve details of organizations matching a search criteria. It is possible to:
+
+- Specify a search criteria for organizations
+- Search via `name`
+- Search via `display_name`
+- Substring matching (`contains` and `ends-with`) requires at least 3 characters
+- Use wildcards
+
+The `q` query parameter can be used to get organizations that match the specified criteria on `name` OR `display_name`.
+
+This endpoint supports SCIM or Lucene filter syntax with low-latency, cursor-based pagination. Use the `parser` parameter to specify "scim" or "lucene" syntax (default: "lucene").
+
+Results are eventually consistent and may not reflect recent updates immediately.
+
+**Sortable fields:** `name`, `display_name`, `created_at` (ascending only). Defaults to insertion order (oldest first).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.organizations.search(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `typing.Optional[str]` — Filter expression in SCIM or Lucene syntax (depending on parser parameter, default: Lucene). Lucene examples: `name:acme*`, `display_name:*auth*`. SCIM examples: `name eq "Auth0"`, `display_name sw "auth" and created_at gt "2024-01-01"`. SCIM operators: eq, ne, sw, ew, co, pr, gt, ge, lt, le, and, or. <br /><br /><b>Supported Fields</b>:<ul><li><i>id</i> - Organization ID (case-sensitive, exact match)</li><li><i>name</i> - Organization name (supports contains, starts-with, ends-with operators; sortable)</li><li><i>display_name</i> - Organization display name (supports contains, starts-with, ends-with operators; sortable)</li><li><i>created_at</i> - Creation timestamp (supports date range operators; sortable)</li><li><i>metadata.{key}</i> - Filter by organization metadata key-value pairs</li></ul>Maximum 5 filter operations per query. Results are eventually consistent and may not reflect recent updates.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parser:** `typing.Optional[SearchParserEnum]` — Query parser to use for the filter expression. Use "scim" for SCIM filter syntax or "lucene" for Lucene query syntax (default).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `typing.Optional[int]` — Maximum number of results to return per page (1-100). Defaults to 50.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `typing.Optional[str]` — Cursor for the next page of results. Use the value from the next field in the previous response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[OrganizationSortFieldEnum]` — Field name to sort results by in ascending order only. Defaults to insertion order (oldest first) if not provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.organizations.<a href="src/auth0/management/organizations/client.py#L329-L360">get</a>(...) -> GetOrganizationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -11558,18 +10662,7 @@ Retrieve details about a single Organization specified by ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.get(
-    id="id",
-)
-
+client.organizations.get(...)
 ```
 </dd>
 </dl>
@@ -11604,7 +10697,7 @@ client.organizations.get(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/auth0.management/organizations/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.organizations.<a href="src/auth0/management/organizations/client.py#L362-L392">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -11633,18 +10726,7 @@ Remove an Organization from your tenant.  This action cannot be undone.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.delete(
-    id="id",
-)
-
+client.organizations.delete(...)
 ```
 </dd>
 </dl>
@@ -11679,7 +10761,7 @@ client.organizations.delete(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.<a href="src/auth0.management/organizations/client.py">update</a>(...) -> UpdateOrganizationResponseContent</code></summary>
+<details><summary><code>client.organizations.<a href="src/auth0/management/organizations/client.py#L394-L462">update</a>(...) -> UpdateOrganizationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -11706,18 +10788,7 @@ Update the details of a specific [Organization](https://auth0.com/docs/manage-us
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.update(
-    id="id",
-)
-
+client.organizations.update(...)
 ```
 </dd>
 </dl>
@@ -11808,24 +10879,10 @@ client.organizations.update(
 </dl>
 </details>
 
-## Prompts
-<details><summary><code>client.prompts.<a href="src/auth0.management/prompts/client.py">get_settings</a>() -> GetSettingsResponseContent</code></summary>
+## Portals
+<details><summary><code>client.portals.<a href="src/auth0/management/portals/client.py#L40-L62">list</a>() -> ListPortalsResponseContent</code></summary>
 <dl>
 <dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve details of the Universal Login configuration of your tenant. This includes the <a href="https://auth0.com/docs/authenticate/login/auth0-universal-login/identifier-first">Identifier First Authentication</a> and <a href="https://auth0.com/docs/secure/multi-factor-authentication/fido-authentication-with-webauthn/configure-webauthn-device-biometrics-for-mfa">WebAuthn with Device Biometrics for MFA</a> features.
-</dd>
-</dl>
-</dd>
-</dl>
 
 #### 🔌 Usage
 
@@ -11836,16 +10893,7 @@ Retrieve details of the Universal Login configuration of your tenant. This inclu
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.prompts.get_settings()
-
+client.portals.list()
 ```
 </dd>
 </dl>
@@ -11872,7 +10920,342 @@ client.prompts.get_settings()
 </dl>
 </details>
 
-<details><summary><code>client.prompts.<a href="src/auth0.management/prompts/client.py">update_settings</a>(...) -> UpdateSettingsResponseContent</code></summary>
+<details><summary><code>client.portals.<a href="src/auth0/management/portals/client.py#L64-L124">create</a>(...) -> Portal</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.portals.create(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**slug:** `PortalSlug` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `PortalName` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**client:** `PortalClientSecretPostRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**navigation:** `typing.Optional[PortalNavigation]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pages:** `typing.Optional[PortalPagesByType]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**custom_code:** `typing.Optional[PortalCustomCode]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.portals.<a href="src/auth0/management/portals/client.py#L126-L152">get</a>(...) -> Portal</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.portals.get(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `PortalId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.portals.<a href="src/auth0/management/portals/client.py#L154-L179">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.portals.delete(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `PortalId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.portals.<a href="src/auth0/management/portals/client.py#L181-L239">update</a>(...) -> Portal</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.portals.update(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `PortalId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**slug:** `typing.Optional[PortalSlug]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[PortalName]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**client:** `typing.Optional[PortalClientSecretPostRequest]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**navigation:** `typing.Optional[PortalNavigationNullable]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pages:** `typing.Optional[PortalPagesByTypeNullable]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**custom_code:** `typing.Optional[PortalCustomCodeNullable]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Prompts
+<details><summary><code>client.prompts.<a href="src/auth0/management/prompts/client.py#L41-L65">get_settings</a>() -> GetSettingsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve details of the Universal Login configuration of your tenant. This includes the <a href="https://auth0.com/docs/authenticate/login/auth0-universal-login/identifier-first">Identifier First Authentication</a> and <a href="https://auth0.com/docs/secure/multi-factor-authentication/fido-authentication-with-webauthn/configure-webauthn-device-biometrics-for-mfa">WebAuthn with Device Biometrics for MFA</a> features.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.prompts.get_settings()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.prompts.<a href="src/auth0/management/prompts/client.py#L67-L111">update_settings</a>(...) -> UpdateSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -11899,16 +11282,7 @@ Update the Universal Login configuration of your tenant. This includes the <a hr
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.prompts.update_settings()
-
+client.prompts.update_settings(...)
 ```
 </dd>
 </dl>
@@ -11960,7 +11334,7 @@ client.prompts.update_settings()
 </details>
 
 ## RateLimitPolicies
-<details><summary><code>client.rate_limit_policies.<a href="src/auth0.management/rate_limit_policies/client.py">list</a>(...) -> ListRateLimitPoliciesPaginatedResponseContent</code></summary>
+<details><summary><code>client.rate_limit_policies.<a href="src/auth0/management/rate_limit_policies/client.py#L40-L103">list</a>(...) -> ListRateLimitPoliciesPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -11973,22 +11347,7 @@ client.prompts.update_settings()
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rate_limit_policies.list(
-    resource="oauth_authentication_api",
-    consumer="client",
-    consumer_selector="consumer_selector",
-    take=1,
-    from_="from",
-)
-
+client.rate_limit_policies.list(...)
 ```
 </dd>
 </dl>
@@ -12055,7 +11414,7 @@ client.rate_limit_policies.list(
 </dl>
 </details>
 
-<details><summary><code>client.rate_limit_policies.<a href="src/auth0.management/rate_limit_policies/client.py">create</a>(...) -> CreateRateLimitPolicyResponseContent</code></summary>
+<details><summary><code>client.rate_limit_policies.<a href="src/auth0/management/rate_limit_policies/client.py#L105-L157">create</a>(...) -> CreateRateLimitPolicyResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -12068,23 +11427,7 @@ client.rate_limit_policies.list(
 <dd>
 
 ```python
-from auth0.management import Auth0, RateLimitPolicyConfigurationZero
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rate_limit_policies.create(
-    resource="oauth_authentication_api",
-    consumer="client",
-    consumer_selector="consumer_selector",
-    configuration=RateLimitPolicyConfigurationZero(
-        action="allow",
-    ),
-)
-
+client.rate_limit_policies.create(...)
 ```
 </dd>
 </dl>
@@ -12143,7 +11486,7 @@ client.rate_limit_policies.create(
 </dl>
 </details>
 
-<details><summary><code>client.rate_limit_policies.<a href="src/auth0.management/rate_limit_policies/client.py">get</a>(...) -> GetRateLimitPolicyResponseContent</code></summary>
+<details><summary><code>client.rate_limit_policies.<a href="src/auth0/management/rate_limit_policies/client.py#L159-L188">get</a>(...) -> GetRateLimitPolicyResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -12156,18 +11499,7 @@ client.rate_limit_policies.create(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rate_limit_policies.get(
-    id="id",
-)
-
+client.rate_limit_policies.get(...)
 ```
 </dd>
 </dl>
@@ -12202,7 +11534,7 @@ client.rate_limit_policies.get(
 </dl>
 </details>
 
-<details><summary><code>client.rate_limit_policies.<a href="src/auth0.management/rate_limit_policies/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.rate_limit_policies.<a href="src/auth0/management/rate_limit_policies/client.py#L190-L216">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -12215,18 +11547,7 @@ client.rate_limit_policies.get(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rate_limit_policies.delete(
-    id="id",
-)
-
+client.rate_limit_policies.delete(...)
 ```
 </dd>
 </dl>
@@ -12261,7 +11582,7 @@ client.rate_limit_policies.delete(
 </dl>
 </details>
 
-<details><summary><code>client.rate_limit_policies.<a href="src/auth0.management/rate_limit_policies/client.py">update</a>(...) -> UpdateRateLimitPolicyResponseContent</code></summary>
+<details><summary><code>client.rate_limit_policies.<a href="src/auth0/management/rate_limit_policies/client.py#L218-L256">update</a>(...) -> UpdateRateLimitPolicyResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -12274,21 +11595,7 @@ client.rate_limit_policies.delete(
 <dd>
 
 ```python
-from auth0.management import Auth0, PatchRateLimitPolicyConfigurationRequestContentZero
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rate_limit_policies.update(
-    id="id",
-    configuration=PatchRateLimitPolicyConfigurationRequestContentZero(
-        action="allow",
-    ),
-)
-
+client.rate_limit_policies.update(...)
 ```
 </dd>
 </dl>
@@ -12332,7 +11639,7 @@ client.rate_limit_policies.update(
 </details>
 
 ## RefreshTokens
-<details><summary><code>client.refresh_tokens.<a href="src/auth0.management/refresh_tokens/client.py">list</a>(...) -> GetRefreshTokensPaginatedResponseContent</code></summary>
+<details><summary><code>client.refresh_tokens.<a href="src/auth0/management/refresh_tokens/client.py#L34-L105">list</a>(...) -> GetRefreshTokensPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -12359,23 +11666,7 @@ Retrieve a paginated list of refresh tokens for a specific user, with optional f
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.refresh_tokens.list(
-    user_id="user_id",
-    client_id="client_id",
-    from_="from",
-    take=1,
-    fields="fields",
-    include_fields=True,
-)
-
+client.refresh_tokens.list(...)
 ```
 </dd>
 </dl>
@@ -12450,7 +11741,7 @@ client.refresh_tokens.list(
 </dl>
 </details>
 
-<details><summary><code>client.refresh_tokens.<a href="src/auth0.management/refresh_tokens/client.py">revoke</a>(...)</code></summary>
+<details><summary><code>client.refresh_tokens.<a href="src/auth0/management/refresh_tokens/client.py#L107-L152">revoke</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -12477,16 +11768,7 @@ Revoke refresh tokens in bulk by ID list, user, user+client, or user+client+audi
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.refresh_tokens.revoke()
-
+client.refresh_tokens.revoke(...)
 ```
 </dd>
 </dl>
@@ -12545,7 +11827,7 @@ client.refresh_tokens.revoke()
 </dl>
 </details>
 
-<details><summary><code>client.refresh_tokens.<a href="src/auth0.management/refresh_tokens/client.py">get</a>(...) -> GetRefreshTokenResponseContent</code></summary>
+<details><summary><code>client.refresh_tokens.<a href="src/auth0/management/refresh_tokens/client.py#L154-L185">get</a>(...) -> GetRefreshTokenResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -12572,18 +11854,7 @@ Retrieve refresh token information.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.refresh_tokens.get(
-    id="id",
-)
-
+client.refresh_tokens.get(...)
 ```
 </dd>
 </dl>
@@ -12618,7 +11889,7 @@ client.refresh_tokens.get(
 </dl>
 </details>
 
-<details><summary><code>client.refresh_tokens.<a href="src/auth0.management/refresh_tokens/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.refresh_tokens.<a href="src/auth0/management/refresh_tokens/client.py#L187-L215">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -12645,18 +11916,7 @@ Delete a refresh token by its ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.refresh_tokens.delete(
-    id="id",
-)
-
+client.refresh_tokens.delete(...)
 ```
 </dd>
 </dl>
@@ -12691,7 +11951,7 @@ client.refresh_tokens.delete(
 </dl>
 </details>
 
-<details><summary><code>client.refresh_tokens.<a href="src/auth0.management/refresh_tokens/client.py">update</a>(...) -> UpdateRefreshTokenResponseContent</code></summary>
+<details><summary><code>client.refresh_tokens.<a href="src/auth0/management/refresh_tokens/client.py#L217-L257">update</a>(...) -> UpdateRefreshTokenResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -12718,18 +11978,7 @@ Update a refresh token by its ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.refresh_tokens.update(
-    id="id",
-)
-
+client.refresh_tokens.update(...)
 ```
 </dd>
 </dl>
@@ -12773,7 +12022,7 @@ client.refresh_tokens.update(
 </details>
 
 ## ResourceServers
-<details><summary><code>client.resource_servers.<a href="src/auth0.management/resource_servers/client.py">list</a>(...) -> ListResourceServerOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.resource_servers.<a href="src/auth0/management/resource_servers/client.py#L51-L116">list</a>(...) -> ListResourceServerOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -12800,24 +12049,7 @@ Retrieve details of all APIs associated with your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.resource_servers.list(
-    identifiers=[
-        "identifiers"
-    ],
-    page=1,
-    per_page=1,
-    include_totals=True,
-    include_fields=True,
-)
-
+client.resource_servers.list(...)
 ```
 </dd>
 </dl>
@@ -12884,7 +12116,7 @@ client.resource_servers.list(
 </dl>
 </details>
 
-<details><summary><code>client.resource_servers.<a href="src/auth0.management/resource_servers/client.py">create</a>(...) -> CreateResourceServerResponseContent</code></summary>
+<details><summary><code>client.resource_servers.<a href="src/auth0/management/resource_servers/client.py#L118-L254">create</a>(...) -> CreateResourceServerResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -12911,18 +12143,7 @@ Create a new API associated with your tenant. Note that all new APIs must be reg
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.resource_servers.create(
-    identifier="identifier",
-)
-
+client.resource_servers.create(...)
 ```
 </dd>
 </dl>
@@ -13009,6 +12230,14 @@ client.resource_servers.create(
 <dl>
 <dd>
 
+**token_lifetime_for_anonymous_access_tokens:** `typing.Optional[int]` — Expiration value (in seconds) for anonymous-session access tokens issued for this API.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **token_dialect:** `typing.Optional[ResourceServerTokenDialectSchemaEnum]` 
     
 </dd>
@@ -13033,6 +12262,14 @@ client.resource_servers.create(
 <dl>
 <dd>
 
+**access_token:** `typing.Optional[ResourceServerAccessToken]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **token_encryption:** `typing.Optional[ResourceServerTokenEncryption]` 
     
 </dd>
@@ -13042,6 +12279,14 @@ client.resource_servers.create(
 <dd>
 
 **consent_policy:** `typing.Optional[ResourceServerConsentPolicyEnum]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**require_consent_non_repudiation:** `typing.Optional[bool]` — When true, the resource server requires every consent approval to be digitally signed, so the approver cannot later deny a consent they granted. When false, consent decisions do not need a signature. Defaults to false. A configured value is still returned even after the related entitlement is disabled.
     
 </dd>
 </dl>
@@ -13081,6 +12326,22 @@ client.resource_servers.create(
 <dl>
 <dd>
 
+**agent_subject_claims:** `typing.Optional[ResourceServerAgentSubjectClaimsSchemaEnum]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**type:** `typing.Optional[ResourceServerTypeEnum]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -13093,7 +12354,120 @@ client.resource_servers.create(
 </dl>
 </details>
 
-<details><summary><code>client.resource_servers.<a href="src/auth0.management/resource_servers/client.py">get</a>(...) -> GetResourceServerResponseContent</code></summary>
+<details><summary><code>client.resource_servers.<a href="src/auth0/management/resource_servers/client.py#L256-L336">search</a>(...) -> SearchResourceServersResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search resource servers using SCIM or Lucene filter syntax with low-latency, eventually consistent results. Use the parser parameter to specify "scim" or "lucene" syntax (default: "lucene"). This endpoint provides an alternative to the standard GET /resource-servers endpoint with better performance for complex queries.
+Results may not reflect recent updates immediately.
+
+The `signing_secret` field is not supported by this endpoint.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.resource_servers.search(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `typing.Optional[str]` — Filter expression in SCIM or Lucene syntax (depending on parser parameter). SCIM examples: `name eq "My API"`, `identifier sw "https://"`. SCIM operators: eq, ne, sw, ew, co, pr, gt, ge, lt, le, and, or. <br /><br /><b>Supported Fields</b>:<ul><li><i>id</i> - Filter by resource server ID</li><li><i>identifier</i> - Filter by resource server identifier</li><li><i>name</i> - Filter by resource server name</li><li><i>updated_at</i> - Filter by last update date</li></ul>Maximum 5 filter operations per query. Results are eventually consistent and may not reflect recent updates.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parser:** `typing.Optional[SearchParserEnum]` — Query parser to use for the filter expression. Use "scim" for SCIM filter syntax or "lucene" for Lucene query syntax (default).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `typing.Optional[str]` — Comma-separated list of fields to include or exclude in the response. Works with the include_fields parameter to control projection mode.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**include_fields:** `typing.Optional[bool]` — Controls field projection mode. Set to true to include only fields specified in the fields parameter. Set to false to exclude fields specified in the fields parameter. Defaults to true if not specified.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `typing.Optional[int]` — Maximum number of results to return per page (1-100). Defaults to 50.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `typing.Optional[str]` — Cursor for the next page of results. Use the value from the next field in the previous response.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[ResourceServerSortFieldEnum]` — Field name to sort results by in ascending order only. Defaults to insertion order (oldest first) if not provided.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.resource_servers.<a href="src/auth0/management/resource_servers/client.py#L338-L377">get</a>(...) -> GetResourceServerResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -13120,19 +12494,7 @@ Retrieve <a href="https://auth0.com/docs/apis">API</a> details with the given ID
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.resource_servers.get(
-    id="id",
-    include_fields=True,
-)
-
+client.resource_servers.get(...)
 ```
 </dd>
 </dl>
@@ -13175,7 +12537,7 @@ client.resource_servers.get(
 </dl>
 </details>
 
-<details><summary><code>client.resource_servers.<a href="src/auth0.management/resource_servers/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.resource_servers.<a href="src/auth0/management/resource_servers/client.py#L379-L407">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -13202,18 +12564,7 @@ Delete an existing API by ID. For more information, read <a href="https://www.au
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.resource_servers.delete(
-    id="id",
-)
-
+client.resource_servers.delete(...)
 ```
 </dd>
 </dl>
@@ -13248,7 +12599,7 @@ client.resource_servers.delete(
 </dl>
 </details>
 
-<details><summary><code>client.resource_servers.<a href="src/auth0.management/resource_servers/client.py">update</a>(...) -> UpdateResourceServerResponseContent</code></summary>
+<details><summary><code>client.resource_servers.<a href="src/auth0/management/resource_servers/client.py#L409-L545">update</a>(...) -> UpdateResourceServerResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -13275,18 +12626,7 @@ Change an existing API setting by resource server ID. For more information, read
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.resource_servers.update(
-    id="id",
-)
-
+client.resource_servers.update(...)
 ```
 </dd>
 </dl>
@@ -13381,6 +12721,14 @@ client.resource_servers.update(
 <dl>
 <dd>
 
+**token_lifetime_for_anonymous_access_tokens:** `typing.Optional[int]` — Expiration value (in seconds) for anonymous-session access tokens issued for this API.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **token_dialect:** `typing.Optional[ResourceServerTokenDialectSchemaEnum]` 
     
 </dd>
@@ -13397,6 +12745,14 @@ client.resource_servers.update(
 <dl>
 <dd>
 
+**access_token:** `typing.Optional[ResourceServerAccessToken]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **token_encryption:** `typing.Optional[ResourceServerTokenEncryption]` 
     
 </dd>
@@ -13406,6 +12762,14 @@ client.resource_servers.update(
 <dd>
 
 **consent_policy:** `typing.Optional[ResourceServerConsentPolicyEnum]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**require_consent_non_repudiation:** `typing.Optional[bool]` — When true, the resource server requires every consent approval to be digitally signed, so the approver cannot later deny a consent they granted. When false, consent decisions do not need a signature. Defaults to false. A configured value is still returned even after the related entitlement is disabled.
     
 </dd>
 </dl>
@@ -13445,6 +12809,22 @@ client.resource_servers.update(
 <dl>
 <dd>
 
+**agent_subject_claims:** `typing.Optional[ResourceServerAgentSubjectClaimsSchemaEnum]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**type:** `typing.Optional[ResourceServerTypeEnum]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -13458,7 +12838,7 @@ client.resource_servers.update(
 </details>
 
 ## Roles
-<details><summary><code>client.roles.<a href="src/auth0.management/roles/client.py">list</a>(...) -> ListRolesOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.roles.<a href="src/auth0/management/roles/client.py#L46-L119">list</a>(...) -> ListRolesOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -13470,7 +12850,7 @@ client.resource_servers.update(
 <dl>
 <dd>
 
-Retrieve detailed list of user roles created in your tenant.
+Retrieve a list of roles. Includes roles created in your tenant and, when `owner_id=auth0` is supplied, Auth0-managed System Roles.
 
 **Note**: The returned list does not include standard roles available for tenant members, such as Admin or Support Access.
 </dd>
@@ -13487,23 +12867,7 @@ Retrieve detailed list of user roles created in your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.list(
-    per_page=1,
-    page=1,
-    include_totals=True,
-    name_filter="name_filter",
-    type="tenant",
-    owner_id="owner_id",
-)
-
+client.roles.list(...)
 ```
 </dd>
 </dl>
@@ -13558,7 +12922,7 @@ client.roles.list(
 <dl>
 <dd>
 
-**owner_id:** `typing.Optional[str]` — Filter organization-level roles by owner ID. Required when type is "organization".
+**owner_id:** `typing.Optional[RoleOwnerIdFilter]` — Filter organization-level roles by owner ID. Use an organization ID to filter that organization's roles, or "auth0" to retrieve Auth0-managed System Roles. Required when type is "organization".
     
 </dd>
 </dl>
@@ -13578,7 +12942,7 @@ client.roles.list(
 </dl>
 </details>
 
-<details><summary><code>client.roles.<a href="src/auth0.management/roles/client.py">create</a>(...) -> CreateRoleResponseContent</code></summary>
+<details><summary><code>client.roles.<a href="src/auth0/management/roles/client.py#L121-L171">create</a>(...) -> CreateRoleResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -13607,18 +12971,7 @@ Create a user role for [Role-Based Access Control](https://auth0.com/docs/manage
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.create(
-    name="name",
-)
-
+client.roles.create(...)
 ```
 </dd>
 </dl>
@@ -13677,7 +13030,7 @@ client.roles.create(
 </dl>
 </details>
 
-<details><summary><code>client.roles.<a href="src/auth0.management/roles/client.py">get</a>(...) -> GetRoleResponseContent</code></summary>
+<details><summary><code>client.roles.<a href="src/auth0/management/roles/client.py#L173-L202">get</a>(...) -> GetRoleResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -13704,18 +13057,7 @@ Retrieve details about a specific [user role](https://auth0.com/docs/manage-user
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.get(
-    id="id",
-)
-
+client.roles.get(...)
 ```
 </dd>
 </dl>
@@ -13750,7 +13092,7 @@ client.roles.get(
 </dl>
 </details>
 
-<details><summary><code>client.roles.<a href="src/auth0.management/roles/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.roles.<a href="src/auth0/management/roles/client.py#L204-L232">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -13777,18 +13119,7 @@ Delete a specific [user role](https://auth0.com/docs/manage-users/access-control
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.delete(
-    id="id",
-)
-
+client.roles.delete(...)
 ```
 </dd>
 </dl>
@@ -13823,7 +13154,7 @@ client.roles.delete(
 </dl>
 </details>
 
-<details><summary><code>client.roles.<a href="src/auth0.management/roles/client.py">update</a>(...) -> UpdateRoleResponseContent</code></summary>
+<details><summary><code>client.roles.<a href="src/auth0/management/roles/client.py#L234-L276">update</a>(...) -> UpdateRoleResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -13850,18 +13181,7 @@ Modify the details of a specific [user role](https://auth0.com/docs/manage-users
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.update(
-    id="id",
-)
-
+client.roles.update(...)
 ```
 </dd>
 </dl>
@@ -13913,7 +13233,7 @@ client.roles.update(
 </details>
 
 ## Rules
-<details><summary><code>client.rules.<a href="src/auth0.management/rules/client.py">list</a>(...) -> ListRulesOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.rules.<a href="src/auth0/management/rules/client.py#L34-L105">list</a>(...) -> ListRulesOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -13940,23 +13260,7 @@ Retrieve a filtered list of [rules](https://auth0.com/docs/rules). Accepts a lis
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rules.list(
-    page=1,
-    per_page=1,
-    include_totals=True,
-    enabled=True,
-    fields="fields",
-    include_fields=True,
-)
-
+client.rules.list(...)
 ```
 </dd>
 </dl>
@@ -14031,7 +13335,7 @@ client.rules.list(
 </dl>
 </details>
 
-<details><summary><code>client.rules.<a href="src/auth0.management/rules/client.py">create</a>(...) -> CreateRuleResponseContent</code></summary>
+<details><summary><code>client.rules.<a href="src/auth0/management/rules/client.py#L107-L158">create</a>(...) -> CreateRuleResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -14060,19 +13364,7 @@ Note: Changing a rule's stage of execution from the default `login_success` can 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rules.create(
-    name="name",
-    script="script",
-)
-
+client.rules.create(...)
 ```
 </dd>
 </dl>
@@ -14131,7 +13423,7 @@ client.rules.create(
 </dl>
 </details>
 
-<details><summary><code>client.rules.<a href="src/auth0.management/rules/client.py">get</a>(...) -> GetRuleResponseContent</code></summary>
+<details><summary><code>client.rules.<a href="src/auth0/management/rules/client.py#L160-L206">get</a>(...) -> GetRuleResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -14158,20 +13450,7 @@ Retrieve [rule](https://auth0.com/docs/rules) details. Accepts a list of fields 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rules.get(
-    id="id",
-    fields="fields",
-    include_fields=True,
-)
-
+client.rules.get(...)
 ```
 </dd>
 </dl>
@@ -14222,7 +13501,7 @@ client.rules.get(
 </dl>
 </details>
 
-<details><summary><code>client.rules.<a href="src/auth0.management/rules/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.rules.<a href="src/auth0/management/rules/client.py#L208-L236">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -14249,18 +13528,7 @@ Delete a rule.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rules.delete(
-    id="id",
-)
-
+client.rules.delete(...)
 ```
 </dd>
 </dl>
@@ -14295,7 +13563,7 @@ client.rules.delete(
 </dl>
 </details>
 
-<details><summary><code>client.rules.<a href="src/auth0.management/rules/client.py">update</a>(...) -> UpdateRuleResponseContent</code></summary>
+<details><summary><code>client.rules.<a href="src/auth0/management/rules/client.py#L238-L290">update</a>(...) -> UpdateRuleResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -14322,18 +13590,7 @@ Update an existing rule.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rules.update(
-    id="id",
-)
-
+client.rules.update(...)
 ```
 </dd>
 </dl>
@@ -14401,7 +13658,7 @@ client.rules.update(
 </details>
 
 ## RulesConfigs
-<details><summary><code>client.rules_configs.<a href="src/auth0.management/rules_configs/client.py">list</a>() -> typing.List[RulesConfig]</code></summary>
+<details><summary><code>client.rules_configs.<a href="src/auth0/management/rules_configs/client.py#L30-L56">list</a>() -> typing.List[RulesConfig]</code></summary>
 <dl>
 <dd>
 
@@ -14430,16 +13687,7 @@ Retrieve rules config variable keys.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.rules_configs.list()
-
 ```
 </dd>
 </dl>
@@ -14466,7 +13714,7 @@ client.rules_configs.list()
 </dl>
 </details>
 
-<details><summary><code>client.rules_configs.<a href="src/auth0.management/rules_configs/client.py">set</a>(...) -> SetRulesConfigResponseContent</code></summary>
+<details><summary><code>client.rules_configs.<a href="src/auth0/management/rules_configs/client.py#L58-L93">set</a>(...) -> SetRulesConfigResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -14493,19 +13741,7 @@ Sets a rules config variable.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rules_configs.set(
-    key="key",
-    value="value",
-)
-
+client.rules_configs.set(...)
 ```
 </dd>
 </dl>
@@ -14548,7 +13784,7 @@ client.rules_configs.set(
 </dl>
 </details>
 
-<details><summary><code>client.rules_configs.<a href="src/auth0.management/rules_configs/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.rules_configs.<a href="src/auth0/management/rules_configs/client.py#L95-L123">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -14575,18 +13811,7 @@ Delete a rules config variable identified by its key.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.rules_configs.delete(
-    key="key",
-)
-
+client.rules_configs.delete(...)
 ```
 </dd>
 </dl>
@@ -14622,7 +13847,7 @@ client.rules_configs.delete(
 </details>
 
 ## SelfServiceProfiles
-<details><summary><code>client.self_service_profiles.<a href="src/auth0.management/self_service_profiles/client.py">list</a>(...) -> ListSelfServiceProfilesPaginatedResponseContent</code></summary>
+<details><summary><code>client.self_service_profiles.<a href="src/auth0/management/self_service_profiles/client.py#L50-L100">list</a>(...) -> ListSelfServiceProfilesPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -14649,20 +13874,7 @@ Retrieves self-service profiles.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.self_service_profiles.list(
-    page=1,
-    per_page=1,
-    include_totals=True,
-)
-
+client.self_service_profiles.list(...)
 ```
 </dd>
 </dl>
@@ -14713,7 +13925,7 @@ client.self_service_profiles.list(
 </dl>
 </details>
 
-<details><summary><code>client.self_service_profiles.<a href="src/auth0.management/self_service_profiles/client.py">create</a>(...) -> CreateSelfServiceProfileResponseContent</code></summary>
+<details><summary><code>client.self_service_profiles.<a href="src/auth0/management/self_service_profiles/client.py#L102-L163">create</a>(...) -> CreateSelfServiceProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -14740,18 +13952,7 @@ Creates a self-service profile.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.self_service_profiles.create(
-    name="name",
-)
-
+client.self_service_profiles.create(...)
 ```
 </dd>
 </dl>
@@ -14826,7 +14027,7 @@ client.self_service_profiles.create(
 </dl>
 </details>
 
-<details><summary><code>client.self_service_profiles.<a href="src/auth0.management/self_service_profiles/client.py">get</a>(...) -> GetSelfServiceProfileResponseContent</code></summary>
+<details><summary><code>client.self_service_profiles.<a href="src/auth0/management/self_service_profiles/client.py#L165-L196">get</a>(...) -> GetSelfServiceProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -14853,18 +14054,7 @@ Retrieves a self-service profile by Id.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.self_service_profiles.get(
-    id="id",
-)
-
+client.self_service_profiles.get(...)
 ```
 </dd>
 </dl>
@@ -14899,7 +14089,7 @@ client.self_service_profiles.get(
 </dl>
 </details>
 
-<details><summary><code>client.self_service_profiles.<a href="src/auth0.management/self_service_profiles/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.self_service_profiles.<a href="src/auth0/management/self_service_profiles/client.py#L198-L226">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -14926,18 +14116,7 @@ Deletes a self-service profile by Id.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.self_service_profiles.delete(
-    id="id",
-)
-
+client.self_service_profiles.delete(...)
 ```
 </dd>
 </dl>
@@ -14972,7 +14151,7 @@ client.self_service_profiles.delete(
 </dl>
 </details>
 
-<details><summary><code>client.self_service_profiles.<a href="src/auth0.management/self_service_profiles/client.py">update</a>(...) -> UpdateSelfServiceProfileResponseContent</code></summary>
+<details><summary><code>client.self_service_profiles.<a href="src/auth0/management/self_service_profiles/client.py#L228-L292">update</a>(...) -> UpdateSelfServiceProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -14999,18 +14178,7 @@ Updates a self-service profile.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.self_service_profiles.update(
-    id="id",
-)
-
+client.self_service_profiles.update(...)
 ```
 </dd>
 </dl>
@@ -15094,7 +14262,7 @@ client.self_service_profiles.update(
 </details>
 
 ## Sessions
-<details><summary><code>client.sessions.<a href="src/auth0.management/sessions/client.py">get</a>(...) -> GetSessionResponseContent</code></summary>
+<details><summary><code>client.sessions.<a href="src/auth0/management/sessions/client.py#L31-L60">get</a>(...) -> GetSessionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -15121,18 +14289,7 @@ Retrieve session information.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.sessions.get(
-    id="id",
-)
-
+client.sessions.get(...)
 ```
 </dd>
 </dl>
@@ -15167,7 +14324,7 @@ client.sessions.get(
 </dl>
 </details>
 
-<details><summary><code>client.sessions.<a href="src/auth0.management/sessions/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.sessions.<a href="src/auth0/management/sessions/client.py#L62-L90">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -15194,18 +14351,7 @@ Delete a session by ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.sessions.delete(
-    id="id",
-)
-
+client.sessions.delete(...)
 ```
 </dd>
 </dl>
@@ -15240,7 +14386,7 @@ client.sessions.delete(
 </dl>
 </details>
 
-<details><summary><code>client.sessions.<a href="src/auth0.management/sessions/client.py">update</a>(...) -> UpdateSessionResponseContent</code></summary>
+<details><summary><code>client.sessions.<a href="src/auth0/management/sessions/client.py#L92-L130">update</a>(...) -> UpdateSessionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -15267,18 +14413,7 @@ Update session information.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.sessions.update(
-    id="id",
-)
-
+client.sessions.update(...)
 ```
 </dd>
 </dl>
@@ -15321,7 +14456,7 @@ client.sessions.update(
 </dl>
 </details>
 
-<details><summary><code>client.sessions.<a href="src/auth0.management/sessions/client.py">revoke</a>(...)</code></summary>
+<details><summary><code>client.sessions.<a href="src/auth0/management/sessions/client.py#L132-L160">revoke</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -15348,18 +14483,7 @@ Revokes a session by ID and all associated refresh tokens.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.sessions.revoke(
-    id="id",
-)
-
+client.sessions.revoke(...)
 ```
 </dd>
 </dl>
@@ -15395,7 +14519,7 @@ client.sessions.revoke(
 </details>
 
 ## Stats
-<details><summary><code>client.stats.<a href="src/auth0.management/stats/client.py">get_active_users_count</a>() -> GetActiveUsersCountStatsResponseContent</code></summary>
+<details><summary><code>client.stats.<a href="src/auth0/management/stats/client.py#L27-L53">get_active_users_count</a>() -> GetActiveUsersCountStatsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -15422,16 +14546,7 @@ Retrieve the number of active users that logged in during the last 30 days.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.stats.get_active_users_count()
-
 ```
 </dd>
 </dl>
@@ -15458,7 +14573,7 @@ client.stats.get_active_users_count()
 </dl>
 </details>
 
-<details><summary><code>client.stats.<a href="src/auth0.management/stats/client.py">get_daily</a>(...) -> typing.List[DailyStats]</code></summary>
+<details><summary><code>client.stats.<a href="src/auth0/management/stats/client.py#L55-L94">get_daily</a>(...) -> typing.List[DailyStats]</code></summary>
 <dl>
 <dd>
 
@@ -15485,19 +14600,7 @@ Retrieve the number of logins, signups and breached-password detections (subscri
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.stats.get_daily(
-    from_="from",
-    to="to",
-)
-
+client.stats.get_daily(...)
 ```
 </dd>
 </dl>
@@ -15541,7 +14644,7 @@ client.stats.get_daily(
 </details>
 
 ## SupplementalSignals
-<details><summary><code>client.supplemental_signals.<a href="src/auth0.management/supplemental_signals/client.py">get</a>() -> GetSupplementalSignalsResponseContent</code></summary>
+<details><summary><code>client.supplemental_signals.<a href="src/auth0/management/supplemental_signals/client.py#L30-L54">get</a>() -> GetSupplementalSignalsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -15568,16 +14671,7 @@ Get the supplemental signals configuration for a tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.supplemental_signals.get()
-
 ```
 </dd>
 </dl>
@@ -15604,7 +14698,7 @@ client.supplemental_signals.get()
 </dl>
 </details>
 
-<details><summary><code>client.supplemental_signals.<a href="src/auth0.management/supplemental_signals/client.py">patch</a>(...) -> PatchSupplementalSignalsResponseContent</code></summary>
+<details><summary><code>client.supplemental_signals.<a href="src/auth0/management/supplemental_signals/client.py#L56-L87">patch</a>(...) -> PatchSupplementalSignalsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -15631,18 +14725,7 @@ Update the supplemental signals configuration for a tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.supplemental_signals.patch(
-    akamai_enabled=True,
-)
-
+client.supplemental_signals.patch(...)
 ```
 </dd>
 </dl>
@@ -15678,7 +14761,7 @@ client.supplemental_signals.patch(
 </details>
 
 ## Tickets
-<details><summary><code>client.tickets.<a href="src/auth0.management/tickets/client.py">verify_email</a>(...) -> VerifyEmailTicketResponseContent</code></summary>
+<details><summary><code>client.tickets.<a href="src/auth0/management/tickets/client.py#L32-L98">verify_email</a>(...) -> VerifyEmailTicketResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -15705,18 +14788,7 @@ Create an email verification ticket for a given user. An email verification tick
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.tickets.verify_email(
-    user_id="user_id",
-)
-
+client.tickets.verify_email(...)
 ```
 </dd>
 </dl>
@@ -15799,7 +14871,7 @@ client.tickets.verify_email(
 </dl>
 </details>
 
-<details><summary><code>client.tickets.<a href="src/auth0.management/tickets/client.py">change_password</a>(...) -> ChangePasswordTicketResponseContent</code></summary>
+<details><summary><code>client.tickets.<a href="src/auth0/management/tickets/client.py#L100-L181">change_password</a>(...) -> ChangePasswordTicketResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -15828,16 +14900,7 @@ Note: This endpoint does not verify the given user’s identity. If you call thi
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.tickets.change_password()
-
+client.tickets.change_password(...)
 ```
 </dd>
 </dl>
@@ -15945,7 +15008,7 @@ client.tickets.change_password()
 </details>
 
 ## TokenExchangeProfiles
-<details><summary><code>client.token_exchange_profiles.<a href="src/auth0.management/token_exchange_profiles/client.py">list</a>(...) -> ListTokenExchangeProfileResponseContent</code></summary>
+<details><summary><code>client.token_exchange_profiles.<a href="src/auth0/management/token_exchange_profiles/client.py#L34-L86">list</a>(...) -> ListTokenExchangeProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -15981,19 +15044,7 @@ This endpoint supports Checkpoint pagination. To search by checkpoint, use the f
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.token_exchange_profiles.list(
-    from_="from",
-    take=1,
-)
-
+client.token_exchange_profiles.list(...)
 ```
 </dd>
 </dl>
@@ -16036,7 +15087,7 @@ client.token_exchange_profiles.list(
 </dl>
 </details>
 
-<details><summary><code>client.token_exchange_profiles.<a href="src/auth0.management/token_exchange_profiles/client.py">create</a>(...) -> CreateTokenExchangeProfileResponseContent</code></summary>
+<details><summary><code>client.token_exchange_profiles.<a href="src/auth0/management/token_exchange_profiles/client.py#L88-L144">create</a>(...) -> CreateTokenExchangeProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -16065,21 +15116,7 @@ By using this feature, you agree to the applicable Free Trial terms in [Okta’s
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.token_exchange_profiles.create(
-    name="name",
-    subject_token_type="subject_token_type",
-    action_id="action_id",
-    type="custom_authentication",
-)
-
+client.token_exchange_profiles.create(...)
 ```
 </dd>
 </dl>
@@ -16138,7 +15175,7 @@ client.token_exchange_profiles.create(
 </dl>
 </details>
 
-<details><summary><code>client.token_exchange_profiles.<a href="src/auth0.management/token_exchange_profiles/client.py">get</a>(...) -> GetTokenExchangeProfileResponseContent</code></summary>
+<details><summary><code>client.token_exchange_profiles.<a href="src/auth0/management/token_exchange_profiles/client.py#L146-L179">get</a>(...) -> GetTokenExchangeProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -16167,18 +15204,7 @@ By using this feature, you agree to the applicable Free Trial terms in [Okta’s
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.token_exchange_profiles.get(
-    id="id",
-)
-
+client.token_exchange_profiles.get(...)
 ```
 </dd>
 </dl>
@@ -16213,7 +15239,7 @@ client.token_exchange_profiles.get(
 </dl>
 </details>
 
-<details><summary><code>client.token_exchange_profiles.<a href="src/auth0.management/token_exchange_profiles/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.token_exchange_profiles.<a href="src/auth0/management/token_exchange_profiles/client.py#L181-L211">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -16242,18 +15268,7 @@ By using this feature, you agree to the applicable Free Trial terms in [Okta's M
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.token_exchange_profiles.delete(
-    id="id",
-)
-
+client.token_exchange_profiles.delete(...)
 ```
 </dd>
 </dl>
@@ -16288,7 +15303,7 @@ client.token_exchange_profiles.delete(
 </dl>
 </details>
 
-<details><summary><code>client.token_exchange_profiles.<a href="src/auth0.management/token_exchange_profiles/client.py">update</a>(...)</code></summary>
+<details><summary><code>client.token_exchange_profiles.<a href="src/auth0/management/token_exchange_profiles/client.py#L213-L258">update</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -16317,18 +15332,7 @@ By using this feature, you agree to the applicable Free Trial terms in [Okta's M
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.token_exchange_profiles.update(
-    id="id",
-)
-
+client.token_exchange_profiles.update(...)
 ```
 </dd>
 </dl>
@@ -16380,7 +15384,7 @@ client.token_exchange_profiles.update(
 </details>
 
 ## UserAttributeProfiles
-<details><summary><code>client.user_attribute_profiles.<a href="src/auth0.management/user_attribute_profiles/client.py">list</a>(...) -> ListUserAttributeProfilesPaginatedResponseContent</code></summary>
+<details><summary><code>client.user_attribute_profiles.<a href="src/auth0/management/user_attribute_profiles/client.py#L44-L87">list</a>(...) -> ListUserAttributeProfilesPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -16407,19 +15411,7 @@ Retrieve a list of User Attribute Profiles. This endpoint supports Checkpoint pa
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_attribute_profiles.list(
-    from_="from",
-    take=1,
-)
-
+client.user_attribute_profiles.list(...)
 ```
 </dd>
 </dl>
@@ -16462,7 +15454,7 @@ client.user_attribute_profiles.list(
 </dl>
 </details>
 
-<details><summary><code>client.user_attribute_profiles.<a href="src/auth0.management/user_attribute_profiles/client.py">create</a>(...) -> CreateUserAttributeProfileResponseContent</code></summary>
+<details><summary><code>client.user_attribute_profiles.<a href="src/auth0/management/user_attribute_profiles/client.py#L89-L138">create</a>(...) -> CreateUserAttributeProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -16489,26 +15481,7 @@ Create a User Attribute Profile.
 <dd>
 
 ```python
-from auth0.management import Auth0, UserAttributeProfileUserAttributeAdditionalProperties
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_attribute_profiles.create(
-    name="name",
-    user_attributes={
-        "key": UserAttributeProfileUserAttributeAdditionalProperties(
-            description="description",
-            label="label",
-            profile_required=True,
-            auth_0_mapping="auth0_mapping",
-        )
-    },
-)
-
+client.user_attribute_profiles.create(...)
 ```
 </dd>
 </dl>
@@ -16559,7 +15532,7 @@ client.user_attribute_profiles.create(
 </dl>
 </details>
 
-<details><summary><code>client.user_attribute_profiles.<a href="src/auth0.management/user_attribute_profiles/client.py">list_templates</a>() -> ListUserAttributeProfileTemplateResponseContent</code></summary>
+<details><summary><code>client.user_attribute_profiles.<a href="src/auth0/management/user_attribute_profiles/client.py#L140-L166">list_templates</a>() -> ListUserAttributeProfileTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -16586,16 +15559,7 @@ Retrieve a list of User Attribute Profile Templates.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.user_attribute_profiles.list_templates()
-
 ```
 </dd>
 </dl>
@@ -16622,7 +15586,7 @@ client.user_attribute_profiles.list_templates()
 </dl>
 </details>
 
-<details><summary><code>client.user_attribute_profiles.<a href="src/auth0.management/user_attribute_profiles/client.py">get_template</a>(...) -> GetUserAttributeProfileTemplateResponseContent</code></summary>
+<details><summary><code>client.user_attribute_profiles.<a href="src/auth0/management/user_attribute_profiles/client.py#L168-L199">get_template</a>(...) -> GetUserAttributeProfileTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -16649,18 +15613,7 @@ Retrieve a User Attribute Profile Template.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_attribute_profiles.get_template(
-    id="id",
-)
-
+client.user_attribute_profiles.get_template(...)
 ```
 </dd>
 </dl>
@@ -16695,7 +15648,7 @@ client.user_attribute_profiles.get_template(
 </dl>
 </details>
 
-<details><summary><code>client.user_attribute_profiles.<a href="src/auth0.management/user_attribute_profiles/client.py">get</a>(...) -> GetUserAttributeProfileResponseContent</code></summary>
+<details><summary><code>client.user_attribute_profiles.<a href="src/auth0/management/user_attribute_profiles/client.py#L201-L232">get</a>(...) -> GetUserAttributeProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -16722,18 +15675,7 @@ Retrieve details about a single User Attribute Profile specified by ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_attribute_profiles.get(
-    id="id",
-)
-
+client.user_attribute_profiles.get(...)
 ```
 </dd>
 </dl>
@@ -16768,7 +15710,7 @@ client.user_attribute_profiles.get(
 </dl>
 </details>
 
-<details><summary><code>client.user_attribute_profiles.<a href="src/auth0.management/user_attribute_profiles/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.user_attribute_profiles.<a href="src/auth0/management/user_attribute_profiles/client.py#L234-L262">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -16795,18 +15737,7 @@ Delete a single User Attribute Profile specified by ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_attribute_profiles.delete(
-    id="id",
-)
-
+client.user_attribute_profiles.delete(...)
 ```
 </dd>
 </dl>
@@ -16841,7 +15772,7 @@ client.user_attribute_profiles.delete(
 </dl>
 </details>
 
-<details><summary><code>client.user_attribute_profiles.<a href="src/auth0.management/user_attribute_profiles/client.py">update</a>(...) -> UpdateUserAttributeProfileResponseContent</code></summary>
+<details><summary><code>client.user_attribute_profiles.<a href="src/auth0/management/user_attribute_profiles/client.py#L264-L309">update</a>(...) -> UpdateUserAttributeProfileResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -16868,18 +15799,7 @@ Update the details of a specific User attribute profile, such as name, user_id a
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_attribute_profiles.update(
-    id="id",
-)
-
+client.user_attribute_profiles.update(...)
 ```
 </dd>
 </dl>
@@ -16939,7 +15859,7 @@ client.user_attribute_profiles.update(
 </details>
 
 ## UserBlocks
-<details><summary><code>client.user_blocks.<a href="src/auth0.management/user_blocks/client.py">list_by_identifier</a>(...) -> ListUserBlocksByIdentifierResponseContent</code></summary>
+<details><summary><code>client.user_blocks.<a href="src/auth0/management/user_blocks/client.py#L27-L73">list_by_identifier</a>(...) -> ListUserBlocksByIdentifierResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -16966,19 +15886,7 @@ Retrieve details of all [Brute-force Protection](https://auth0.com/docs/secure/a
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_blocks.list_by_identifier(
-    identifier="identifier",
-    consider_brute_force_enablement=True,
-)
-
+client.user_blocks.list_by_identifier(...)
 ```
 </dd>
 </dl>
@@ -17004,8 +15912,8 @@ client.user_blocks.list_by_identifier(
 **consider_brute_force_enablement:** `typing.Optional[bool]` 
 
 
-          If true and Brute Force Protection is enabled and configured to block logins, will return a list of blocked IP addresses.
-          If true and Brute Force Protection is disabled, will return an empty list.
+          If true, returns only blocks that are currently enforced (e.g. subject to protection status, IP allowlist, etc.).
+          If false or omitted, returns all blocks regardless of enforcement state.
         
     
 </dd>
@@ -17026,7 +15934,7 @@ client.user_blocks.list_by_identifier(
 </dl>
 </details>
 
-<details><summary><code>client.user_blocks.<a href="src/auth0.management/user_blocks/client.py">delete_by_identifier</a>(...)</code></summary>
+<details><summary><code>client.user_blocks.<a href="src/auth0/management/user_blocks/client.py#L75-L105">delete_by_identifier</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -17055,18 +15963,7 @@ Note: This endpoint does not unblock users that were [blocked by a tenant admini
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_blocks.delete_by_identifier(
-    identifier="identifier",
-)
-
+client.user_blocks.delete_by_identifier(...)
 ```
 </dd>
 </dl>
@@ -17101,7 +15998,7 @@ client.user_blocks.delete_by_identifier(
 </dl>
 </details>
 
-<details><summary><code>client.user_blocks.<a href="src/auth0.management/user_blocks/client.py">list</a>(...) -> ListUserBlocksResponseContent</code></summary>
+<details><summary><code>client.user_blocks.<a href="src/auth0/management/user_blocks/client.py#L107-L151">list</a>(...) -> ListUserBlocksResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -17128,19 +16025,7 @@ Retrieve details of all [Brute-force Protection](https://auth0.com/docs/secure/a
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_blocks.list(
-    id="id",
-    consider_brute_force_enablement=True,
-)
-
+client.user_blocks.list(...)
 ```
 </dd>
 </dl>
@@ -17166,8 +16051,8 @@ client.user_blocks.list(
 **consider_brute_force_enablement:** `typing.Optional[bool]` 
 
 
-          If true and Brute Force Protection is enabled and configured to block logins, will return a list of blocked IP addresses.
-          If true and Brute Force Protection is disabled, will return an empty list.
+          If true, returns only blocks that are currently enforced (e.g. subject to protection status, IP allowlist, etc.).
+          If false or omitted, returns all blocks regardless of enforcement state.
         
     
 </dd>
@@ -17188,7 +16073,7 @@ client.user_blocks.list(
 </dl>
 </details>
 
-<details><summary><code>client.user_blocks.<a href="src/auth0.management/user_blocks/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.user_blocks.<a href="src/auth0/management/user_blocks/client.py#L153-L183">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -17217,18 +16102,7 @@ Note: This endpoint does not unblock users that were [blocked by a tenant admini
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.user_blocks.delete(
-    id="id",
-)
-
+client.user_blocks.delete(...)
 ```
 </dd>
 </dl>
@@ -17264,7 +16138,7 @@ client.user_blocks.delete(
 </details>
 
 ## Users
-<details><summary><code>client.users.<a href="src/auth0.management/users/client.py">list</a>(...) -> ListUsersOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.users.<a href="src/auth0/management/users/client.py#L76-L186">list</a>(...) -> ListUsersOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -17276,24 +16150,22 @@ client.user_blocks.delete(
 <dl>
 <dd>
 
-Retrieve details of users. It is possible to:
+This endpoint retrieves details of users. It's best suited to interactive, best-effort search and lookups where slightly stale results are acceptable. With it, you can:
 
-- Specify a search criteria for users
+- Specify search criteria for users
 - Sort the users to be returned
 - Select the fields to be returned
 - Specify the number of users to retrieve per page and the page index
 
+This endpoint is **not suited for use in critical paths**. It is eventually consistent and runs under a short (~2 second) query time limit, so results can be stale and heavy queries can return a 503.
 
+- Do not use this endpoint for authentication, account linking, or logic inside login-flow Actions. Instead, [look users up directly by ID or email](https://auth0.com/docs/manage-users/user-search/get-users-by-id-or-email#management-api) to get their current state.
+- Do not use this endpoint to keep an external system in sync with user data. Instead, subscribe to [Event Streams](https://auth0.com/docs/customize/events/sync-data-across-systems) to receive every change as it happens.
+- Do not use this endpoint to enumerate or export your entire user base. Instead, run a [bulk user export](https://auth0.com/docs/manage-users/user-migration/bulk-user-exports) to retrieve the full set.
 
-The `q` query parameter can be used to get users that match the specified criteria [using query string syntax.](https://auth0.com/docs/users/search/v3/query-syntax)
+Use the `q` query parameter to match users with [query string syntax](https://auth0.com/docs/manage-users/user-search/user-search-query-syntax). For full instructions and guidance, see [How to List and Search Users](https://auth0.com/docs/manage-users/user-search/list-and-search-users).
 
-[Learn more about searching for users.](https://auth0.com/docs/users/search/v3)
-
-Read about [best practices](https://auth0.com/docs/users/search/best-practices) when working with the API endpoints for retrieving users.
-
-
-
-Auth0 limits the number of users you can return. If you exceed this threshold, please redefine your search, use the [export job](https://auth0.com/docs/api/management/v2#!/Jobs/post_users_exports), or the [User Import / Export](https://auth0.com/docs/extensions/user-import-export) extension.
+For efficient queries, prefer indexed top-level fields and exact matches. Certain kinds of queries can be slow and may time out, such as filtering on freeform or multi-value fields (like user-defined attributes in `app_metadata` or `user_metadata`) or using leading wildcards.
 </dd>
 </dl>
 </dd>
@@ -17308,27 +16180,7 @@ Auth0 limits the number of users you can return. If you exceed this threshold, p
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.list(
-    page=1,
-    per_page=1,
-    include_totals=True,
-    sort="sort",
-    connection="connection",
-    fields="fields",
-    include_fields=True,
-    q="q",
-    search_engine="v1",
-    primary_order=True,
-)
-
+client.users.list(...)
 ```
 </dd>
 </dl>
@@ -17435,7 +16287,7 @@ client.users.list(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/auth0.management/users/client.py">create</a>(...) -> CreateUserResponseContent</code></summary>
+<details><summary><code>client.users.<a href="src/auth0/management/users/client.py#L188-L305">create</a>(...) -> CreateUserResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -17464,18 +16316,7 @@ Note: `connection` is required but other parameters such as `email` and `passwor
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.create(
-    connection="connection",
-)
-
+client.users.create(...)
 ```
 </dd>
 </dl>
@@ -17638,7 +16479,7 @@ client.users.create(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/auth0.management/users/client.py">list_users_by_email</a>(...) -> typing.List[UserResponseSchema]</code></summary>
+<details><summary><code>client.users.<a href="src/auth0/management/users/client.py#L307-L357">list_users_by_email</a>(...) -> typing.List[UserResponseSchema]</code></summary>
 <dl>
 <dd>
 
@@ -17669,20 +16510,7 @@ Therefore, when using this endpoint, make sure that you are searching for users 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.list_users_by_email(
-    fields="fields",
-    include_fields=True,
-    email="email",
-)
-
+client.users.list_users_by_email(...)
 ```
 </dd>
 </dl>
@@ -17733,7 +16561,7 @@ client.users.list_users_by_email(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/auth0.management/users/client.py">get</a>(...) -> GetUserResponseContent</code></summary>
+<details><summary><code>client.users.<a href="src/auth0/management/users/client.py#L359-L405">get</a>(...) -> GetUserResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -17760,20 +16588,7 @@ Retrieve user details. A list of fields to include or exclude may also be specif
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.get(
-    id="id",
-    fields="fields",
-    include_fields=True,
-)
-
+client.users.get(...)
 ```
 </dd>
 </dl>
@@ -17824,7 +16639,7 @@ client.users.get(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/auth0.management/users/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.users.<a href="src/auth0/management/users/client.py#L407-L435">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -17851,18 +16666,7 @@ Delete a user by user ID. This action cannot be undone. For Auth0 Dashboard inst
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.delete(
-    id="id",
-)
-
+client.users.delete(...)
 ```
 </dd>
 </dl>
@@ -17897,7 +16701,7 @@ client.users.delete(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/auth0.management/users/client.py">update</a>(...) -> UpdateUserResponseContent</code></summary>
+<details><summary><code>client.users.<a href="src/auth0/management/users/client.py#L437-L654">update</a>(...) -> UpdateUserResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -18014,18 +16818,7 @@ The modified object ends up with the following `user_metadata` property:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.update(
-    id="id",
-)
-
+client.users.update(...)
 ```
 </dd>
 </dl>
@@ -18204,7 +16997,209 @@ client.users.update(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/auth0.management/users/client.py">regenerate_recovery_code</a>(...) -> RegenerateUsersRecoveryCodeResponseContent</code></summary>
+<details><summary><code>client.users.<a href="src/auth0/management/users/client.py#L656-L687">list_consent_signing_keys</a>(...) -> ListUserConsentSigningKeysResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve all consent signing keys registered for a user. Returns an empty `keys` array when the user has no keys registered.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.users.list_consent_signing_keys(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.users.<a href="src/auth0/management/users/client.py#L689-L724">get_consent_signing_key</a>(...) -> ConsentSigningKey</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a single consent signing key for a user by its key identifier (kid). Returns 404 if the key does not exist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.users.get_consent_signing_key(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**kid:** `str` — The key identifier of the consent signing key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.users.<a href="src/auth0/management/users/client.py#L726-L760">delete_consent_signing_key</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove a single consent signing key for a user by its key identifier (kid). The operation is idempotent and returns 204 whether or not the key existed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.users.delete_consent_signing_key(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**kid:** `str` — The key identifier of the consent signing key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.users.<a href="src/auth0/management/users/client.py#L762-L793">regenerate_recovery_code</a>(...) -> RegenerateUsersRecoveryCodeResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -18231,18 +17226,7 @@ Remove an existing multi-factor authentication (MFA) [recovery code](https://aut
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.regenerate_recovery_code(
-    id="id",
-)
-
+client.users.regenerate_recovery_code(...)
 ```
 </dd>
 </dl>
@@ -18277,7 +17261,7 @@ client.users.regenerate_recovery_code(
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="src/auth0.management/users/client.py">revoke_access</a>(...)</code></summary>
+<details><summary><code>client.users.<a href="src/auth0/management/users/client.py#L795-L838">revoke_access</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -18304,18 +17288,7 @@ Revokes selected resources related to a user (sessions, refresh tokens, ...).
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.revoke_access(
-    id="id",
-)
-
+client.users.revoke_access(...)
 ```
 </dd>
 </dl>
@@ -18367,7 +17340,7 @@ client.users.revoke_access(
 </details>
 
 ## Actions Versions
-<details><summary><code>client.actions.versions.<a href="src/auth0.management/actions/versions/client.py">list</a>(...) -> ListActionVersionsPaginatedResponseContent</code></summary>
+<details><summary><code>client.actions.versions.<a href="src/auth0/management/actions/versions/client.py#L34-L82">list</a>(...) -> ListActionVersionsPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -18394,20 +17367,7 @@ Retrieve all of an action's versions. An action version is created whenever an a
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.versions.list(
-    action_id="actionId",
-    page=1,
-    per_page=1,
-)
-
+client.actions.versions.list(...)
 ```
 </dd>
 </dl>
@@ -18458,7 +17418,7 @@ client.actions.versions.list(
 </dl>
 </details>
 
-<details><summary><code>client.actions.versions.<a href="src/auth0.management/actions/versions/client.py">get</a>(...) -> GetActionVersionResponseContent</code></summary>
+<details><summary><code>client.actions.versions.<a href="src/auth0/management/actions/versions/client.py#L84-L119">get</a>(...) -> GetActionVersionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -18485,19 +17445,7 @@ Retrieve a specific version of an action. An action version is created whenever 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.versions.get(
-    action_id="actionId",
-    id="id",
-)
-
+client.actions.versions.get(...)
 ```
 </dd>
 </dl>
@@ -18540,7 +17488,7 @@ client.actions.versions.get(
 </dl>
 </details>
 
-<details><summary><code>client.actions.versions.<a href="src/auth0.management/actions/versions/client.py">deploy</a>(...) -> DeployActionVersionResponseContent</code></summary>
+<details><summary><code>client.actions.versions.<a href="src/auth0/management/actions/versions/client.py#L121-L164">deploy</a>(...) -> DeployActionVersionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -18567,20 +17515,7 @@ Performs the equivalent of a roll-back of an action to an earlier, specified ver
 <dd>
 
 ```python
-from auth0.management import Auth0, DeployActionVersionRequestContent
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.versions.deploy(
-    action_id="actionId",
-    id="id",
-    request=DeployActionVersionRequestContent(),
-)
-
+client.actions.versions.deploy(...)
 ```
 </dd>
 </dl>
@@ -18632,7 +17567,7 @@ client.actions.versions.deploy(
 </details>
 
 ## Actions Executions
-<details><summary><code>client.actions.executions.<a href="src/auth0.management/actions/executions/client.py">get</a>(...) -> GetActionExecutionResponseContent</code></summary>
+<details><summary><code>client.actions.executions.<a href="src/auth0/management/actions/executions/client.py#L26-L57">get</a>(...) -> GetActionExecutionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -18659,18 +17594,7 @@ Retrieve information about a specific execution of a trigger. Relevant execution
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.executions.get(
-    id="id",
-)
-
+client.actions.executions.get(...)
 ```
 </dd>
 </dl>
@@ -18706,7 +17630,7 @@ client.actions.executions.get(
 </details>
 
 ## Actions Modules
-<details><summary><code>client.actions.modules.<a href="src/auth0.management/actions/modules/client.py">list</a>(...) -> GetActionModulesResponseContent</code></summary>
+<details><summary><code>client.actions.modules.<a href="src/auth0/management/actions/modules/client.py#L45-L88">list</a>(...) -> GetActionModulesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -18733,19 +17657,7 @@ Retrieve a paginated list of all Actions Modules with optional filtering and tot
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.modules.list(
-    page=1,
-    per_page=1,
-)
-
+client.actions.modules.list(...)
 ```
 </dd>
 </dl>
@@ -18788,7 +17700,7 @@ client.actions.modules.list(
 </dl>
 </details>
 
-<details><summary><code>client.actions.modules.<a href="src/auth0.management/actions/modules/client.py">create</a>(...) -> CreateActionModuleResponseContent</code></summary>
+<details><summary><code>client.actions.modules.<a href="src/auth0/management/actions/modules/client.py#L90-L153">create</a>(...) -> CreateActionModuleResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -18815,19 +17727,7 @@ Create a new Actions Module for reusable code across actions.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.modules.create(
-    name="name",
-    code="code",
-)
-
+client.actions.modules.create(...)
 ```
 </dd>
 </dl>
@@ -18902,7 +17802,7 @@ client.actions.modules.create(
 </dl>
 </details>
 
-<details><summary><code>client.actions.modules.<a href="src/auth0.management/actions/modules/client.py">get</a>(...) -> GetActionModuleResponseContent</code></summary>
+<details><summary><code>client.actions.modules.<a href="src/auth0/management/actions/modules/client.py#L155-L186">get</a>(...) -> GetActionModuleResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -18929,18 +17829,7 @@ Retrieve details of a specific Actions Module by its unique identifier.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.modules.get(
-    id="id",
-)
-
+client.actions.modules.get(...)
 ```
 </dd>
 </dl>
@@ -18975,7 +17864,7 @@ client.actions.modules.get(
 </dl>
 </details>
 
-<details><summary><code>client.actions.modules.<a href="src/auth0.management/actions/modules/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.actions.modules.<a href="src/auth0/management/actions/modules/client.py#L188-L216">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -19002,18 +17891,7 @@ Permanently delete an Actions Module. This will fail if the module is still in u
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.modules.delete(
-    id="id",
-)
-
+client.actions.modules.delete(...)
 ```
 </dd>
 </dl>
@@ -19048,7 +17926,7 @@ client.actions.modules.delete(
 </dl>
 </details>
 
-<details><summary><code>client.actions.modules.<a href="src/auth0.management/actions/modules/client.py">update</a>(...) -> UpdateActionModuleResponseContent</code></summary>
+<details><summary><code>client.actions.modules.<a href="src/auth0/management/actions/modules/client.py#L218-L266">update</a>(...) -> UpdateActionModuleResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -19075,18 +17953,7 @@ Update properties of an existing Actions Module, such as code, dependencies, or 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.modules.update(
-    id="id",
-)
-
+client.actions.modules.update(...)
 ```
 </dd>
 </dl>
@@ -19145,7 +18012,7 @@ client.actions.modules.update(
 </dl>
 </details>
 
-<details><summary><code>client.actions.modules.<a href="src/auth0.management/actions/modules/client.py">list_actions</a>(...) -> GetActionModuleActionsResponseContent</code></summary>
+<details><summary><code>client.actions.modules.<a href="src/auth0/management/actions/modules/client.py#L268-L316">list_actions</a>(...) -> GetActionModuleActionsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -19172,20 +18039,7 @@ Lists all actions that are using a specific Actions Module, showing which deploy
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.modules.list_actions(
-    id="id",
-    page=1,
-    per_page=1,
-)
-
+client.actions.modules.list_actions(...)
 ```
 </dd>
 </dl>
@@ -19236,7 +18090,7 @@ client.actions.modules.list_actions(
 </dl>
 </details>
 
-<details><summary><code>client.actions.modules.<a href="src/auth0.management/actions/modules/client.py">rollback</a>(...) -> RollbackActionModuleResponseContent</code></summary>
+<details><summary><code>client.actions.modules.<a href="src/auth0/management/actions/modules/client.py#L318-L353">rollback</a>(...) -> RollbackActionModuleResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -19263,19 +18117,7 @@ Rolls back an Actions Module's draft to a previously created version. This actio
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.modules.rollback(
-    id="id",
-    module_version_id="module_version_id",
-)
-
+client.actions.modules.rollback(...)
 ```
 </dd>
 </dl>
@@ -19319,7 +18161,7 @@ client.actions.modules.rollback(
 </details>
 
 ## Actions Triggers
-<details><summary><code>client.actions.triggers.<a href="src/auth0.management/actions/triggers/client.py">list</a>() -> ListActionTriggersResponseContent</code></summary>
+<details><summary><code>client.actions.triggers.<a href="src/auth0/management/actions/triggers/client.py#L33-L57">list</a>() -> ListActionTriggersResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -19346,16 +18188,7 @@ Retrieve the set of triggers currently available within actions. A trigger is an
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.actions.triggers.list()
-
 ```
 </dd>
 </dl>
@@ -19383,7 +18216,7 @@ client.actions.triggers.list()
 </details>
 
 ## Actions Modules Versions
-<details><summary><code>client.actions.modules.versions.<a href="src/auth0.management/actions/modules/versions/client.py">list</a>(...) -> GetActionModuleVersionsResponseContent</code></summary>
+<details><summary><code>client.actions.modules.versions.<a href="src/auth0/management/actions/modules/versions/client.py#L30-L78">list</a>(...) -> GetActionModuleVersionsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -19410,20 +18243,7 @@ List all published versions of a specific Actions Module.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.modules.versions.list(
-    id="id",
-    page=1,
-    per_page=1,
-)
-
+client.actions.modules.versions.list(...)
 ```
 </dd>
 </dl>
@@ -19474,7 +18294,7 @@ client.actions.modules.versions.list(
 </dl>
 </details>
 
-<details><summary><code>client.actions.modules.versions.<a href="src/auth0.management/actions/modules/versions/client.py">create</a>(...) -> CreateActionModuleVersionResponseContent</code></summary>
+<details><summary><code>client.actions.modules.versions.<a href="src/auth0/management/actions/modules/versions/client.py#L80-L111">create</a>(...) -> CreateActionModuleVersionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -19501,18 +18321,7 @@ Creates a new immutable version of an Actions Module from the current draft vers
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.modules.versions.create(
-    id="id",
-)
-
+client.actions.modules.versions.create(...)
 ```
 </dd>
 </dl>
@@ -19547,7 +18356,7 @@ client.actions.modules.versions.create(
 </dl>
 </details>
 
-<details><summary><code>client.actions.modules.versions.<a href="src/auth0.management/actions/modules/versions/client.py">get</a>(...) -> GetActionModuleVersionResponseContent</code></summary>
+<details><summary><code>client.actions.modules.versions.<a href="src/auth0/management/actions/modules/versions/client.py#L113-L148">get</a>(...) -> GetActionModuleVersionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -19574,19 +18383,7 @@ Retrieve the details of a specific, immutable version of an Actions Module.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.modules.versions.get(
-    id="id",
-    version_id="versionId",
-)
-
+client.actions.modules.versions.get(...)
 ```
 </dd>
 </dl>
@@ -19630,7 +18427,7 @@ client.actions.modules.versions.get(
 </details>
 
 ## Actions Triggers Bindings
-<details><summary><code>client.actions.triggers.bindings.<a href="src/auth0.management/actions/triggers/bindings/client.py">list</a>(...) -> ListActionBindingsPaginatedResponseContent</code></summary>
+<details><summary><code>client.actions.triggers.bindings.<a href="src/auth0/management/actions/triggers/bindings/client.py#L34-L82">list</a>(...) -> ListActionBindingsPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -19657,20 +18454,7 @@ Retrieve the actions that are bound to a trigger. Once an action is created and 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.triggers.bindings.list(
-    trigger_id="post-login",
-    page=1,
-    per_page=1,
-)
-
+client.actions.triggers.bindings.list(...)
 ```
 </dd>
 </dl>
@@ -19721,7 +18505,7 @@ client.actions.triggers.bindings.list(
 </dl>
 </details>
 
-<details><summary><code>client.actions.triggers.bindings.<a href="src/auth0.management/actions/triggers/bindings/client.py">update_many</a>(...) -> UpdateActionBindingsResponseContent</code></summary>
+<details><summary><code>client.actions.triggers.bindings.<a href="src/auth0/management/actions/triggers/bindings/client.py#L84-L122">update_many</a>(...) -> UpdateActionBindingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -19748,18 +18532,7 @@ Update the actions that are bound (i.e. attached) to a trigger. Once an action i
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.actions.triggers.bindings.update_many(
-    trigger_id="post-login",
-)
-
+client.actions.triggers.bindings.update_many(...)
 ```
 </dd>
 </dl>
@@ -19803,7 +18576,7 @@ client.actions.triggers.bindings.update_many(
 </details>
 
 ## Anomaly Blocks
-<details><summary><code>client.anomaly.blocks.<a href="src/auth0.management/anomaly/blocks/client.py">check_ip</a>(...)</code></summary>
+<details><summary><code>client.anomaly.blocks.<a href="src/auth0/management/anomaly/blocks/client.py#L26-L54">check_ip</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -19830,18 +18603,7 @@ Check if the given IP address is blocked via the <a href="https://auth0.com/docs
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.anomaly.blocks.check_ip(
-    id="id",
-)
-
+client.anomaly.blocks.check_ip(...)
 ```
 </dd>
 </dl>
@@ -19876,7 +18638,7 @@ client.anomaly.blocks.check_ip(
 </dl>
 </details>
 
-<details><summary><code>client.anomaly.blocks.<a href="src/auth0.management/anomaly/blocks/client.py">unblock_ip</a>(...)</code></summary>
+<details><summary><code>client.anomaly.blocks.<a href="src/auth0/management/anomaly/blocks/client.py#L56-L84">unblock_ip</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -19903,18 +18665,7 @@ Remove a block imposed by <a href="https://auth0.com/docs/configure/attack-prote
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.anomaly.blocks.unblock_ip(
-    id="id",
-)
-
+client.anomaly.blocks.unblock_ip(...)
 ```
 </dd>
 </dl>
@@ -19950,7 +18701,7 @@ client.anomaly.blocks.unblock_ip(
 </details>
 
 ## AttackProtection BotDetection
-<details><summary><code>client.attack_protection.bot_detection.<a href="src/auth0.management/attack_protection/bot_detection/client.py">get</a>() -> GetBotDetectionSettingsResponseContent</code></summary>
+<details><summary><code>client.attack_protection.bot_detection.<a href="src/auth0/management/attack_protection/bot_detection/client.py#L40-L64">get</a>() -> GetBotDetectionSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -19977,16 +18728,7 @@ Get the Bot Detection configuration of your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.attack_protection.bot_detection.get()
-
 ```
 </dd>
 </dl>
@@ -20013,7 +18755,7 @@ client.attack_protection.bot_detection.get()
 </dl>
 </details>
 
-<details><summary><code>client.attack_protection.bot_detection.<a href="src/auth0.management/attack_protection/bot_detection/client.py">update</a>(...) -> UpdateBotDetectionSettingsResponseContent</code></summary>
+<details><summary><code>client.attack_protection.bot_detection.<a href="src/auth0/management/attack_protection/bot_detection/client.py#L66-L120">update</a>(...) -> UpdateBotDetectionSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20040,16 +18782,7 @@ Update the Bot Detection configuration of your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.attack_protection.bot_detection.update()
-
+client.attack_protection.bot_detection.update(...)
 ```
 </dd>
 </dl>
@@ -20125,7 +18858,7 @@ client.attack_protection.bot_detection.update()
 </details>
 
 ## AttackProtection BreachedPasswordDetection
-<details><summary><code>client.attack_protection.breached_password_detection.<a href="src/auth0.management/attack_protection/breached_password_detection/client.py">get</a>() -> GetBreachedPasswordDetectionSettingsResponseContent</code></summary>
+<details><summary><code>client.attack_protection.breached_password_detection.<a href="src/auth0/management/attack_protection/breached_password_detection/client.py#L40-L66">get</a>() -> GetBreachedPasswordDetectionSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20152,16 +18885,7 @@ Retrieve details of the Breached Password Detection configuration of your tenant
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.attack_protection.breached_password_detection.get()
-
 ```
 </dd>
 </dl>
@@ -20188,7 +18912,7 @@ client.attack_protection.breached_password_detection.get()
 </dl>
 </details>
 
-<details><summary><code>client.attack_protection.breached_password_detection.<a href="src/auth0.management/attack_protection/breached_password_detection/client.py">update</a>(...) -> UpdateBreachedPasswordDetectionSettingsResponseContent</code></summary>
+<details><summary><code>client.attack_protection.breached_password_detection.<a href="src/auth0/management/attack_protection/breached_password_detection/client.py#L68-L125">update</a>(...) -> UpdateBreachedPasswordDetectionSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20215,16 +18939,7 @@ Update details of the Breached Password Detection configuration of your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.attack_protection.breached_password_detection.update()
-
+client.attack_protection.breached_password_detection.update(...)
 ```
 </dd>
 </dl>
@@ -20298,7 +19013,7 @@ When "admin_notification" is enabled, determines how often email notifications a
 </details>
 
 ## AttackProtection BruteForceProtection
-<details><summary><code>client.attack_protection.brute_force_protection.<a href="src/auth0.management/attack_protection/brute_force_protection/client.py">get</a>() -> GetBruteForceSettingsResponseContent</code></summary>
+<details><summary><code>client.attack_protection.brute_force_protection.<a href="src/auth0/management/attack_protection/brute_force_protection/client.py#L33-L57">get</a>() -> GetBruteForceSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20325,16 +19040,7 @@ Retrieve details of the Brute-force Protection configuration of your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.attack_protection.brute_force_protection.get()
-
 ```
 </dd>
 </dl>
@@ -20361,7 +19067,7 @@ client.attack_protection.brute_force_protection.get()
 </dl>
 </details>
 
-<details><summary><code>client.attack_protection.brute_force_protection.<a href="src/auth0.management/attack_protection/brute_force_protection/client.py">update</a>(...) -> UpdateBruteForceSettingsResponseContent</code></summary>
+<details><summary><code>client.attack_protection.brute_force_protection.<a href="src/auth0/management/attack_protection/brute_force_protection/client.py#L59-L118">update</a>(...) -> UpdateBruteForceSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20388,16 +19094,7 @@ Update the Brute-force Protection configuration of your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.attack_protection.brute_force_protection.update()
-
+client.attack_protection.brute_force_protection.update(...)
 ```
 </dd>
 </dl>
@@ -20447,6 +19144,14 @@ Action to take when a brute force protection threshold is violated.
 <dl>
 <dd>
 
+**form_submission_mode:** `typing.Optional[BruteForceProtectionFormSubmissionModeEnum]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **max_attempts:** `typing.Optional[int]` — Maximum number of unsuccessful attempts.
     
 </dd>
@@ -20468,7 +19173,7 @@ Action to take when a brute force protection threshold is violated.
 </details>
 
 ## AttackProtection Captcha
-<details><summary><code>client.attack_protection.captcha.<a href="src/auth0.management/attack_protection/captcha/client.py">get</a>() -> GetAttackProtectionCaptchaResponseContent</code></summary>
+<details><summary><code>client.attack_protection.captcha.<a href="src/auth0/management/attack_protection/captcha/client.py#L42-L68">get</a>() -> GetAttackProtectionCaptchaResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20495,16 +19200,7 @@ Get the CAPTCHA configuration for your client.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.attack_protection.captcha.get()
-
 ```
 </dd>
 </dl>
@@ -20531,7 +19227,7 @@ client.attack_protection.captcha.get()
 </dl>
 </details>
 
-<details><summary><code>client.attack_protection.captcha.<a href="src/auth0.management/attack_protection/captcha/client.py">update</a>(...) -> UpdateAttackProtectionCaptchaResponseContent</code></summary>
+<details><summary><code>client.attack_protection.captcha.<a href="src/auth0/management/attack_protection/captcha/client.py#L70-L132">update</a>(...) -> UpdateAttackProtectionCaptchaResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20558,16 +19254,7 @@ Update existing CAPTCHA configuration for your client.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.attack_protection.captcha.update()
-
+client.attack_protection.captcha.update(...)
 ```
 </dd>
 </dl>
@@ -20659,7 +19346,7 @@ client.attack_protection.captcha.update()
 </details>
 
 ## AttackProtection PhoneProviderProtection
-<details><summary><code>client.attack_protection.phone_provider_protection.<a href="src/auth0.management/attack_protection/phone_provider_protection/client.py">get</a>() -> GetPhoneProviderProtectionResponseContent</code></summary>
+<details><summary><code>client.attack_protection.phone_provider_protection.<a href="src/auth0/management/attack_protection/phone_provider_protection/client.py#L31-L57">get</a>() -> GetPhoneProviderProtectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20686,16 +19373,7 @@ Get the phone provider protection configuration for a tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.attack_protection.phone_provider_protection.get()
-
 ```
 </dd>
 </dl>
@@ -20722,7 +19400,7 @@ client.attack_protection.phone_provider_protection.get()
 </dl>
 </details>
 
-<details><summary><code>client.attack_protection.phone_provider_protection.<a href="src/auth0.management/attack_protection/phone_provider_protection/client.py">patch</a>(...) -> PatchPhoneProviderProtectionResponseContent</code></summary>
+<details><summary><code>client.attack_protection.phone_provider_protection.<a href="src/auth0/management/attack_protection/phone_provider_protection/client.py#L59-L92">patch</a>(...) -> PatchPhoneProviderProtectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20749,18 +19427,7 @@ Update the phone provider protection configuration for a tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.attack_protection.phone_provider_protection.patch(
-    type="exponential",
-)
-
+client.attack_protection.phone_provider_protection.patch(...)
 ```
 </dd>
 </dl>
@@ -20796,7 +19463,7 @@ client.attack_protection.phone_provider_protection.patch(
 </details>
 
 ## AttackProtection SuspiciousIpThrottling
-<details><summary><code>client.attack_protection.suspicious_ip_throttling.<a href="src/auth0.management/attack_protection/suspicious_ip_throttling/client.py">get</a>() -> GetSuspiciousIpThrottlingSettingsResponseContent</code></summary>
+<details><summary><code>client.attack_protection.suspicious_ip_throttling.<a href="src/auth0/management/attack_protection/suspicious_ip_throttling/client.py#L37-L63">get</a>() -> GetSuspiciousIpThrottlingSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20823,16 +19490,7 @@ Retrieve details of the Suspicious IP Throttling configuration of your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.attack_protection.suspicious_ip_throttling.get()
-
 ```
 </dd>
 </dl>
@@ -20859,7 +19517,7 @@ client.attack_protection.suspicious_ip_throttling.get()
 </dl>
 </details>
 
-<details><summary><code>client.attack_protection.suspicious_ip_throttling.<a href="src/auth0.management/attack_protection/suspicious_ip_throttling/client.py">update</a>(...) -> UpdateSuspiciousIpThrottlingSettingsResponseContent</code></summary>
+<details><summary><code>client.attack_protection.suspicious_ip_throttling.<a href="src/auth0/management/attack_protection/suspicious_ip_throttling/client.py#L65-L110">update</a>(...) -> UpdateSuspiciousIpThrottlingSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20886,16 +19544,7 @@ Update the details of the Suspicious IP Throttling configuration of your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.attack_protection.suspicious_ip_throttling.update()
-
+client.attack_protection.suspicious_ip_throttling.update(...)
 ```
 </dd>
 </dl>
@@ -20958,7 +19607,7 @@ Action to take when a suspicious IP throttling threshold is violated.
 </details>
 
 ## Branding Templates
-<details><summary><code>client.branding.templates.<a href="src/auth0.management/branding/templates/client.py">get_universal_login</a>() -> GetUniversalLoginTemplateResponseContent</code></summary>
+<details><summary><code>client.branding.templates.<a href="src/auth0/management/branding/templates/client.py#L30-L54">get_universal_login</a>() -> GetUniversalLoginTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -20971,16 +19620,7 @@ Action to take when a suspicious IP throttling threshold is violated.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.branding.templates.get_universal_login()
-
 ```
 </dd>
 </dl>
@@ -21007,7 +19647,7 @@ client.branding.templates.get_universal_login()
 </dl>
 </details>
 
-<details><summary><code>client.branding.templates.<a href="src/auth0.management/branding/templates/client.py">update_universal_login</a>(...)</code></summary>
+<details><summary><code>client.branding.templates.<a href="src/auth0/management/branding/templates/client.py#L56-L111">update_universal_login</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -21057,18 +19697,7 @@ When `content-type` header is set to `text/html`:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.templates.update_universal_login(
-    request="string",
-)
-
+client.branding.templates.update_universal_login(...)
 ```
 </dd>
 </dl>
@@ -21103,7 +19732,7 @@ client.branding.templates.update_universal_login(
 </dl>
 </details>
 
-<details><summary><code>client.branding.templates.<a href="src/auth0.management/branding/templates/client.py">delete_universal_login</a>()</code></summary>
+<details><summary><code>client.branding.templates.<a href="src/auth0/management/branding/templates/client.py#L113-L134">delete_universal_login</a>()</code></summary>
 <dl>
 <dd>
 
@@ -21116,16 +19745,7 @@ client.branding.templates.update_universal_login(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.branding.templates.delete_universal_login()
-
 ```
 </dd>
 </dl>
@@ -21153,7 +19773,7 @@ client.branding.templates.delete_universal_login()
 </details>
 
 ## Branding Themes
-<details><summary><code>client.branding.themes.<a href="src/auth0.management/branding/themes/client.py">create</a>(...) -> CreateBrandingThemeResponseContent</code></summary>
+<details><summary><code>client.branding.themes.<a href="src/auth0/management/branding/themes/client.py#L38-L181">create</a>(...) -> CreateBrandingThemeResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -21180,87 +19800,7 @@ Create branding theme.
 <dd>
 
 ```python
-from auth0.management import Auth0, BrandingThemeBorders, BrandingThemeColors, BrandingThemeFonts, BrandingThemeFontBodyText, BrandingThemeFontButtonsText, BrandingThemeFontInputLabels, BrandingThemeFontLinks, BrandingThemeFontSubtitle, BrandingThemeFontTitle, BrandingThemePageBackground, BrandingThemeWidget
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.themes.create(
-    borders=BrandingThemeBorders(
-        button_border_radius=1.1,
-        button_border_weight=1.1,
-        buttons_style="pill",
-        input_border_radius=1.1,
-        input_border_weight=1.1,
-        inputs_style="pill",
-        show_widget_shadow=True,
-        widget_border_weight=1.1,
-        widget_corner_radius=1.1,
-    ),
-    colors=BrandingThemeColors(
-        body_text="body_text",
-        error="error",
-        header="header",
-        icons="icons",
-        input_background="input_background",
-        input_border="input_border",
-        input_filled_text="input_filled_text",
-        input_labels_placeholders="input_labels_placeholders",
-        links_focused_components="links_focused_components",
-        primary_button="primary_button",
-        primary_button_label="primary_button_label",
-        secondary_button_border="secondary_button_border",
-        secondary_button_label="secondary_button_label",
-        success="success",
-        widget_background="widget_background",
-        widget_border="widget_border",
-    ),
-    fonts=BrandingThemeFonts(
-        body_text=BrandingThemeFontBodyText(
-            bold=True,
-            size=1.1,
-        ),
-        buttons_text=BrandingThemeFontButtonsText(
-            bold=True,
-            size=1.1,
-        ),
-        font_url="font_url",
-        input_labels=BrandingThemeFontInputLabels(
-            bold=True,
-            size=1.1,
-        ),
-        links=BrandingThemeFontLinks(
-            bold=True,
-            size=1.1,
-        ),
-        links_style="normal",
-        reference_text_size=1.1,
-        subtitle=BrandingThemeFontSubtitle(
-            bold=True,
-            size=1.1,
-        ),
-        title=BrandingThemeFontTitle(
-            bold=True,
-            size=1.1,
-        ),
-    ),
-    page_background=BrandingThemePageBackground(
-        background_color="background_color",
-        background_image_url="background_image_url",
-        page_layout="center",
-    ),
-    widget=BrandingThemeWidget(
-        header_text_alignment="center",
-        logo_height=1.1,
-        logo_position="center",
-        logo_url="logo_url",
-        social_buttons_layout="bottom",
-    ),
-)
-
+client.branding.themes.create(...)
 ```
 </dd>
 </dl>
@@ -21343,7 +19883,7 @@ client.branding.themes.create(
 </dl>
 </details>
 
-<details><summary><code>client.branding.themes.<a href="src/auth0.management/branding/themes/client.py">get_default</a>() -> GetBrandingDefaultThemeResponseContent</code></summary>
+<details><summary><code>client.branding.themes.<a href="src/auth0/management/branding/themes/client.py#L183-L209">get_default</a>() -> GetBrandingDefaultThemeResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -21370,16 +19910,7 @@ Retrieve default branding theme.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.branding.themes.get_default()
-
 ```
 </dd>
 </dl>
@@ -21406,7 +19937,7 @@ client.branding.themes.get_default()
 </dl>
 </details>
 
-<details><summary><code>client.branding.themes.<a href="src/auth0.management/branding/themes/client.py">get</a>(...) -> GetBrandingThemeResponseContent</code></summary>
+<details><summary><code>client.branding.themes.<a href="src/auth0/management/branding/themes/client.py#L211-L242">get</a>(...) -> GetBrandingThemeResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -21433,18 +19964,7 @@ Retrieve branding theme.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.themes.get(
-    theme_id="themeId",
-)
-
+client.branding.themes.get(...)
 ```
 </dd>
 </dl>
@@ -21479,7 +19999,7 @@ client.branding.themes.get(
 </dl>
 </details>
 
-<details><summary><code>client.branding.themes.<a href="src/auth0.management/branding/themes/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.branding.themes.<a href="src/auth0/management/branding/themes/client.py#L244-L272">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -21506,18 +20026,7 @@ Delete branding theme.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.themes.delete(
-    theme_id="themeId",
-)
-
+client.branding.themes.delete(...)
 ```
 </dd>
 </dl>
@@ -21552,7 +20061,7 @@ client.branding.themes.delete(
 </dl>
 </details>
 
-<details><summary><code>client.branding.themes.<a href="src/auth0.management/branding/themes/client.py">update</a>(...) -> UpdateBrandingThemeResponseContent</code></summary>
+<details><summary><code>client.branding.themes.<a href="src/auth0/management/branding/themes/client.py#L274-L423">update</a>(...) -> UpdateBrandingThemeResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -21579,88 +20088,7 @@ Update branding theme.
 <dd>
 
 ```python
-from auth0.management import Auth0, BrandingThemeBorders, BrandingThemeColors, BrandingThemeFonts, BrandingThemeFontBodyText, BrandingThemeFontButtonsText, BrandingThemeFontInputLabels, BrandingThemeFontLinks, BrandingThemeFontSubtitle, BrandingThemeFontTitle, BrandingThemePageBackground, BrandingThemeWidget
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.themes.update(
-    theme_id="themeId",
-    borders=BrandingThemeBorders(
-        button_border_radius=1.1,
-        button_border_weight=1.1,
-        buttons_style="pill",
-        input_border_radius=1.1,
-        input_border_weight=1.1,
-        inputs_style="pill",
-        show_widget_shadow=True,
-        widget_border_weight=1.1,
-        widget_corner_radius=1.1,
-    ),
-    colors=BrandingThemeColors(
-        body_text="body_text",
-        error="error",
-        header="header",
-        icons="icons",
-        input_background="input_background",
-        input_border="input_border",
-        input_filled_text="input_filled_text",
-        input_labels_placeholders="input_labels_placeholders",
-        links_focused_components="links_focused_components",
-        primary_button="primary_button",
-        primary_button_label="primary_button_label",
-        secondary_button_border="secondary_button_border",
-        secondary_button_label="secondary_button_label",
-        success="success",
-        widget_background="widget_background",
-        widget_border="widget_border",
-    ),
-    fonts=BrandingThemeFonts(
-        body_text=BrandingThemeFontBodyText(
-            bold=True,
-            size=1.1,
-        ),
-        buttons_text=BrandingThemeFontButtonsText(
-            bold=True,
-            size=1.1,
-        ),
-        font_url="font_url",
-        input_labels=BrandingThemeFontInputLabels(
-            bold=True,
-            size=1.1,
-        ),
-        links=BrandingThemeFontLinks(
-            bold=True,
-            size=1.1,
-        ),
-        links_style="normal",
-        reference_text_size=1.1,
-        subtitle=BrandingThemeFontSubtitle(
-            bold=True,
-            size=1.1,
-        ),
-        title=BrandingThemeFontTitle(
-            bold=True,
-            size=1.1,
-        ),
-    ),
-    page_background=BrandingThemePageBackground(
-        background_color="background_color",
-        background_image_url="background_image_url",
-        page_layout="center",
-    ),
-    widget=BrandingThemeWidget(
-        header_text_alignment="center",
-        logo_height=1.1,
-        logo_position="center",
-        logo_url="logo_url",
-        social_buttons_layout="bottom",
-    ),
-)
-
+client.branding.themes.update(...)
 ```
 </dd>
 </dl>
@@ -21752,7 +20180,7 @@ client.branding.themes.update(
 </details>
 
 ## Branding Phone Providers
-<details><summary><code>client.branding.phone.providers.<a href="src/auth0.management/branding/phone/providers/client.py">list</a>(...) -> ListBrandingPhoneProvidersResponseContent</code></summary>
+<details><summary><code>client.branding.phone.providers.<a href="src/auth0/management/branding/phone/providers/client.py#L37-L68">list</a>(...) -> ListBrandingPhoneProvidersResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -21779,18 +20207,7 @@ Retrieve a list of [phone providers](https://auth0.com/docs/customize/phone-mess
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.providers.list(
-    disabled=True,
-)
-
+client.branding.phone.providers.list(...)
 ```
 </dd>
 </dl>
@@ -21825,7 +20242,7 @@ client.branding.phone.providers.list(
 </dl>
 </details>
 
-<details><summary><code>client.branding.phone.providers.<a href="src/auth0.management/branding/phone/providers/client.py">create</a>(...) -> CreateBrandingPhoneProviderResponseContent</code></summary>
+<details><summary><code>client.branding.phone.providers.<a href="src/auth0/management/branding/phone/providers/client.py#L70-L123">create</a>(...) -> CreateBrandingPhoneProviderResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -21853,21 +20270,7 @@ The `credentials` object requires different properties depending on the phone pr
 <dd>
 
 ```python
-from auth0.management import Auth0, TwilioProviderCredentials
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.providers.create(
-    name="twilio",
-    credentials=TwilioProviderCredentials(
-        auth_token="auth_token",
-    ),
-)
-
+client.branding.phone.providers.create(...)
 ```
 </dd>
 </dl>
@@ -21926,7 +20329,7 @@ client.branding.phone.providers.create(
 </dl>
 </details>
 
-<details><summary><code>client.branding.phone.providers.<a href="src/auth0.management/branding/phone/providers/client.py">get</a>(...) -> GetBrandingPhoneProviderResponseContent</code></summary>
+<details><summary><code>client.branding.phone.providers.<a href="src/auth0/management/branding/phone/providers/client.py#L125-L155">get</a>(...) -> GetBrandingPhoneProviderResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -21953,18 +20356,7 @@ Retrieve [phone provider](https://auth0.com/docs/customize/phone-messages/config
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.providers.get(
-    id="id",
-)
-
+client.branding.phone.providers.get(...)
 ```
 </dd>
 </dl>
@@ -21999,7 +20391,7 @@ client.branding.phone.providers.get(
 </dl>
 </details>
 
-<details><summary><code>client.branding.phone.providers.<a href="src/auth0.management/branding/phone/providers/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.branding.phone.providers.<a href="src/auth0/management/branding/phone/providers/client.py#L157-L184">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -22026,18 +20418,7 @@ Delete the configured phone provider.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.providers.delete(
-    id="id",
-)
-
+client.branding.phone.providers.delete(...)
 ```
 </dd>
 </dl>
@@ -22072,7 +20453,7 @@ client.branding.phone.providers.delete(
 </dl>
 </details>
 
-<details><summary><code>client.branding.phone.providers.<a href="src/auth0.management/branding/phone/providers/client.py">update</a>(...) -> UpdateBrandingPhoneProviderResponseContent</code></summary>
+<details><summary><code>client.branding.phone.providers.<a href="src/auth0/management/branding/phone/providers/client.py#L186-L240">update</a>(...) -> UpdateBrandingPhoneProviderResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -22100,18 +20481,7 @@ The `credentials` object requires different properties depending on the phone pr
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.providers.update(
-    id="id",
-)
-
+client.branding.phone.providers.update(...)
 ```
 </dd>
 </dl>
@@ -22178,7 +20548,7 @@ client.branding.phone.providers.update(
 </dl>
 </details>
 
-<details><summary><code>client.branding.phone.providers.<a href="src/auth0.management/branding/phone/providers/client.py">test</a>(...) -> CreatePhoneProviderSendTestResponseContent</code></summary>
+<details><summary><code>client.branding.phone.providers.<a href="src/auth0/management/branding/phone/providers/client.py#L242-L281">test</a>(...) -> CreatePhoneProviderSendTestResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -22191,19 +20561,7 @@ client.branding.phone.providers.update(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.providers.test(
-    id="id",
-    to="to",
-)
-
+client.branding.phone.providers.test(...)
 ```
 </dd>
 </dl>
@@ -22255,7 +20613,7 @@ client.branding.phone.providers.test(
 </details>
 
 ## Branding Phone Templates
-<details><summary><code>client.branding.phone.templates.<a href="src/auth0.management/branding/phone/templates/client.py">list</a>(...) -> ListPhoneTemplatesResponseContent</code></summary>
+<details><summary><code>client.branding.phone.templates.<a href="src/auth0/management/branding/phone/templates/client.py#L41-L70">list</a>(...) -> ListPhoneTemplatesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -22268,18 +20626,7 @@ client.branding.phone.providers.test(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.templates.list(
-    disabled=True,
-)
-
+client.branding.phone.templates.list(...)
 ```
 </dd>
 </dl>
@@ -22314,7 +20661,7 @@ client.branding.phone.templates.list(
 </dl>
 </details>
 
-<details><summary><code>client.branding.phone.templates.<a href="src/auth0.management/branding/phone/templates/client.py">create</a>(...) -> CreatePhoneTemplateResponseContent</code></summary>
+<details><summary><code>client.branding.phone.templates.<a href="src/auth0/management/branding/phone/templates/client.py#L72-L110">create</a>(...) -> CreatePhoneTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -22327,16 +20674,7 @@ client.branding.phone.templates.list(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.templates.create()
-
+client.branding.phone.templates.create(...)
 ```
 </dd>
 </dl>
@@ -22387,7 +20725,7 @@ client.branding.phone.templates.create()
 </dl>
 </details>
 
-<details><summary><code>client.branding.phone.templates.<a href="src/auth0.management/branding/phone/templates/client.py">get</a>(...) -> GetPhoneTemplateResponseContent</code></summary>
+<details><summary><code>client.branding.phone.templates.<a href="src/auth0/management/branding/phone/templates/client.py#L112-L140">get</a>(...) -> GetPhoneTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -22400,18 +20738,7 @@ client.branding.phone.templates.create()
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.templates.get(
-    id="id",
-)
-
+client.branding.phone.templates.get(...)
 ```
 </dd>
 </dl>
@@ -22446,7 +20773,7 @@ client.branding.phone.templates.get(
 </dl>
 </details>
 
-<details><summary><code>client.branding.phone.templates.<a href="src/auth0.management/branding/phone/templates/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.branding.phone.templates.<a href="src/auth0/management/branding/phone/templates/client.py#L142-L167">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -22459,18 +20786,7 @@ client.branding.phone.templates.get(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.templates.delete(
-    id="id",
-)
-
+client.branding.phone.templates.delete(...)
 ```
 </dd>
 </dl>
@@ -22505,7 +20821,7 @@ client.branding.phone.templates.delete(
 </dl>
 </details>
 
-<details><summary><code>client.branding.phone.templates.<a href="src/auth0.management/branding/phone/templates/client.py">update</a>(...) -> UpdatePhoneTemplateResponseContent</code></summary>
+<details><summary><code>client.branding.phone.templates.<a href="src/auth0/management/branding/phone/templates/client.py#L169-L207">update</a>(...) -> UpdatePhoneTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -22518,18 +20834,7 @@ client.branding.phone.templates.delete(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.templates.update(
-    id="id",
-)
-
+client.branding.phone.templates.update(...)
 ```
 </dd>
 </dl>
@@ -22580,7 +20885,7 @@ client.branding.phone.templates.update(
 </dl>
 </details>
 
-<details><summary><code>client.branding.phone.templates.<a href="src/auth0.management/branding/phone/templates/client.py">reset</a>(...) -> ResetPhoneTemplateResponseContent</code></summary>
+<details><summary><code>client.branding.phone.templates.<a href="src/auth0/management/branding/phone/templates/client.py#L209-L244">reset</a>(...) -> ResetPhoneTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -22593,19 +20898,7 @@ client.branding.phone.templates.update(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.templates.reset(
-    id="id",
-    request={"key": "value"},
-)
-
+client.branding.phone.templates.reset(...)
 ```
 </dd>
 </dl>
@@ -22648,7 +20941,7 @@ client.branding.phone.templates.reset(
 </dl>
 </details>
 
-<details><summary><code>client.branding.phone.templates.<a href="src/auth0.management/branding/phone/templates/client.py">test</a>(...) -> CreatePhoneTemplateTestNotificationResponseContent</code></summary>
+<details><summary><code>client.branding.phone.templates.<a href="src/auth0/management/branding/phone/templates/client.py#L246-L286">test</a>(...) -> CreatePhoneTemplateTestNotificationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -22661,19 +20954,7 @@ client.branding.phone.templates.reset(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.branding.phone.templates.test(
-    id="id",
-    to="to",
-)
-
+client.branding.phone.templates.test(...)
 ```
 </dd>
 </dl>
@@ -22725,7 +21006,7 @@ client.branding.phone.templates.test(
 </details>
 
 ## ClientGrants Organizations
-<details><summary><code>client.client_grants.organizations.<a href="src/auth0.management/client_grants/organizations/client.py">list</a>(...) -> ListClientGrantOrganizationsPaginatedResponseContent</code></summary>
+<details><summary><code>client.client_grants.organizations.<a href="src/auth0/management/client_grants/organizations/client.py#L30-L83">list</a>(...) -> ListClientGrantOrganizationsPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -22738,21 +21019,7 @@ client.branding.phone.templates.test(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.client_grants.organizations.list(
-    id="id",
-    include_totals=True,
-    from_="from",
-    take=1,
-)
-
+client.client_grants.organizations.list(...)
 ```
 </dd>
 </dl>
@@ -22812,7 +21079,7 @@ client.client_grants.organizations.list(
 </details>
 
 ## Clients Credentials
-<details><summary><code>client.clients.credentials.<a href="src/auth0.management/clients/credentials/client.py">list</a>(...) -> typing.List[ClientCredential]</code></summary>
+<details><summary><code>client.clients.credentials.<a href="src/auth0/management/clients/credentials/client.py#L35-L68">list</a>(...) -> typing.List[ClientCredential]</code></summary>
 <dl>
 <dd>
 
@@ -22841,18 +21108,7 @@ Get the details of a client credential.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.credentials.list(
-    client_id="client_id",
-)
-
+client.clients.credentials.list(...)
 ```
 </dd>
 </dl>
@@ -22887,7 +21143,7 @@ client.clients.credentials.list(
 </dl>
 </details>
 
-<details><summary><code>client.clients.credentials.<a href="src/auth0.management/clients/credentials/client.py">create</a>(...) -> PostClientCredentialResponseContent</code></summary>
+<details><summary><code>client.clients.credentials.<a href="src/auth0/management/clients/credentials/client.py#L70-L202">create</a>(...) -> PostClientCredentialResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -22970,19 +21226,7 @@ The credential will be created but not yet enabled for use until you set the cor
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.credentials.create(
-    client_id="client_id",
-    credential_type="public_key",
-)
-
+client.clients.credentials.create(...)
 ```
 </dd>
 </dl>
@@ -23081,7 +21325,7 @@ client.clients.credentials.create(
 </dl>
 </details>
 
-<details><summary><code>client.clients.credentials.<a href="src/auth0.management/clients/credentials/client.py">get</a>(...) -> GetClientCredentialResponseContent</code></summary>
+<details><summary><code>client.clients.credentials.<a href="src/auth0/management/clients/credentials/client.py#L204-L241">get</a>(...) -> GetClientCredentialResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -23110,19 +21354,7 @@ Get the details of a client credential.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.credentials.get(
-    client_id="client_id",
-    credential_id="credential_id",
-)
-
+client.clients.credentials.get(...)
 ```
 </dd>
 </dl>
@@ -23165,7 +21397,7 @@ client.clients.credentials.get(
 </dl>
 </details>
 
-<details><summary><code>client.clients.credentials.<a href="src/auth0.management/clients/credentials/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.clients.credentials.<a href="src/auth0/management/clients/credentials/client.py#L243-L277">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -23192,19 +21424,7 @@ Delete a client credential you previously created. May be enabled or disabled. F
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.credentials.delete(
-    client_id="client_id",
-    credential_id="credential_id",
-)
-
+client.clients.credentials.delete(...)
 ```
 </dd>
 </dl>
@@ -23247,7 +21467,7 @@ client.clients.credentials.delete(
 </dl>
 </details>
 
-<details><summary><code>client.clients.credentials.<a href="src/auth0.management/clients/credentials/client.py">update</a>(...) -> PatchClientCredentialResponseContent</code></summary>
+<details><summary><code>client.clients.credentials.<a href="src/auth0/management/clients/credentials/client.py#L279-L324">update</a>(...) -> PatchClientCredentialResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -23274,19 +21494,7 @@ Change a client credential you previously created. May be enabled or disabled. F
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.credentials.update(
-    client_id="client_id",
-    credential_id="credential_id",
-)
-
+client.clients.credentials.update(...)
 ```
 </dd>
 </dl>
@@ -23338,7 +21546,7 @@ client.clients.credentials.update(
 </details>
 
 ## Clients Connections
-<details><summary><code>client.clients.connections.<a href="src/auth0.management/clients/connections/client.py">get</a>(...) -> ListClientConnectionsResponseContent</code></summary>
+<details><summary><code>client.clients.connections.<a href="src/auth0/management/clients/connections/client.py#L29-L103">get</a>(...) -> ListClientConnectionsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -23368,25 +21576,7 @@ Retrieve all connections that are enabled for the specified [Application](https:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.clients.connections.get(
-    id="id",
-    strategy=[
-        "ad"
-    ],
-    from_="from",
-    take=1,
-    fields="fields",
-    include_fields=True,
-)
-
+client.clients.connections.get(...)
 ```
 </dd>
 </dl>
@@ -23462,7 +21652,7 @@ client.clients.connections.get(
 </details>
 
 ## Connections DirectoryProvisioning
-<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0.management/connections/directory_provisioning/client.py">list</a>(...) -> ListDirectoryProvisioningsResponseContent</code></summary>
+<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0/management/connections/directory_provisioning/client.py#L48-L91">list</a>(...) -> ListDirectoryProvisioningsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -23489,19 +21679,7 @@ Retrieve a list of directory provisioning configurations of a tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.directory_provisioning.list(
-    from_="from",
-    take=1,
-)
-
+client.connections.directory_provisioning.list(...)
 ```
 </dd>
 </dl>
@@ -23544,7 +21722,7 @@ client.connections.directory_provisioning.list(
 </dl>
 </details>
 
-<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0.management/connections/directory_provisioning/client.py">get</a>(...) -> GetDirectoryProvisioningResponseContent</code></summary>
+<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0/management/connections/directory_provisioning/client.py#L93-L124">get</a>(...) -> GetDirectoryProvisioningResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -23571,18 +21749,7 @@ Retrieve the directory provisioning configuration of a connection.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.directory_provisioning.get(
-    id="id",
-)
-
+client.connections.directory_provisioning.get(...)
 ```
 </dd>
 </dl>
@@ -23617,7 +21784,7 @@ client.connections.directory_provisioning.get(
 </dl>
 </details>
 
-<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0.management/connections/directory_provisioning/client.py">create</a>(...) -> CreateDirectoryProvisioningResponseContent</code></summary>
+<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0/management/connections/directory_provisioning/client.py#L126-L164">create</a>(...) -> CreateDirectoryProvisioningResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -23644,19 +21811,7 @@ Create a directory provisioning configuration for a connection.
 <dd>
 
 ```python
-from auth0.management import Auth0, CreateDirectoryProvisioningRequestContent
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.directory_provisioning.create(
-    id="id",
-    request=CreateDirectoryProvisioningRequestContent(),
-)
-
+client.connections.directory_provisioning.create(...)
 ```
 </dd>
 </dl>
@@ -23699,7 +21854,7 @@ client.connections.directory_provisioning.create(
 </dl>
 </details>
 
-<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0.management/connections/directory_provisioning/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0/management/connections/directory_provisioning/client.py#L166-L194">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -23726,18 +21881,7 @@ Delete the directory provisioning configuration of a connection.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.directory_provisioning.delete(
-    id="id",
-)
-
+client.connections.directory_provisioning.delete(...)
 ```
 </dd>
 </dl>
@@ -23772,7 +21916,7 @@ client.connections.directory_provisioning.delete(
 </dl>
 </details>
 
-<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0.management/connections/directory_provisioning/client.py">update</a>(...) -> UpdateDirectoryProvisioningResponseContent</code></summary>
+<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0/management/connections/directory_provisioning/client.py#L196-L234">update</a>(...) -> UpdateDirectoryProvisioningResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -23799,19 +21943,7 @@ Update the directory provisioning configuration of a connection.
 <dd>
 
 ```python
-from auth0.management import Auth0, UpdateDirectoryProvisioningRequestContent
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.directory_provisioning.update(
-    id="id",
-    request=UpdateDirectoryProvisioningRequestContent(),
-)
-
+client.connections.directory_provisioning.update(...)
 ```
 </dd>
 </dl>
@@ -23854,7 +21986,7 @@ client.connections.directory_provisioning.update(
 </dl>
 </details>
 
-<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0.management/connections/directory_provisioning/client.py">get_default_mapping</a>(...) -> GetDirectoryProvisioningDefaultMappingResponseContent</code></summary>
+<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0/management/connections/directory_provisioning/client.py#L236-L267">get_default_mapping</a>(...) -> GetDirectoryProvisioningDefaultMappingResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -23881,18 +22013,7 @@ Retrieve the directory provisioning default attribute mapping of a connection.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.directory_provisioning.get_default_mapping(
-    id="id",
-)
-
+client.connections.directory_provisioning.get_default_mapping(...)
 ```
 </dd>
 </dl>
@@ -23927,7 +22048,7 @@ client.connections.directory_provisioning.get_default_mapping(
 </dl>
 </details>
 
-<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0.management/connections/directory_provisioning/client.py">list_synchronized_groups</a>(...) -> ListSynchronizedGroupsResponseContent</code></summary>
+<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0/management/connections/directory_provisioning/client.py#L269-L324">list_synchronized_groups</a>(...) -> ListSynchronizedGroupsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -23954,21 +22075,7 @@ Retrieve the configured synchronized groups for a connection directory provision
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.directory_provisioning.list_synchronized_groups(
-    id="id",
-    from_="from",
-    take=1,
-    q="q",
-)
-
+client.connections.directory_provisioning.list_synchronized_groups(...)
 ```
 </dd>
 </dl>
@@ -24027,7 +22134,7 @@ client.connections.directory_provisioning.list_synchronized_groups(
 </dl>
 </details>
 
-<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0.management/connections/directory_provisioning/client.py">add_synchronized_group_selections</a>(...)</code></summary>
+<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0/management/connections/directory_provisioning/client.py#L326-L370">add_synchronized_group_selections</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -24054,23 +22161,7 @@ Add synchronized group selections to a directory provisioning configuration.
 <dd>
 
 ```python
-from auth0.management import Auth0, SynchronizedGroupPayload
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.directory_provisioning.add_synchronized_group_selections(
-    id="id",
-    groups=[
-        SynchronizedGroupPayload(
-            id="id",
-        )
-    ],
-)
-
+client.connections.directory_provisioning.add_synchronized_group_selections(...)
 ```
 </dd>
 </dl>
@@ -24113,7 +22204,7 @@ client.connections.directory_provisioning.add_synchronized_group_selections(
 </dl>
 </details>
 
-<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0.management/connections/directory_provisioning/client.py">set</a>(...)</code></summary>
+<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0/management/connections/directory_provisioning/client.py#L372-L414">set</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -24140,23 +22231,7 @@ Create or replace the selected groups for a connection directory provisioning co
 <dd>
 
 ```python
-from auth0.management import Auth0, SynchronizedGroupPayload
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.directory_provisioning.set(
-    id="id",
-    groups=[
-        SynchronizedGroupPayload(
-            id="id",
-        )
-    ],
-)
-
+client.connections.directory_provisioning.set(...)
 ```
 </dd>
 </dl>
@@ -24199,7 +22274,7 @@ client.connections.directory_provisioning.set(
 </dl>
 </details>
 
-<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0.management/connections/directory_provisioning/client.py">delete_synchronized_group_selections</a>(...)</code></summary>
+<details><summary><code>client.connections.directory_provisioning.<a href="src/auth0/management/connections/directory_provisioning/client.py#L416-L460">delete_synchronized_group_selections</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -24226,23 +22301,7 @@ Delete synchronized group selections for a directory provisioning configuration
 <dd>
 
 ```python
-from auth0.management import Auth0, SynchronizedGroupSelectionId
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.directory_provisioning.delete_synchronized_group_selections(
-    id="id",
-    groups=[
-        SynchronizedGroupSelectionId(
-            id="id",
-        )
-    ],
-)
-
+client.connections.directory_provisioning.delete_synchronized_group_selections(...)
 ```
 </dd>
 </dl>
@@ -24286,7 +22345,7 @@ client.connections.directory_provisioning.delete_synchronized_group_selections(
 </details>
 
 ## Connections ScimConfiguration
-<details><summary><code>client.connections.scim_configuration.<a href="src/auth0.management/connections/scim_configuration/client.py">list</a>(...) -> ListScimConfigurationsResponseContent</code></summary>
+<details><summary><code>client.connections.scim_configuration.<a href="src/auth0/management/connections/scim_configuration/client.py#L45-L88">list</a>(...) -> ListScimConfigurationsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -24313,19 +22372,7 @@ Retrieve a list of SCIM configurations of a tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.scim_configuration.list(
-    from_="from",
-    take=1,
-)
-
+client.connections.scim_configuration.list(...)
 ```
 </dd>
 </dl>
@@ -24368,7 +22415,7 @@ client.connections.scim_configuration.list(
 </dl>
 </details>
 
-<details><summary><code>client.connections.scim_configuration.<a href="src/auth0.management/connections/scim_configuration/client.py">get</a>(...) -> GetScimConfigurationResponseContent</code></summary>
+<details><summary><code>client.connections.scim_configuration.<a href="src/auth0/management/connections/scim_configuration/client.py#L90-L121">get</a>(...) -> GetScimConfigurationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -24395,18 +22442,7 @@ Retrieves a scim configuration by its `connectionId`.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.scim_configuration.get(
-    id="id",
-)
-
+client.connections.scim_configuration.get(...)
 ```
 </dd>
 </dl>
@@ -24441,7 +22477,7 @@ client.connections.scim_configuration.get(
 </dl>
 </details>
 
-<details><summary><code>client.connections.scim_configuration.<a href="src/auth0.management/connections/scim_configuration/client.py">create</a>(...) -> CreateScimConfigurationResponseContent</code></summary>
+<details><summary><code>client.connections.scim_configuration.<a href="src/auth0/management/connections/scim_configuration/client.py#L123-L161">create</a>(...) -> CreateScimConfigurationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -24468,19 +22504,7 @@ Create a scim configuration for a connection.
 <dd>
 
 ```python
-from auth0.management import Auth0, CreateScimConfigurationRequestContent
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.scim_configuration.create(
-    id="id",
-    request=CreateScimConfigurationRequestContent(),
-)
-
+client.connections.scim_configuration.create(...)
 ```
 </dd>
 </dl>
@@ -24523,7 +22547,7 @@ client.connections.scim_configuration.create(
 </dl>
 </details>
 
-<details><summary><code>client.connections.scim_configuration.<a href="src/auth0.management/connections/scim_configuration/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.connections.scim_configuration.<a href="src/auth0/management/connections/scim_configuration/client.py#L163-L191">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -24550,18 +22574,7 @@ Deletes a scim configuration by its `connectionId`.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.scim_configuration.delete(
-    id="id",
-)
-
+client.connections.scim_configuration.delete(...)
 ```
 </dd>
 </dl>
@@ -24596,7 +22609,7 @@ client.connections.scim_configuration.delete(
 </dl>
 </details>
 
-<details><summary><code>client.connections.scim_configuration.<a href="src/auth0.management/connections/scim_configuration/client.py">update</a>(...) -> UpdateScimConfigurationResponseContent</code></summary>
+<details><summary><code>client.connections.scim_configuration.<a href="src/auth0/management/connections/scim_configuration/client.py#L193-L239">update</a>(...) -> UpdateScimConfigurationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -24623,22 +22636,7 @@ Update a scim configuration by its `connectionId`.
 <dd>
 
 ```python
-from auth0.management import Auth0, ScimMappingItem
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.scim_configuration.update(
-    id="id",
-    user_id_attribute="user_id_attribute",
-    mapping=[
-        ScimMappingItem()
-    ],
-)
-
+client.connections.scim_configuration.update(...)
 ```
 </dd>
 </dl>
@@ -24689,7 +22687,7 @@ client.connections.scim_configuration.update(
 </dl>
 </details>
 
-<details><summary><code>client.connections.scim_configuration.<a href="src/auth0.management/connections/scim_configuration/client.py">get_default_mapping</a>(...) -> GetScimConfigurationDefaultMappingResponseContent</code></summary>
+<details><summary><code>client.connections.scim_configuration.<a href="src/auth0/management/connections/scim_configuration/client.py#L241-L272">get_default_mapping</a>(...) -> GetScimConfigurationDefaultMappingResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -24716,18 +22714,7 @@ Retrieves a scim configuration's default mapping by its `connectionId`.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.scim_configuration.get_default_mapping(
-    id="id",
-)
-
+client.connections.scim_configuration.get_default_mapping(...)
 ```
 </dd>
 </dl>
@@ -24763,7 +22750,7 @@ client.connections.scim_configuration.get_default_mapping(
 </details>
 
 ## Connections Clients
-<details><summary><code>client.connections.clients.<a href="src/auth0.management/connections/clients/client.py">get</a>(...) -> GetConnectionEnabledClientsResponseContent</code></summary>
+<details><summary><code>client.connections.clients.<a href="src/auth0/management/connections/clients/client.py#L32-L82">get</a>(...) -> GetConnectionEnabledClientsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -24792,20 +22779,7 @@ Retrieve all clients that have the specified [connection](https://auth0.com/docs
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.clients.get(
-    id="id",
-    take=1,
-    from_="from",
-)
-
+client.connections.clients.get(...)
 ```
 </dd>
 </dl>
@@ -24856,7 +22830,7 @@ client.connections.clients.get(
 </dl>
 </details>
 
-<details><summary><code>client.connections.clients.<a href="src/auth0.management/connections/clients/client.py">update</a>(...)</code></summary>
+<details><summary><code>client.connections.clients.<a href="src/auth0/management/connections/clients/client.py#L84-L124">update</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -24869,24 +22843,7 @@ client.connections.clients.get(
 <dd>
 
 ```python
-from auth0.management import Auth0, UpdateEnabledClientConnectionsRequestContentItem
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.clients.update(
-    id="id",
-    request=[
-        UpdateEnabledClientConnectionsRequestContentItem(
-            client_id="client_id",
-            status=True,
-        )
-    ],
-)
-
+client.connections.clients.update(...)
 ```
 </dd>
 </dl>
@@ -24930,7 +22887,7 @@ client.connections.clients.update(
 </details>
 
 ## Connections Keys
-<details><summary><code>client.connections.keys.<a href="src/auth0.management/connections/keys/client.py">get</a>(...) -> typing.List[ConnectionKey]</code></summary>
+<details><summary><code>client.connections.keys.<a href="src/auth0/management/connections/keys/client.py#L33-L62">get</a>(...) -> typing.List[ConnectionKey]</code></summary>
 <dl>
 <dd>
 
@@ -24942,7 +22899,7 @@ client.connections.clients.update(
 <dl>
 <dd>
 
-Gets the connection keys for the Okta or OIDC connection strategy.
+Gets the connection keys for the Okta, OIDC, or SAML (samlp) connection strategy. The response includes both signing keys and encryption keys, told apart by `key_use`. Encryption keys apply only to OIDC and Okta connections.
 </dd>
 </dl>
 </dd>
@@ -24957,18 +22914,7 @@ Gets the connection keys for the Okta or OIDC connection strategy.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.keys.get(
-    id="id",
-)
-
+client.connections.keys.get(...)
 ```
 </dd>
 </dl>
@@ -25003,7 +22949,7 @@ client.connections.keys.get(
 </dl>
 </details>
 
-<details><summary><code>client.connections.keys.<a href="src/auth0.management/connections/keys/client.py">create</a>(...) -> PostConnectionsKeysResponseContent</code></summary>
+<details><summary><code>client.connections.keys.<a href="src/auth0/management/connections/keys/client.py#L64-L104">create</a>(...) -> PostConnectionsKeysResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -25015,7 +22961,9 @@ client.connections.keys.get(
 <dl>
 <dd>
 
-Provision initial connection keys for Okta or OIDC connection strategies. This endpoint allows you to create keys before configuring the connection to use Private Key JWT authentication, enabling zero-downtime transitions.
+Provision initial connection keys for Okta, OIDC, or SAML (samlp) connection strategies. This endpoint allows you to create keys before configuring the connection to use Private Key JWT authentication or encrypted ID tokens, enabling zero-downtime transitions.
+
+Set `key_use` to `signing` (default) to provision signing keys, optionally choosing `signing_alg`, or to `encryption` to provision encryption keys, optionally choosing `encryption_alg`. `signing_alg` and `encryption_alg` each apply only to their own key use. Encryption keys and encrypted ID tokens apply only to OIDC and Okta connections. The response lists all of the connection's keys.
 </dd>
 </dl>
 </dd>
@@ -25030,19 +22978,7 @@ Provision initial connection keys for Okta or OIDC connection strategies. This e
 <dd>
 
 ```python
-from auth0.management import Auth0, PostConnectionKeysRequestContent
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.keys.create(
-    id="id",
-    request=PostConnectionKeysRequestContent(),
-)
-
+client.connections.keys.create(...)
 ```
 </dd>
 </dl>
@@ -25085,7 +23021,7 @@ client.connections.keys.create(
 </dl>
 </details>
 
-<details><summary><code>client.connections.keys.<a href="src/auth0.management/connections/keys/client.py">rotate</a>(...) -> RotateConnectionsKeysResponseContent</code></summary>
+<details><summary><code>client.connections.keys.<a href="src/auth0/management/connections/keys/client.py#L106-L146">rotate</a>(...) -> RotateConnectionsKeysResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -25097,7 +23033,9 @@ client.connections.keys.create(
 <dl>
 <dd>
 
-Rotates the connection keys for the Okta or OIDC connection strategies.
+Rotates the connection keys for the Okta, OIDC, or SAML (samlp) connection strategies.
+
+Set `key_use` to `signing` (default) to rotate the signing key, optionally choosing `signing_alg`, or to `encryption` to rotate the encryption key, optionally choosing `encryption_alg`. Rotating signing keys requires the connection to be configured to use JWT Client Authentication. Rotating encryption keys requires the connection to be configured to use encrypted ID tokens (`id_token_encrypted_response_alg` set), which applies only to OIDC and Okta connections. When `encryption_alg` is omitted, the new encryption key uses `id_token_encrypted_response_alg`.
 </dd>
 </dl>
 </dd>
@@ -25112,19 +23050,7 @@ Rotates the connection keys for the Okta or OIDC connection strategies.
 <dd>
 
 ```python
-from auth0.management import Auth0, RotateConnectionKeysRequestContent
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.keys.rotate(
-    id="id",
-    request=RotateConnectionKeysRequestContent(),
-)
-
+client.connections.keys.rotate(...)
 ```
 </dd>
 </dl>
@@ -25168,7 +23094,7 @@ client.connections.keys.rotate(
 </details>
 
 ## Connections Users
-<details><summary><code>client.connections.users.<a href="src/auth0.management/connections/users/client.py">delete_by_email</a>(...)</code></summary>
+<details><summary><code>client.connections.users.<a href="src/auth0/management/connections/users/client.py#L25-L57">delete_by_email</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -25195,19 +23121,7 @@ Deletes a specified connection user by its email (you cannot delete all users fr
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.users.delete_by_email(
-    id="id",
-    email="email",
-)
-
+client.connections.users.delete_by_email(...)
 ```
 </dd>
 </dl>
@@ -25251,7 +23165,7 @@ client.connections.users.delete_by_email(
 </details>
 
 ## Connections DirectoryProvisioning Synchronizations
-<details><summary><code>client.connections.directory_provisioning.synchronizations.<a href="src/auth0.management/connections/directory_provisioning/synchronizations/client.py">create</a>(...) -> CreateDirectorySynchronizationResponseContent</code></summary>
+<details><summary><code>client.connections.directory_provisioning.synchronizations.<a href="src/auth0/management/connections/directory_provisioning/synchronizations/client.py#L26-L57">create</a>(...) -> CreateDirectorySynchronizationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -25278,18 +23192,7 @@ Request an on-demand synchronization of the directory.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.directory_provisioning.synchronizations.create(
-    id="id",
-)
-
+client.connections.directory_provisioning.synchronizations.create(...)
 ```
 </dd>
 </dl>
@@ -25325,7 +23228,7 @@ client.connections.directory_provisioning.synchronizations.create(
 </details>
 
 ## Connections ScimConfiguration Tokens
-<details><summary><code>client.connections.scim_configuration.tokens.<a href="src/auth0.management/connections/scim_configuration/tokens/client.py">get</a>(...) -> GetScimTokensResponseContent</code></summary>
+<details><summary><code>client.connections.scim_configuration.tokens.<a href="src/auth0/management/connections/scim_configuration/tokens/client.py#L30-L59">get</a>(...) -> GetScimTokensResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -25352,18 +23255,7 @@ Retrieves all scim tokens by its connection `id`.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.scim_configuration.tokens.get(
-    id="id",
-)
-
+client.connections.scim_configuration.tokens.get(...)
 ```
 </dd>
 </dl>
@@ -25398,7 +23290,7 @@ client.connections.scim_configuration.tokens.get(
 </dl>
 </details>
 
-<details><summary><code>client.connections.scim_configuration.tokens.<a href="src/auth0.management/connections/scim_configuration/tokens/client.py">create</a>(...) -> CreateScimTokenResponseContent</code></summary>
+<details><summary><code>client.connections.scim_configuration.tokens.<a href="src/auth0/management/connections/scim_configuration/tokens/client.py#L61-L105">create</a>(...) -> CreateScimTokenResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -25425,18 +23317,7 @@ Create a scim token for a scim client.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.scim_configuration.tokens.create(
-    id="id",
-)
-
+client.connections.scim_configuration.tokens.create(...)
 ```
 </dd>
 </dl>
@@ -25487,7 +23368,7 @@ client.connections.scim_configuration.tokens.create(
 </dl>
 </details>
 
-<details><summary><code>client.connections.scim_configuration.tokens.<a href="src/auth0.management/connections/scim_configuration/tokens/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.connections.scim_configuration.tokens.<a href="src/auth0/management/connections/scim_configuration/tokens/client.py#L107-L139">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -25514,19 +23395,7 @@ Deletes a scim token by its connection `id` and `tokenId`.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.connections.scim_configuration.tokens.delete(
-    id="id",
-    token_id="tokenId",
-)
-
+client.connections.scim_configuration.tokens.delete(...)
 ```
 </dd>
 </dl>
@@ -25570,7 +23439,7 @@ client.connections.scim_configuration.tokens.delete(
 </details>
 
 ## Emails Provider
-<details><summary><code>client.emails.provider.<a href="src/auth0.management/emails/provider/client.py">get</a>(...) -> GetEmailProviderResponseContent</code></summary>
+<details><summary><code>client.emails.provider.<a href="src/auth0/management/emails/provider/client.py#L36-L75">get</a>(...) -> GetEmailProviderResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -25597,19 +23466,7 @@ Retrieve details of the [email provider configuration](https://auth0.com/docs/cu
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.emails.provider.get(
-    fields="fields",
-    include_fields=True,
-)
-
+client.emails.provider.get(...)
 ```
 </dd>
 </dl>
@@ -25652,7 +23509,7 @@ client.emails.provider.get(
 </dl>
 </details>
 
-<details><summary><code>client.emails.provider.<a href="src/auth0.management/emails/provider/client.py">create</a>(...) -> CreateEmailProviderResponseContent</code></summary>
+<details><summary><code>client.emails.provider.<a href="src/auth0/management/emails/provider/client.py#L77-L155">create</a>(...) -> CreateEmailProviderResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -25703,21 +23560,7 @@ options, which will be used when sending an email:
 <dd>
 
 ```python
-from auth0.management import Auth0, EmailProviderCredentialsSchemaZero
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.emails.provider.create(
-    name="mailgun",
-    credentials=EmailProviderCredentialsSchemaZero(
-        api_key="api_key",
-    ),
-)
-
+client.emails.provider.create(...)
 ```
 </dd>
 </dl>
@@ -25740,14 +23583,6 @@ client.emails.provider.create(
 <dl>
 <dd>
 
-**credentials:** `EmailProviderCredentialsSchema` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
 **enabled:** `typing.Optional[bool]` — Whether the provider is enabled (true) or disabled (false).
     
 </dd>
@@ -25757,6 +23592,14 @@ client.emails.provider.create(
 <dd>
 
 **default_from_address:** `typing.Optional[str]` — Email address to use as "from" when no other address specified.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credentials:** `typing.Optional[EmailProviderCredentialsSchema]` 
     
 </dd>
 </dl>
@@ -25784,7 +23627,7 @@ client.emails.provider.create(
 </dl>
 </details>
 
-<details><summary><code>client.emails.provider.<a href="src/auth0.management/emails/provider/client.py">delete</a>()</code></summary>
+<details><summary><code>client.emails.provider.<a href="src/auth0/management/emails/provider/client.py#L157-L180">delete</a>()</code></summary>
 <dl>
 <dd>
 
@@ -25811,16 +23654,7 @@ Delete the email provider.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.emails.provider.delete()
-
 ```
 </dd>
 </dl>
@@ -25847,7 +23681,7 @@ client.emails.provider.delete()
 </dl>
 </details>
 
-<details><summary><code>client.emails.provider.<a href="src/auth0.management/emails/provider/client.py">update</a>(...) -> UpdateEmailProviderResponseContent</code></summary>
+<details><summary><code>client.emails.provider.<a href="src/auth0/management/emails/provider/client.py#L182-L259">update</a>(...) -> UpdateEmailProviderResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -25899,16 +23733,7 @@ options, which will be used when sending an email:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.emails.provider.update()
-
+client.emails.provider.update(...)
 ```
 </dd>
 </dl>
@@ -25976,7 +23801,7 @@ client.emails.provider.update()
 </details>
 
 ## EventStreams Deliveries
-<details><summary><code>client.event_streams.deliveries.<a href="src/auth0.management/event_streams/deliveries/client.py">list</a>(...) -> ListEventStreamDeliveriesResponseContent</code></summary>
+<details><summary><code>client.event_streams.deliveries.<a href="src/auth0/management/event_streams/deliveries/client.py#L29-L104">list</a>(...) -> ListEventStreamDeliveriesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -25989,24 +23814,7 @@ client.emails.provider.update()
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.event_streams.deliveries.list(
-    id="id",
-    statuses="statuses",
-    event_types="event_types",
-    date_from="date_from",
-    date_to="date_to",
-    from_="from",
-    take=1,
-)
-
+client.event_streams.deliveries.list(...)
 ```
 </dd>
 </dl>
@@ -26089,7 +23897,7 @@ client.event_streams.deliveries.list(
 </dl>
 </details>
 
-<details><summary><code>client.event_streams.deliveries.<a href="src/auth0.management/event_streams/deliveries/client.py">get_history</a>(...) -> GetEventStreamDeliveryHistoryResponseContent</code></summary>
+<details><summary><code>client.event_streams.deliveries.<a href="src/auth0/management/event_streams/deliveries/client.py#L106-L139">get_history</a>(...) -> GetEventStreamDeliveryHistoryResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -26102,19 +23910,7 @@ client.event_streams.deliveries.list(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.event_streams.deliveries.get_history(
-    id="id",
-    event_id="event_id",
-)
-
+client.event_streams.deliveries.get_history(...)
 ```
 </dd>
 </dl>
@@ -26158,7 +23954,7 @@ client.event_streams.deliveries.get_history(
 </details>
 
 ## EventStreams Redeliveries
-<details><summary><code>client.event_streams.redeliveries.<a href="src/auth0.management/event_streams/redeliveries/client.py">create</a>(...) -> CreateEventStreamRedeliveryResponseContent</code></summary>
+<details><summary><code>client.event_streams.redeliveries.<a href="src/auth0/management/event_streams/redeliveries/client.py#L32-L87">create</a>(...) -> CreateEventStreamRedeliveryResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -26171,18 +23967,7 @@ client.event_streams.deliveries.get_history(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.event_streams.redeliveries.create(
-    id="id",
-)
-
+client.event_streams.redeliveries.create(...)
 ```
 </dd>
 </dl>
@@ -26249,7 +24034,7 @@ client.event_streams.redeliveries.create(
 </dl>
 </details>
 
-<details><summary><code>client.event_streams.redeliveries.<a href="src/auth0.management/event_streams/redeliveries/client.py">create_by_id</a>(...)</code></summary>
+<details><summary><code>client.event_streams.redeliveries.<a href="src/auth0/management/event_streams/redeliveries/client.py#L89-L119">create_by_id</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -26262,19 +24047,7 @@ client.event_streams.redeliveries.create(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.event_streams.redeliveries.create_by_id(
-    id="id",
-    event_id="event_id",
-)
-
+client.event_streams.redeliveries.create_by_id(...)
 ```
 </dd>
 </dl>
@@ -26317,8 +24090,1744 @@ client.event_streams.redeliveries.create_by_id(
 </dl>
 </details>
 
+## Experimentation Experiments
+<details><summary><code>client.experimentation.experiments.<a href="src/auth0/management/experimentation/experiments/client.py#L42-L107">list</a>(...) -> ListExperimentsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a paginated list of experiments for the tenant, with optional filters.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.experiments.list(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**from:** `typing.Optional[str]` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `typing.Optional[int]` — Number of experiments to return per page. Defaults to 25, maximum 50.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[ExperimentStatusEnum]` — Filter by status. Exact match.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**authentication_flow:** `typing.Optional[str]` — Filter by authentication flow. Exact match.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**feature_flag_id:** `typing.Optional[str]` — Filter by feature flag ID. Exact match.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.experiments.<a href="src/auth0/management/experimentation/experiments/client.py#L109-L183">create</a>(...) -> CreateExperimentResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new experiment for A/B testing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.experiments.create(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` — A human-readable name for the experiment
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**feature_flag_id:** `str` — The ID of the feature flag this experiment is based on
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**authentication_flow:** `AuthenticationFlowEnum` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allocation_strategy:** `AllocationStrategyEnum` — The traffic allocation strategy for this experiment
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — A description of the experiment
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**default_config:** `typing.Optional[DefaultConfigEnum]` — Applies only to Auth0-managed flags. Controls where non-overridden config keys resolve from: 'tenant' inherits the tenant's live config so the experiment overlays only its changes, 'flag' uses the flag's frozen defaults for a complete config. Optional; defaults to 'tenant' when omitted. Rejected for customer-defined flags.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allocations:** `typing.Optional[typing.List[AllocationRequestItem]]` — Traffic allocations mapping variations to weights or segments
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**levels:** `typing.Optional[typing.List[int]]` — Ramp experiment levels configuration. A strictly-increasing sequence of exposure percentages, each an integer in [0, 100].
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.experiments.<a href="src/auth0/management/experimentation/experiments/client.py#L185-L214">get</a>(...) -> GetExperimentResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a single experiment with its allocations by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.experiments.get(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the experiment to retrieve.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.experiments.<a href="src/auth0/management/experimentation/experiments/client.py#L216-L244">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Permanently delete an experiment and its allocations by ID. Active experiments cannot be deleted; pause or complete first. Idempotent: returns 204 even if the experiment does not exist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.experiments.delete(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the experiment to delete.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.experiments.<a href="src/auth0/management/experimentation/experiments/client.py#L246-L317">update</a>(...) -> UpdateExperimentResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Partially update an experiment by ID. Only provided fields are updated. Providing allocations replaces the entire allocations set.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.experiments.update(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the experiment to update.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — A human-readable name for the experiment
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — A description of the experiment
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**authentication_flow:** `typing.Optional[AuthenticationFlowEnum]` — Specifies the target authentication flow for this experiment. This field can only be modified on draft experiments. Must be one of: authentication, mfa_enrollment, mfa_challenge, password_reset, passkey_enrollment, or all. Note that the all value targets every flow at once, but requires that this is the only active experiment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**allocations:** `typing.Optional[typing.List[AllocationRequestItem]]` — Replaces all traffic allocations. Cannot be modified while the experiment is active.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**default_config:** `typing.Optional[DefaultConfigEnum]` — Applies only to Auth0-managed flags. Controls where non-overridden config keys resolve from: 'tenant' inherits the tenant's live config, 'flag' uses the flag's frozen defaults. Can only be modified on draft experiments. Rejected for customer-defined flags.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**levels:** `typing.Optional[typing.List[int]]` — Ramp experiment levels configuration. A strictly-increasing sequence of exposure percentages, each an integer in [0, 100]. Can only be modified on draft experiments.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[ExperimentTransitionStatusEnum]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.experiments.<a href="src/auth0/management/experimentation/experiments/client.py#L319-L354">advance_ramp</a>(...) -> AdvanceRampResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Increments the current ramp index to the requested target level. Up-only: the target must be the immediate next level in the schedule. Idempotent: calling with the current level returns success without writing anything.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.experiments.advance_ramp(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the experiment to advance.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**target_level:** `int` — The target percentage level from the experiment schedule. Must be the immediate next level.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.experiments.<a href="src/auth0/management/experimentation/experiments/client.py#L356-L387">validate</a>(...) -> ValidateExperimentResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Checks whether an experiment is ready to be activated. Returns is_valid boolean and an errors array describing any blockers. Read-only; no state is modified.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.experiments.validate(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the experiment to validate.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Experimentation FeatureFlags
+<details><summary><code>client.experimentation.feature_flags.<a href="src/auth0/management/experimentation/feature_flags/client.py#L44-L97">list</a>(...) -> ListFeatureFlagsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a paginated list of feature flags for the tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.feature_flags.list(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**from:** `typing.Optional[str]` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `typing.Optional[int]` — Number of feature flags to return per page. Defaults to 25, maximum 50.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**type:** `typing.Optional[FeatureFlagTypeEnum]` — Filter by type. Exact match.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[FeatureFlagStatusEnum]` — Filter by status. Exact match.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.feature_flags.<a href="src/auth0/management/experimentation/feature_flags/client.py#L99-L143">create</a>(...) -> CreateFeatureFlagResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new feature flag with parameters for use in experiments.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.feature_flags.create(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` — A human-readable name for the feature flag
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parameters:** `CreateFeatureFlagParameters` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — A description of what this feature flag controls
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.feature_flags.<a href="src/auth0/management/experimentation/feature_flags/client.py#L145-L174">get</a>(...) -> GetFeatureFlagResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a single feature flag by its ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.feature_flags.get(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the feature flag to retrieve.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.feature_flags.<a href="src/auth0/management/experimentation/feature_flags/client.py#L176-L204">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a feature flag by ID. Idempotent: returns 204 even if flag does not exist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.feature_flags.delete(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the feature flag to delete.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.feature_flags.<a href="src/auth0/management/experimentation/feature_flags/client.py#L206-L262">update</a>(...) -> UpdateFeatureFlagResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Partially update a feature flag by ID. Only provided fields are updated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.feature_flags.update(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the feature flag to update.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — A human-readable name for the feature flag
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — A description of what this feature flag controls
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parameters:** `typing.Optional[UpdateFeatureFlagParameters]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[FeatureFlagStatusEnum]` — Target lifecycle status (draft → active, draft → archived, active → archived). Activating a flag requires at least 2 variations. When combined with field edits, the edits and the transition are applied together; if the transition is rejected, no edits are applied.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Experimentation Segments
+<details><summary><code>client.experimentation.segments.<a href="src/auth0/management/experimentation/segments/client.py#L37-L90">list</a>(...) -> ListSegmentsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a paginated list of segments for the tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.segments.list(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**from:** `typing.Optional[str]` — Optional Id from which to start selection.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**take:** `typing.Optional[int]` — Number of segments to return per page. Defaults to 25, maximum 50.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**type:** `typing.Optional[SegmentTypeFilterEnum]` — Filter by type. Exact match.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[SegmentStatusEnum]` — Filter by status. Exact match.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.segments.<a href="src/auth0/management/experimentation/segments/client.py#L92-L137">create</a>(...) -> CreateSegmentResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new segment with rule-based membership criteria for use in experiments.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.segments.create(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` — A human-readable name for the segment
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rules:** `typing.List[SegmentRule]` — An ordered list of rules. A segment matches if any rule matches. Each rule is limited to 4KB and the whole segment to 10KB (serialized).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — A description of the segment
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.segments.<a href="src/auth0/management/experimentation/segments/client.py#L139-L168">get</a>(...) -> GetSegmentResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a single segment by its ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.segments.get(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the segment to retrieve.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.segments.<a href="src/auth0/management/experimentation/segments/client.py#L170-L198">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a segment by ID. Idempotent: returns 204 even if segment does not exist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.segments.delete(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the segment to delete.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.segments.<a href="src/auth0/management/experimentation/segments/client.py#L200-L252">update</a>(...) -> UpdateSegmentResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Partially update a segment by ID. Only provided fields are updated. Sending rules replaces the entire rules array.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.segments.update(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the segment to update.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — A human-readable name for the segment
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — A description of the segment
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rules:** `typing.Optional[typing.List[SegmentRule]]` — Replaces the entire rules array. Each rule is limited to 4KB and the whole segment to 10KB (serialized).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[SegmentStatusEnum]` — Target lifecycle status. Archiving removes the segment from the active pool and is terminal (an archived segment cannot return to active). When combined with field edits, the edits apply first and the transition follows.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Experimentation FeatureFlags Variations
+<details><summary><code>client.experimentation.feature_flags.variations.<a href="src/auth0/management/experimentation/feature_flags/variations/client.py#L34-L65">list</a>(...) -> ListVariationsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve all variations defined for a specific feature flag.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.feature_flags.variations.list(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the parent feature flag.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.feature_flags.variations.<a href="src/auth0/management/experimentation/feature_flags/variations/client.py#L67-L117">create</a>(...) -> CreateVariationResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new variation with parameter overrides for a specific feature flag.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.feature_flags.variations.create(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the parent feature flag.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `str` — A human-readable name for the variation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**overrides:** `VariationOverridesMap` — Configuration overrides for this variation; keys must exist in the parent flag parameters. Empty {} is the baseline (control) variation that overrides nothing.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — A description of what this variation controls
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.feature_flags.variations.<a href="src/auth0/management/experimentation/feature_flags/variations/client.py#L119-L154">get</a>(...) -> GetVariationResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a single variation by its ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.feature_flags.variations.get(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the parent feature flag.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**vid:** `str` — The ID of the variation to retrieve.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.feature_flags.variations.<a href="src/auth0/management/experimentation/feature_flags/variations/client.py#L156-L188">delete</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete a variation by ID. Returns 204 if the variation does not exist. Returns 404 if the parent feature flag does not exist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.feature_flags.variations.delete(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the parent feature flag.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**vid:** `str` — The ID of the variation to delete.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.experimentation.feature_flags.variations.<a href="src/auth0/management/experimentation/feature_flags/variations/client.py#L190-L242">update</a>(...) -> UpdateVariationResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Partially update a variation by ID. Only provided fields are updated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.experimentation.feature_flags.variations.update(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the parent feature flag.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**vid:** `str` — The ID of the variation to update.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — A human-readable name for the variation
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `typing.Optional[str]` — A description of what this variation controls
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**overrides:** `typing.Optional[UpdateVariationOverridesMap]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Flows Executions
-<details><summary><code>client.flows.executions.<a href="src/auth0.management/flows/executions/client.py">list</a>(...) -> ListFlowExecutionsPaginatedResponseContent</code></summary>
+<details><summary><code>client.flows.executions.<a href="src/auth0/management/flows/executions/client.py#L30-L83">list</a>(...) -> ListFlowExecutionsPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -26331,21 +25840,7 @@ client.event_streams.redeliveries.create_by_id(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.executions.list(
-    flow_id="flow_id",
-    include_totals=True,
-    from_="from",
-    take=1,
-)
-
+client.flows.executions.list(...)
 ```
 </dd>
 </dl>
@@ -26404,7 +25899,7 @@ client.flows.executions.list(
 </dl>
 </details>
 
-<details><summary><code>client.flows.executions.<a href="src/auth0.management/flows/executions/client.py">get</a>(...) -> GetFlowExecutionResponseContent</code></summary>
+<details><summary><code>client.flows.executions.<a href="src/auth0/management/flows/executions/client.py#L85-L132">get</a>(...) -> GetFlowExecutionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -26417,22 +25912,7 @@ client.flows.executions.list(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.executions.get(
-    flow_id="flow_id",
-    execution_id="execution_id",
-    hydrate=[
-        "debug"
-    ],
-)
-
+client.flows.executions.get(...)
 ```
 </dd>
 </dl>
@@ -26483,7 +25963,7 @@ client.flows.executions.get(
 </dl>
 </details>
 
-<details><summary><code>client.flows.executions.<a href="src/auth0.management/flows/executions/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.flows.executions.<a href="src/auth0/management/flows/executions/client.py#L134-L166">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -26496,19 +25976,7 @@ client.flows.executions.get(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.executions.delete(
-    flow_id="flow_id",
-    execution_id="execution_id",
-)
-
+client.flows.executions.delete(...)
 ```
 </dd>
 </dl>
@@ -26552,7 +26020,7 @@ client.flows.executions.delete(
 </details>
 
 ## Flows Vault Connections
-<details><summary><code>client.flows.vault.connections.<a href="src/auth0.management/flows/vault/connections/client.py">list</a>(...) -> ListFlowsVaultConnectionsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.flows.vault.connections.<a href="src/auth0/management/flows/vault/connections/client.py#L38-L86">list</a>(...) -> ListFlowsVaultConnectionsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -26565,20 +26033,7 @@ client.flows.executions.delete(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.vault.connections.list(
-    page=1,
-    per_page=1,
-    include_totals=True,
-)
-
+client.flows.vault.connections.list(...)
 ```
 </dd>
 </dl>
@@ -26629,7 +26084,7 @@ client.flows.vault.connections.list(
 </dl>
 </details>
 
-<details><summary><code>client.flows.vault.connections.<a href="src/auth0.management/flows/vault/connections/client.py">create</a>(...) -> CreateFlowsVaultConnectionResponseContent</code></summary>
+<details><summary><code>client.flows.vault.connections.<a href="src/auth0/management/flows/vault/connections/client.py#L88-L131">create</a>(...) -> CreateFlowsVaultConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -26642,26 +26097,7 @@ client.flows.vault.connections.list(
 <dd>
 
 ```python
-from auth0.management import Auth0, CreateFlowsVaultConnectionActivecampaignApiKey, FlowsVaultConnectioSetupApiKeyWithBaseUrl
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.vault.connections.create(
-    request=CreateFlowsVaultConnectionActivecampaignApiKey(
-        name="name",
-        app_id="ACTIVECAMPAIGN",
-        setup=FlowsVaultConnectioSetupApiKeyWithBaseUrl(
-            type="API_KEY",
-            api_key="api_key",
-            base_url="base_url",
-        ),
-    ),
-)
-
+client.flows.vault.connections.create(...)
 ```
 </dd>
 </dl>
@@ -26696,7 +26132,7 @@ client.flows.vault.connections.create(
 </dl>
 </details>
 
-<details><summary><code>client.flows.vault.connections.<a href="src/auth0.management/flows/vault/connections/client.py">get</a>(...) -> GetFlowsVaultConnectionResponseContent</code></summary>
+<details><summary><code>client.flows.vault.connections.<a href="src/auth0/management/flows/vault/connections/client.py#L133-L162">get</a>(...) -> GetFlowsVaultConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -26709,18 +26145,7 @@ client.flows.vault.connections.create(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.vault.connections.get(
-    id="id",
-)
-
+client.flows.vault.connections.get(...)
 ```
 </dd>
 </dl>
@@ -26755,7 +26180,7 @@ client.flows.vault.connections.get(
 </dl>
 </details>
 
-<details><summary><code>client.flows.vault.connections.<a href="src/auth0.management/flows/vault/connections/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.flows.vault.connections.<a href="src/auth0/management/flows/vault/connections/client.py#L164-L190">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -26768,18 +26193,7 @@ client.flows.vault.connections.get(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.vault.connections.delete(
-    id="id",
-)
-
+client.flows.vault.connections.delete(...)
 ```
 </dd>
 </dl>
@@ -26814,7 +26228,7 @@ client.flows.vault.connections.delete(
 </dl>
 </details>
 
-<details><summary><code>client.flows.vault.connections.<a href="src/auth0.management/flows/vault/connections/client.py">update</a>(...) -> UpdateFlowsVaultConnectionResponseContent</code></summary>
+<details><summary><code>client.flows.vault.connections.<a href="src/auth0/management/flows/vault/connections/client.py#L192-L231">update</a>(...) -> UpdateFlowsVaultConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -26827,18 +26241,7 @@ client.flows.vault.connections.delete(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.flows.vault.connections.update(
-    id="id",
-)
-
+client.flows.vault.connections.update(...)
 ```
 </dd>
 </dl>
@@ -26890,7 +26293,7 @@ client.flows.vault.connections.update(
 </details>
 
 ## Groups Members
-<details><summary><code>client.groups.members.<a href="src/auth0.management/groups/members/client.py">get</a>(...) -> GetGroupMembersResponseContent</code></summary>
+<details><summary><code>client.groups.members.<a href="src/auth0/management/groups/members/client.py#L28-L88">get</a>(...) -> GetGroupMembersResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -26917,22 +26320,7 @@ List all users that are a member of this group.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.groups.members.get(
-    id="id",
-    fields="fields",
-    include_fields=True,
-    from_="from",
-    take=1,
-)
-
+client.groups.members.get(...)
 ```
 </dd>
 </dl>
@@ -27000,7 +26388,7 @@ client.groups.members.get(
 </details>
 
 ## Groups Roles
-<details><summary><code>client.groups.roles.<a href="src/auth0.management/groups/roles/client.py">list</a>(...) -> ListGroupRolesResponseContent</code></summary>
+<details><summary><code>client.groups.roles.<a href="src/auth0/management/groups/roles/client.py#L31-L79">list</a>(...) -> ListGroupRolesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -27027,20 +26415,7 @@ Lists the [roles](https://auth0.com/docs/manage-users/access-control/rbac) assig
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.groups.roles.list(
-    id="id",
-    from_="from",
-    take=1,
-)
-
+client.groups.roles.list(...)
 ```
 </dd>
 </dl>
@@ -27091,7 +26466,7 @@ client.groups.roles.list(
 </dl>
 </details>
 
-<details><summary><code>client.groups.roles.<a href="src/auth0.management/groups/roles/client.py">create</a>(...)</code></summary>
+<details><summary><code>client.groups.roles.<a href="src/auth0/management/groups/roles/client.py#L81-L115">create</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -27118,21 +26493,7 @@ Assign one or more [roles](https://auth0.com/docs/manage-users/access-control/rb
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.groups.roles.create(
-    id="id",
-    roles=[
-        "roles"
-    ],
-)
-
+client.groups.roles.create(...)
 ```
 </dd>
 </dl>
@@ -27175,7 +26536,7 @@ client.groups.roles.create(
 </dl>
 </details>
 
-<details><summary><code>client.groups.roles.<a href="src/auth0.management/groups/roles/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.groups.roles.<a href="src/auth0/management/groups/roles/client.py#L117-L151">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -27202,21 +26563,7 @@ Unassign one or more [roles](https://auth0.com/docs/manage-users/access-control/
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.groups.roles.delete(
-    id="id",
-    roles=[
-        "roles"
-    ],
-)
-
+client.groups.roles.delete(...)
 ```
 </dd>
 </dl>
@@ -27260,7 +26607,7 @@ client.groups.roles.delete(
 </details>
 
 ## Guardian Enrollments
-<details><summary><code>client.guardian.enrollments.<a href="src/auth0.management/guardian/enrollments/client.py">create_ticket</a>(...) -> CreateGuardianEnrollmentTicketResponseContent</code></summary>
+<details><summary><code>client.guardian.enrollments.<a href="src/auth0/management/guardian/enrollments/client.py#L31-L92">create_ticket</a>(...) -> CreateGuardianEnrollmentTicketResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -27287,18 +26634,7 @@ Create a [multi-factor authentication (MFA) enrollment ticket](https://auth0.com
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.enrollments.create_ticket(
-    user_id="user_id",
-)
-
+client.guardian.enrollments.create_ticket(...)
 ```
 </dd>
 </dl>
@@ -27373,7 +26709,7 @@ client.guardian.enrollments.create_ticket(
 </dl>
 </details>
 
-<details><summary><code>client.guardian.enrollments.<a href="src/auth0.management/guardian/enrollments/client.py">get</a>(...) -> GetGuardianEnrollmentResponseContent</code></summary>
+<details><summary><code>client.guardian.enrollments.<a href="src/auth0/management/guardian/enrollments/client.py#L94-L125">get</a>(...) -> GetGuardianEnrollmentResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -27400,18 +26736,7 @@ Retrieve details, such as status and type, for a specific multi-factor authentic
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.enrollments.get(
-    id="id",
-)
-
+client.guardian.enrollments.get(...)
 ```
 </dd>
 </dl>
@@ -27446,7 +26771,7 @@ client.guardian.enrollments.get(
 </dl>
 </details>
 
-<details><summary><code>client.guardian.enrollments.<a href="src/auth0.management/guardian/enrollments/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.guardian.enrollments.<a href="src/auth0/management/guardian/enrollments/client.py#L127-L155">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -27473,18 +26798,7 @@ Remove a specific multi-factor authentication (MFA) enrollment from a user's acc
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.enrollments.delete(
-    id="id",
-)
-
+client.guardian.enrollments.delete(...)
 ```
 </dd>
 </dl>
@@ -27520,7 +26834,7 @@ client.guardian.enrollments.delete(
 </details>
 
 ## Guardian Factors
-<details><summary><code>client.guardian.factors.<a href="src/auth0.management/guardian/factors/client.py">list</a>() -> typing.List[GuardianFactor]</code></summary>
+<details><summary><code>client.guardian.factors.<a href="src/auth0/management/guardian/factors/client.py#L45-L69">list</a>() -> typing.List[GuardianFactor]</code></summary>
 <dl>
 <dd>
 
@@ -27547,16 +26861,7 @@ Retrieve details of all <a href="https://auth0.com/docs/secure/multi-factor-auth
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.guardian.factors.list()
-
 ```
 </dd>
 </dl>
@@ -27583,7 +26888,7 @@ client.guardian.factors.list()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.<a href="src/auth0.management/guardian/factors/client.py">set</a>(...) -> SetGuardianFactorResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.<a href="src/auth0/management/guardian/factors/client.py#L71-L106">set</a>(...) -> SetGuardianFactorResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -27610,19 +26915,7 @@ Update the status (i.e., enabled or disabled) of a specific multi-factor authent
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.set(
-    name="push-notification",
-    enabled=True,
-)
-
+client.guardian.factors.set(...)
 ```
 </dd>
 </dl>
@@ -27637,7 +26930,7 @@ client.guardian.factors.set(
 <dl>
 <dd>
 
-**name:** `GuardianFactorNameEnum` — Factor name. Can be `sms`, `push-notification`, `email`, `duo` `otp` `webauthn-roaming`, `webauthn-platform`, or `recovery-code`.
+**name:** `GuardianFactorNameEnum` — Factor name. Can be `sms`, `push-notification`, `email`, `duo`, `otp`, `webauthn-roaming`, `webauthn-platform`, `recovery-code`, or `passkey`.
     
 </dd>
 </dl>
@@ -27666,7 +26959,7 @@ client.guardian.factors.set(
 </details>
 
 ## Guardian Policies
-<details><summary><code>client.guardian.policies.<a href="src/auth0.management/guardian/policies/client.py">list</a>() -> ListGuardianPoliciesResponseContent</code></summary>
+<details><summary><code>client.guardian.policies.<a href="src/auth0/management/guardian/policies/client.py#L31-L62">list</a>() -> ListGuardianPoliciesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -27700,16 +26993,7 @@ The following policies are supported:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.guardian.policies.list()
-
 ```
 </dd>
 </dl>
@@ -27736,7 +27020,7 @@ client.guardian.policies.list()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.policies.<a href="src/auth0.management/guardian/policies/client.py">set</a>(...) -> SetGuardianPoliciesResponseContent</code></summary>
+<details><summary><code>client.guardian.policies.<a href="src/auth0/management/guardian/policies/client.py#L64-L101">set</a>(...) -> SetGuardianPoliciesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -27770,20 +27054,7 @@ The following policies are supported:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.policies.set(
-    request=[
-        "all-applications"
-    ],
-)
-
+client.guardian.policies.set(...)
 ```
 </dd>
 </dl>
@@ -27818,8 +27089,8 @@ client.guardian.policies.set(
 </dl>
 </details>
 
-## Guardian Factors Phone
-<details><summary><code>client.guardian.factors.phone.<a href="src/auth0.management/guardian/factors/phone/client.py">get_message_types</a>() -> GetGuardianFactorPhoneMessageTypesResponseContent</code></summary>
+## Guardian Factors Email
+<details><summary><code>client.guardian.factors.email.<a href="src/auth0/management/guardian/factors/email/client.py#L30-L54">get</a>() -> GetEmailFactorSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -27831,7 +27102,7 @@ client.guardian.policies.set(
 <dl>
 <dd>
 
-Retrieve list of <a href="https://auth0.com/docs/secure/multi-factor-authentication/multi-factor-authentication-factors/configure-sms-voice-notifications-mfa">phone-type MFA factors</a> (i.e., sms and voice) that are enabled for your tenant.
+TODO: Link this endpoint to relevant documentation when available.
 </dd>
 </dl>
 </dd>
@@ -27846,16 +27117,7 @@ Retrieve list of <a href="https://auth0.com/docs/secure/multi-factor-authenticat
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.phone.get_message_types()
-
+client.guardian.factors.email.get()
 ```
 </dd>
 </dl>
@@ -27882,7 +27144,132 @@ client.guardian.factors.phone.get_message_types()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.phone.<a href="src/auth0.management/guardian/factors/phone/client.py">set_message_types</a>(...) -> SetGuardianFactorPhoneMessageTypesResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.email.<a href="src/auth0/management/guardian/factors/email/client.py#L56-L93">set</a>(...) -> SetEmailFactorSettingsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+TODO: Link this endpoint to relevant documentation when available.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.guardian.factors.email.set(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**otp_length:** `int` — The length of the OTP code.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**otp_expiration_time:** `int` — The OTP expiration time in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Guardian Factors Phone
+<details><summary><code>client.guardian.factors.phone.<a href="src/auth0/management/guardian/factors/phone/client.py#L56-L82">get_message_types</a>() -> GetGuardianFactorPhoneMessageTypesResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve list of <a href="https://auth0.com/docs/secure/multi-factor-authentication/multi-factor-authentication-factors/configure-sms-voice-notifications-mfa">phone-type MFA factors</a> (i.e., sms and voice) that are enabled for your tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.guardian.factors.phone.get_message_types()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardian.factors.phone.<a href="src/auth0/management/guardian/factors/phone/client.py#L84-L118">set_message_types</a>(...) -> SetGuardianFactorPhoneMessageTypesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -27909,20 +27296,7 @@ Replace the list of <a href="https://auth0.com/docs/secure/multi-factor-authenti
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.phone.set_message_types(
-    message_types=[
-        "sms"
-    ],
-)
-
+client.guardian.factors.phone.set_message_types(...)
 ```
 </dd>
 </dl>
@@ -27957,7 +27331,7 @@ client.guardian.factors.phone.set_message_types(
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.phone.<a href="src/auth0.management/guardian/factors/phone/client.py">get_twilio_provider</a>() -> GetGuardianFactorsProviderPhoneTwilioResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.phone.<a href="src/auth0/management/guardian/factors/phone/client.py#L120-L146">get_twilio_provider</a>() -> GetGuardianFactorsProviderPhoneTwilioResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -27984,16 +27358,7 @@ Retrieve configuration details for a Twilio phone provider that has been set up 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.guardian.factors.phone.get_twilio_provider()
-
 ```
 </dd>
 </dl>
@@ -28020,7 +27385,7 @@ client.guardian.factors.phone.get_twilio_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.phone.<a href="src/auth0.management/guardian/factors/phone/client.py">set_twilio_provider</a>(...) -> SetGuardianFactorsProviderPhoneTwilioResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.phone.<a href="src/auth0/management/guardian/factors/phone/client.py#L148-L198">set_twilio_provider</a>(...) -> SetGuardianFactorsProviderPhoneTwilioResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28047,16 +27412,7 @@ Update the configuration of a Twilio phone provider that has been set up in your
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.phone.set_twilio_provider()
-
+client.guardian.factors.phone.set_twilio_provider(...)
 ```
 </dd>
 </dl>
@@ -28115,7 +27471,7 @@ client.guardian.factors.phone.set_twilio_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.phone.<a href="src/auth0.management/guardian/factors/phone/client.py">get_selected_provider</a>() -> GetGuardianFactorsProviderPhoneResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.phone.<a href="src/auth0/management/guardian/factors/phone/client.py#L200-L226">get_selected_provider</a>() -> GetGuardianFactorsProviderPhoneResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28142,16 +27498,7 @@ Retrieve details of the multi-factor authentication phone provider configured fo
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.guardian.factors.phone.get_selected_provider()
-
 ```
 </dd>
 </dl>
@@ -28178,7 +27525,7 @@ client.guardian.factors.phone.get_selected_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.phone.<a href="src/auth0.management/guardian/factors/phone/client.py">set_provider</a>(...) -> SetGuardianFactorsProviderPhoneResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.phone.<a href="src/auth0/management/guardian/factors/phone/client.py#L228-L259">set_provider</a>(...) -> SetGuardianFactorsProviderPhoneResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28191,18 +27538,7 @@ client.guardian.factors.phone.get_selected_provider()
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.phone.set_provider(
-    provider="auth0",
-)
-
+client.guardian.factors.phone.set_provider(...)
 ```
 </dd>
 </dl>
@@ -28237,7 +27573,7 @@ client.guardian.factors.phone.set_provider(
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.phone.<a href="src/auth0.management/guardian/factors/phone/client.py">get_templates</a>() -> GetGuardianFactorPhoneTemplatesResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.phone.<a href="src/auth0/management/guardian/factors/phone/client.py#L261-L285">get</a>() -> GetPhoneFactorSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28249,7 +27585,7 @@ client.guardian.factors.phone.set_provider(
 <dl>
 <dd>
 
-Retrieve details of the multi-factor authentication enrollment and verification templates for phone-type factors available in your tenant.
+TODO: Link this endpoint to relevant documentation when available.
 </dd>
 </dl>
 </dd>
@@ -28264,16 +27600,7 @@ Retrieve details of the multi-factor authentication enrollment and verification 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.phone.get_templates()
-
+client.guardian.factors.phone.get()
 ```
 </dd>
 </dl>
@@ -28300,7 +27627,131 @@ client.guardian.factors.phone.get_templates()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.phone.<a href="src/auth0.management/guardian/factors/phone/client.py">set_templates</a>(...) -> SetGuardianFactorPhoneTemplatesResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.phone.<a href="src/auth0/management/guardian/factors/phone/client.py#L287-L324">set</a>(...) -> SetPhoneFactorSettingsResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+TODO: Link this endpoint to relevant documentation when available.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.guardian.factors.phone.set(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**otp_length:** `int` — The length of the OTP code.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**otp_expiration_time:** `int` — The OTP expiration time in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardian.factors.phone.<a href="src/auth0/management/guardian/factors/phone/client.py#L326-L352">get_templates</a>() -> GetGuardianFactorPhoneTemplatesResponseContent</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve details of the multi-factor authentication enrollment and verification templates for phone-type factors available in your tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.guardian.factors.phone.get_templates()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardian.factors.phone.<a href="src/auth0/management/guardian/factors/phone/client.py#L354-L397">set_templates</a>(...) -> SetGuardianFactorPhoneTemplatesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28327,19 +27778,7 @@ Customize the messages sent to complete phone enrollment and verification (subsc
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.phone.set_templates(
-    enrollment_message="enrollment_message",
-    verification_message="verification_message",
-)
-
+client.guardian.factors.phone.set_templates(...)
 ```
 </dd>
 </dl>
@@ -28383,7 +27822,7 @@ client.guardian.factors.phone.set_templates(
 </details>
 
 ## Guardian Factors PushNotification
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">get_apns_provider</a>() -> GetGuardianFactorsProviderApnsResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L63-L89">get_apns_provider</a>() -> GetGuardianFactorsProviderApnsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28410,16 +27849,7 @@ Retrieve configuration details for the multi-factor authentication APNS provider
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.guardian.factors.push_notification.get_apns_provider()
-
 ```
 </dd>
 </dl>
@@ -28446,7 +27876,7 @@ client.guardian.factors.push_notification.get_apns_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">set_apns_provider</a>(...) -> SetGuardianFactorsProviderPushNotificationApnsResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L91-L130">set_apns_provider</a>(...) -> SetGuardianFactorsProviderPushNotificationApnsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28473,16 +27903,7 @@ Overwrite all configuration details of the multi-factor authentication APNS prov
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.push_notification.set_apns_provider()
-
+client.guardian.factors.push_notification.set_apns_provider(...)
 ```
 </dd>
 </dl>
@@ -28533,7 +27954,7 @@ client.guardian.factors.push_notification.set_apns_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">update_apns_provider</a>(...) -> UpdateGuardianFactorsProviderPushNotificationApnsResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L132-L171">update_apns_provider</a>(...) -> UpdateGuardianFactorsProviderPushNotificationApnsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28560,16 +27981,7 @@ Modify configuration details of the multi-factor authentication APNS provider as
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.push_notification.update_apns_provider()
-
+client.guardian.factors.push_notification.update_apns_provider(...)
 ```
 </dd>
 </dl>
@@ -28620,7 +28032,7 @@ client.guardian.factors.push_notification.update_apns_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">set_fcm_provider</a>(...) -> SetGuardianFactorsProviderPushNotificationFcmResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L173-L201">set_fcm_provider</a>(...) -> SetGuardianFactorsProviderPushNotificationFcmResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28647,16 +28059,7 @@ Overwrite all configuration details of the multi-factor authentication FCM provi
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.push_notification.set_fcm_provider()
-
+client.guardian.factors.push_notification.set_fcm_provider(...)
 ```
 </dd>
 </dl>
@@ -28691,7 +28094,7 @@ client.guardian.factors.push_notification.set_fcm_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">update_fcm_provider</a>(...) -> UpdateGuardianFactorsProviderPushNotificationFcmResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L203-L231">update_fcm_provider</a>(...) -> UpdateGuardianFactorsProviderPushNotificationFcmResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28718,16 +28121,7 @@ Modify configuration details of the multi-factor authentication FCM provider ass
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.push_notification.update_fcm_provider()
-
+client.guardian.factors.push_notification.update_fcm_provider(...)
 ```
 </dd>
 </dl>
@@ -28762,7 +28156,7 @@ client.guardian.factors.push_notification.update_fcm_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">set_fcmv_1_provider</a>(...) -> SetGuardianFactorsProviderPushNotificationFcmv1ResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L233-L266">set_fcmv_1_provider</a>(...) -> SetGuardianFactorsProviderPushNotificationFcmv1ResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28789,16 +28183,7 @@ Overwrite all configuration details of the multi-factor authentication FCMV1 pro
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.push_notification.set_fcmv_1_provider()
-
+client.guardian.factors.push_notification.set_fcmv_1_provider(...)
 ```
 </dd>
 </dl>
@@ -28833,7 +28218,7 @@ client.guardian.factors.push_notification.set_fcmv_1_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">update_fcmv_1_provider</a>(...) -> UpdateGuardianFactorsProviderPushNotificationFcmv1ResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L268-L301">update_fcmv_1_provider</a>(...) -> UpdateGuardianFactorsProviderPushNotificationFcmv1ResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28860,16 +28245,7 @@ Modify configuration details of the multi-factor authentication FCMV1 provider a
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.push_notification.update_fcmv_1_provider()
-
+client.guardian.factors.push_notification.update_fcmv_1_provider(...)
 ```
 </dd>
 </dl>
@@ -28904,7 +28280,7 @@ client.guardian.factors.push_notification.update_fcmv_1_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">get_sns_provider</a>() -> GetGuardianFactorsProviderSnsResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L303-L329">get_sns_provider</a>() -> GetGuardianFactorsProviderSnsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28931,16 +28307,7 @@ Retrieve configuration details for an AWS SNS push notification provider that ha
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.guardian.factors.push_notification.get_sns_provider()
-
 ```
 </dd>
 </dl>
@@ -28967,7 +28334,7 @@ client.guardian.factors.push_notification.get_sns_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">set_sns_provider</a>(...) -> SetGuardianFactorsProviderPushNotificationSnsResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L331-L381">set_sns_provider</a>(...) -> SetGuardianFactorsProviderPushNotificationSnsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -28994,16 +28361,7 @@ Configure the [AWS SNS push notification provider configuration](https://auth0.c
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.push_notification.set_sns_provider()
-
+client.guardian.factors.push_notification.set_sns_provider(...)
 ```
 </dd>
 </dl>
@@ -29070,7 +28428,7 @@ client.guardian.factors.push_notification.set_sns_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">update_sns_provider</a>(...) -> UpdateGuardianFactorsProviderPushNotificationSnsResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L383-L433">update_sns_provider</a>(...) -> UpdateGuardianFactorsProviderPushNotificationSnsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -29097,16 +28455,7 @@ Configure the [AWS SNS push notification provider configuration](https://auth0.c
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.push_notification.update_sns_provider()
-
+client.guardian.factors.push_notification.update_sns_provider(...)
 ```
 </dd>
 </dl>
@@ -29173,7 +28522,7 @@ client.guardian.factors.push_notification.update_sns_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">get_selected_provider</a>() -> GetGuardianFactorsProviderPushNotificationResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L435-L461">get_selected_provider</a>() -> GetGuardianFactorsProviderPushNotificationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -29200,16 +28549,7 @@ Modify the push notification provider configured for your tenant. For more infor
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.guardian.factors.push_notification.get_selected_provider()
-
 ```
 </dd>
 </dl>
@@ -29236,7 +28576,7 @@ client.guardian.factors.push_notification.get_selected_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0.management/guardian/factors/push_notification/client.py">set_provider</a>(...) -> SetGuardianFactorsProviderPushNotificationResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.push_notification.<a href="src/auth0/management/guardian/factors/push_notification/client.py#L463-L496">set_provider</a>(...) -> SetGuardianFactorsProviderPushNotificationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -29263,18 +28603,7 @@ Modify the push notification provider configured for your tenant. For more infor
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.push_notification.set_provider(
-    provider="guardian",
-)
-
+client.guardian.factors.push_notification.set_provider(...)
 ```
 </dd>
 </dl>
@@ -29310,7 +28639,7 @@ client.guardian.factors.push_notification.set_provider(
 </details>
 
 ## Guardian Factors Sms
-<details><summary><code>client.guardian.factors.sms.<a href="src/auth0.management/guardian/factors/sms/client.py">get_twilio_provider</a>() -> GetGuardianFactorsProviderSmsTwilioResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.sms.<a href="src/auth0/management/guardian/factors/sms/client.py#L39-L67">get_twilio_provider</a>() -> GetGuardianFactorsProviderSmsTwilioResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -29339,16 +28668,7 @@ Retrieve the <a href="https://auth0.com/docs/multifactor-authentication/twilio-c
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.guardian.factors.sms.get_twilio_provider()
-
 ```
 </dd>
 </dl>
@@ -29375,7 +28695,7 @@ client.guardian.factors.sms.get_twilio_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.sms.<a href="src/auth0.management/guardian/factors/sms/client.py">set_twilio_provider</a>(...) -> SetGuardianFactorsProviderSmsTwilioResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.sms.<a href="src/auth0/management/guardian/factors/sms/client.py#L69-L121">set_twilio_provider</a>(...) -> SetGuardianFactorsProviderSmsTwilioResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -29404,16 +28724,7 @@ This endpoint has been deprecated. To complete this action, use the <a href="htt
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.sms.set_twilio_provider()
-
+client.guardian.factors.sms.set_twilio_provider(...)
 ```
 </dd>
 </dl>
@@ -29472,7 +28783,7 @@ client.guardian.factors.sms.set_twilio_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.sms.<a href="src/auth0.management/guardian/factors/sms/client.py">get_selected_provider</a>() -> GetGuardianFactorsProviderSmsResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.sms.<a href="src/auth0/management/guardian/factors/sms/client.py#L123-L151">get_selected_provider</a>() -> GetGuardianFactorsProviderSmsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -29501,16 +28812,7 @@ This endpoint has been deprecated. To complete this action, use the <a href="htt
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.guardian.factors.sms.get_selected_provider()
-
 ```
 </dd>
 </dl>
@@ -29537,7 +28839,7 @@ client.guardian.factors.sms.get_selected_provider()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.sms.<a href="src/auth0.management/guardian/factors/sms/client.py">set_provider</a>(...) -> SetGuardianFactorsProviderSmsResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.sms.<a href="src/auth0/management/guardian/factors/sms/client.py#L153-L188">set_provider</a>(...) -> SetGuardianFactorsProviderSmsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -29566,18 +28868,7 @@ This endpoint has been deprecated. To complete this action, use the <a href="htt
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.sms.set_provider(
-    provider="auth0",
-)
-
+client.guardian.factors.sms.set_provider(...)
 ```
 </dd>
 </dl>
@@ -29612,7 +28903,7 @@ client.guardian.factors.sms.set_provider(
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.sms.<a href="src/auth0.management/guardian/factors/sms/client.py">get_templates</a>() -> typing.Optional[GetGuardianFactorSmsTemplatesResponseContent]</code></summary>
+<details><summary><code>client.guardian.factors.sms.<a href="src/auth0/management/guardian/factors/sms/client.py#L190-L218">get_templates</a>() -> typing.Optional[GetGuardianFactorSmsTemplatesResponseContent]</code></summary>
 <dl>
 <dd>
 
@@ -29641,16 +28932,7 @@ This endpoint has been deprecated. To complete this action, use the <a href="htt
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.guardian.factors.sms.get_templates()
-
 ```
 </dd>
 </dl>
@@ -29677,7 +28959,7 @@ client.guardian.factors.sms.get_templates()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.sms.<a href="src/auth0.management/guardian/factors/sms/client.py">set_templates</a>(...) -> SetGuardianFactorSmsTemplatesResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.sms.<a href="src/auth0/management/guardian/factors/sms/client.py#L220-L265">set_templates</a>(...) -> SetGuardianFactorSmsTemplatesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -29706,19 +28988,7 @@ This endpoint has been deprecated. To complete this action, use the <a href="htt
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.sms.set_templates(
-    enrollment_message="enrollment_message",
-    verification_message="verification_message",
-)
-
+client.guardian.factors.sms.set_templates(...)
 ```
 </dd>
 </dl>
@@ -29762,7 +29032,7 @@ client.guardian.factors.sms.set_templates(
 </details>
 
 ## Guardian Factors Duo Settings
-<details><summary><code>client.guardian.factors.duo.settings.<a href="src/auth0.management/guardian/factors/duo/settings/client.py">get</a>() -> GetGuardianFactorDuoSettingsResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.duo.settings.<a href="src/auth0/management/guardian/factors/duo/settings/client.py#L33-L59">get</a>() -> GetGuardianFactorDuoSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -29789,16 +29059,7 @@ Retrieves the DUO account and factor configuration.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.guardian.factors.duo.settings.get()
-
 ```
 </dd>
 </dl>
@@ -29825,7 +29086,7 @@ client.guardian.factors.duo.settings.get()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.duo.settings.<a href="src/auth0.management/guardian/factors/duo/settings/client.py">set</a>(...) -> SetGuardianFactorDuoSettingsResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.duo.settings.<a href="src/auth0/management/guardian/factors/duo/settings/client.py#L61-L98">set</a>(...) -> SetGuardianFactorDuoSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -29852,16 +29113,7 @@ Set the DUO account configuration and other properties specific to this factor.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.duo.settings.set()
-
+client.guardian.factors.duo.settings.set(...)
 ```
 </dd>
 </dl>
@@ -29912,7 +29164,7 @@ client.guardian.factors.duo.settings.set()
 </dl>
 </details>
 
-<details><summary><code>client.guardian.factors.duo.settings.<a href="src/auth0.management/guardian/factors/duo/settings/client.py">update</a>(...) -> UpdateGuardianFactorDuoSettingsResponseContent</code></summary>
+<details><summary><code>client.guardian.factors.duo.settings.<a href="src/auth0/management/guardian/factors/duo/settings/client.py#L100-L135">update</a>(...) -> UpdateGuardianFactorDuoSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -29925,16 +29177,7 @@ client.guardian.factors.duo.settings.set()
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.guardian.factors.duo.settings.update()
-
+client.guardian.factors.duo.settings.update(...)
 ```
 </dd>
 </dl>
@@ -29986,7 +29229,7 @@ client.guardian.factors.duo.settings.update()
 </details>
 
 ## Hooks Secrets
-<details><summary><code>client.hooks.secrets.<a href="src/auth0.management/hooks/secrets/client.py">get</a>(...) -> GetHookSecretResponseContent</code></summary>
+<details><summary><code>client.hooks.secrets.<a href="src/auth0/management/hooks/secrets/client.py#L32-L61">get</a>(...) -> GetHookSecretResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -30013,18 +29256,7 @@ Retrieve a hook's secrets by the ID of the hook.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.hooks.secrets.get(
-    id="id",
-)
-
+client.hooks.secrets.get(...)
 ```
 </dd>
 </dl>
@@ -30059,7 +29291,7 @@ client.hooks.secrets.get(
 </dl>
 </details>
 
-<details><summary><code>client.hooks.secrets.<a href="src/auth0.management/hooks/secrets/client.py">create</a>(...)</code></summary>
+<details><summary><code>client.hooks.secrets.<a href="src/auth0/management/hooks/secrets/client.py#L63-L100">create</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -30086,21 +29318,7 @@ Add one or more secrets to an existing hook. Accepts an object of key-value pair
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.hooks.secrets.create(
-    id="id",
-    request={
-        "key": "value"
-    },
-)
-
+client.hooks.secrets.create(...)
 ```
 </dd>
 </dl>
@@ -30143,7 +29361,7 @@ client.hooks.secrets.create(
 </dl>
 </details>
 
-<details><summary><code>client.hooks.secrets.<a href="src/auth0.management/hooks/secrets/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.hooks.secrets.<a href="src/auth0/management/hooks/secrets/client.py#L102-L139">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -30170,21 +29388,7 @@ Delete one or more existing secrets for a given hook. Accepts an array of secret
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.hooks.secrets.delete(
-    id="id",
-    request=[
-        "string"
-    ],
-)
-
+client.hooks.secrets.delete(...)
 ```
 </dd>
 </dl>
@@ -30227,7 +29431,7 @@ client.hooks.secrets.delete(
 </dl>
 </details>
 
-<details><summary><code>client.hooks.secrets.<a href="src/auth0.management/hooks/secrets/client.py">update</a>(...)</code></summary>
+<details><summary><code>client.hooks.secrets.<a href="src/auth0/management/hooks/secrets/client.py#L141-L178">update</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -30254,21 +29458,7 @@ Update one or more existing secrets for an existing hook. Accepts an object of k
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.hooks.secrets.update(
-    id="id",
-    request={
-        "key": "value"
-    },
-)
-
+client.hooks.secrets.update(...)
 ```
 </dd>
 </dl>
@@ -30312,7 +29502,7 @@ client.hooks.secrets.update(
 </details>
 
 ## Jobs UsersExports
-<details><summary><code>client.jobs.users_exports.<a href="src/auth0.management/jobs/users_exports/client.py">create</a>(...) -> CreateExportUsersResponseContent</code></summary>
+<details><summary><code>client.jobs.users_exports.<a href="src/auth0/management/jobs/users_exports/client.py#L31-L76">create</a>(...) -> CreateExportUsersResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -30339,16 +29529,7 @@ Export all users to a file via a long-running job.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.jobs.users_exports.create()
-
+client.jobs.users_exports.create(...)
 ```
 </dd>
 </dl>
@@ -30408,7 +29589,7 @@ client.jobs.users_exports.create()
 </details>
 
 ## Jobs UsersImports
-<details><summary><code>client.jobs.users_imports.<a href="src/auth0.management/jobs/users_imports/client.py">create</a>(...) -> CreateImportUsersResponseContent</code></summary>
+<details><summary><code>client.jobs.users_imports.<a href="src/auth0/management/jobs/users_imports/client.py#L30-L87">create</a>(...) -> CreateImportUsersResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -30435,19 +29616,7 @@ Import users from a <a href="https://auth0.com/docs/users/references/bulk-import
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.jobs.users_imports.create(
-    users="example_users",
-    connection_id="connection_id",
-)
-
+client.jobs.users_imports.create(...)
 ```
 </dd>
 </dl>
@@ -30515,7 +29684,7 @@ client.jobs.users_imports.create(
 </details>
 
 ## Jobs VerificationEmail
-<details><summary><code>client.jobs.verification_email.<a href="src/auth0.management/jobs/verification_email/client.py">create</a>(...) -> CreateVerificationEmailResponseContent</code></summary>
+<details><summary><code>client.jobs.verification_email.<a href="src/auth0/management/jobs/verification_email/client.py#L30-L83">create</a>(...) -> CreateVerificationEmailResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -30544,18 +29713,7 @@ Note: You must have the `Status` toggle enabled for the verification email templ
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.jobs.verification_email.create(
-    user_id="user_id",
-)
-
+client.jobs.verification_email.create(...)
 ```
 </dd>
 </dl>
@@ -30615,7 +29773,7 @@ client.jobs.verification_email.create(
 </details>
 
 ## Jobs Errors
-<details><summary><code>client.jobs.errors.<a href="src/auth0.management/jobs/errors/client.py">get</a>(...) -> typing.Optional[ErrorsGetResponse]</code></summary>
+<details><summary><code>client.jobs.errors.<a href="src/auth0/management/jobs/errors/client.py#L26-L57">get</a>(...) -> typing.Optional[ErrorsGetResponse]</code></summary>
 <dl>
 <dd>
 
@@ -30642,18 +29800,7 @@ Retrieve error details of a failed job.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.jobs.errors.get(
-    id="id",
-)
-
+client.jobs.errors.get(...)
 ```
 </dd>
 </dl>
@@ -30689,7 +29836,7 @@ client.jobs.errors.get(
 </details>
 
 ## Keys CustomSigning
-<details><summary><code>client.keys.custom_signing.<a href="src/auth0.management/keys/custom_signing/client.py">get</a>() -> GetCustomSigningKeysResponseContent</code></summary>
+<details><summary><code>client.keys.custom_signing.<a href="src/auth0/management/keys/custom_signing/client.py#L31-L55">get</a>() -> GetCustomSigningKeysResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -30716,16 +29863,7 @@ Get entire jwks representation of custom signing keys.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.keys.custom_signing.get()
-
 ```
 </dd>
 </dl>
@@ -30752,7 +29890,7 @@ client.keys.custom_signing.get()
 </dl>
 </details>
 
-<details><summary><code>client.keys.custom_signing.<a href="src/auth0.management/keys/custom_signing/client.py">set</a>(...) -> SetCustomSigningKeysResponseContent</code></summary>
+<details><summary><code>client.keys.custom_signing.<a href="src/auth0/management/keys/custom_signing/client.py#L57-L92">set</a>(...) -> SetCustomSigningKeysResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -30779,22 +29917,7 @@ Create or replace entire jwks representation of custom signing keys.
 <dd>
 
 ```python
-from auth0.management import Auth0, CustomSigningKeyJwk
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.custom_signing.set(
-    keys=[
-        CustomSigningKeyJwk(
-            kty="EC",
-        )
-    ],
-)
-
+client.keys.custom_signing.set(...)
 ```
 </dd>
 </dl>
@@ -30829,7 +29952,7 @@ client.keys.custom_signing.set(
 </dl>
 </details>
 
-<details><summary><code>client.keys.custom_signing.<a href="src/auth0.management/keys/custom_signing/client.py">delete</a>()</code></summary>
+<details><summary><code>client.keys.custom_signing.<a href="src/auth0/management/keys/custom_signing/client.py#L94-L117">delete</a>()</code></summary>
 <dl>
 <dd>
 
@@ -30856,16 +29979,7 @@ Delete entire jwks representation of custom signing keys.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.keys.custom_signing.delete()
-
 ```
 </dd>
 </dl>
@@ -30893,7 +30007,7 @@ client.keys.custom_signing.delete()
 </details>
 
 ## Keys Encryption
-<details><summary><code>client.keys.encryption.<a href="src/auth0.management/keys/encryption/client.py">list</a>(...) -> ListEncryptionKeyOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.keys.encryption.<a href="src/auth0/management/keys/encryption/client.py#L40-L90">list</a>(...) -> ListEncryptionKeyOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -30920,20 +30034,7 @@ Retrieve details of all the encryption keys associated with your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.encryption.list(
-    page=1,
-    per_page=1,
-    include_totals=True,
-)
-
+client.keys.encryption.list(...)
 ```
 </dd>
 </dl>
@@ -30984,7 +30085,7 @@ client.keys.encryption.list(
 </dl>
 </details>
 
-<details><summary><code>client.keys.encryption.<a href="src/auth0.management/keys/encryption/client.py">create</a>(...) -> CreateEncryptionKeyResponseContent</code></summary>
+<details><summary><code>client.keys.encryption.<a href="src/auth0/management/keys/encryption/client.py#L92-L122">create</a>(...) -> CreateEncryptionKeyResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -31011,18 +30112,7 @@ Create the new, pre-activated encryption key, without the key material.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.encryption.create(
-    type="customer-provided-root-key",
-)
-
+client.keys.encryption.create(...)
 ```
 </dd>
 </dl>
@@ -31057,7 +30147,7 @@ client.keys.encryption.create(
 </dl>
 </details>
 
-<details><summary><code>client.keys.encryption.<a href="src/auth0.management/keys/encryption/client.py">rekey</a>()</code></summary>
+<details><summary><code>client.keys.encryption.<a href="src/auth0/management/keys/encryption/client.py#L124-L147">rekey</a>()</code></summary>
 <dl>
 <dd>
 
@@ -31084,16 +30174,7 @@ Perform rekeying operation on the key hierarchy.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.keys.encryption.rekey()
-
 ```
 </dd>
 </dl>
@@ -31120,7 +30201,7 @@ client.keys.encryption.rekey()
 </dl>
 </details>
 
-<details><summary><code>client.keys.encryption.<a href="src/auth0.management/keys/encryption/client.py">get</a>(...) -> GetEncryptionKeyResponseContent</code></summary>
+<details><summary><code>client.keys.encryption.<a href="src/auth0/management/keys/encryption/client.py#L149-L180">get</a>(...) -> GetEncryptionKeyResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -31147,18 +30228,7 @@ Retrieve details of the encryption key with the given ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.encryption.get(
-    kid="kid",
-)
-
+client.keys.encryption.get(...)
 ```
 </dd>
 </dl>
@@ -31193,7 +30263,7 @@ client.keys.encryption.get(
 </dl>
 </details>
 
-<details><summary><code>client.keys.encryption.<a href="src/auth0.management/keys/encryption/client.py">import</a>(...) -> ImportEncryptionKeyResponseContent</code></summary>
+<details><summary><code>client.keys.encryption.<a href="src/auth0/management/keys/encryption/client.py">import</a>(...) -> ImportEncryptionKeyResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -31220,19 +30290,7 @@ Import wrapped key material and activate encryption key.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.encryption.import_(
-    kid="kid",
-    wrapped_key="wrapped_key",
-)
-
+client.keys.encryption.import(...)
 ```
 </dd>
 </dl>
@@ -31275,7 +30333,7 @@ client.keys.encryption.import_(
 </dl>
 </details>
 
-<details><summary><code>client.keys.encryption.<a href="src/auth0.management/keys/encryption/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.keys.encryption.<a href="src/auth0/management/keys/encryption/client.py#L219-L247">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -31302,18 +30360,7 @@ Delete the custom provided encryption key with the given ID and move back to usi
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.encryption.delete(
-    kid="kid",
-)
-
+client.keys.encryption.delete(...)
 ```
 </dd>
 </dl>
@@ -31348,7 +30395,7 @@ client.keys.encryption.delete(
 </dl>
 </details>
 
-<details><summary><code>client.keys.encryption.<a href="src/auth0.management/keys/encryption/client.py">create_public_wrapping_key</a>(...) -> CreateEncryptionKeyPublicWrappingResponseContent</code></summary>
+<details><summary><code>client.keys.encryption.<a href="src/auth0/management/keys/encryption/client.py#L249-L280">create_public_wrapping_key</a>(...) -> CreateEncryptionKeyPublicWrappingResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -31375,18 +30422,7 @@ Create the public wrapping key to wrap your own encryption key material.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.encryption.create_public_wrapping_key(
-    kid="kid",
-)
-
+client.keys.encryption.create_public_wrapping_key(...)
 ```
 </dd>
 </dl>
@@ -31422,7 +30458,7 @@ client.keys.encryption.create_public_wrapping_key(
 </details>
 
 ## Keys NetworkAcls
-<details><summary><code>client.keys.network_acls.<a href="src/auth0.management/keys/network_acls/client.py">list</a>() -> GetAllKeysNetworkAclsResponseContent</code></summary>
+<details><summary><code>client.keys.network_acls.<a href="src/auth0/management/keys/network_acls/client.py#L32-L56">list</a>() -> GetAllKeysNetworkAclsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -31449,16 +30485,7 @@ Retrieve all keys used to verify HTTP Message Signatures on Network ACL rules, o
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.keys.network_acls.list()
-
 ```
 </dd>
 </dl>
@@ -31485,7 +30512,7 @@ client.keys.network_acls.list()
 </dl>
 </details>
 
-<details><summary><code>client.keys.network_acls.<a href="src/auth0.management/keys/network_acls/client.py">create</a>(...) -> CreateKeysNetworkAclsResponseContent</code></summary>
+<details><summary><code>client.keys.network_acls.<a href="src/auth0/management/keys/network_acls/client.py#L58-L101">create</a>(...) -> CreateKeysNetworkAclsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -31512,20 +30539,7 @@ Create a new key used to verify HTTP Message Signatures on Network ACL rules.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.network_acls.create(
-    name="name",
-    alg="hmac-sha256",
-    value="value",
-)
-
+client.keys.network_acls.create(...)
 ```
 </dd>
 </dl>
@@ -31576,7 +30590,7 @@ client.keys.network_acls.create(
 </dl>
 </details>
 
-<details><summary><code>client.keys.network_acls.<a href="src/auth0.management/keys/network_acls/client.py">get</a>(...) -> NetworkAclKey</code></summary>
+<details><summary><code>client.keys.network_acls.<a href="src/auth0/management/keys/network_acls/client.py#L103-L132">get</a>(...) -> NetworkAclKey</code></summary>
 <dl>
 <dd>
 
@@ -31603,18 +30617,7 @@ Retrieve a specific key used to verify HTTP Message Signatures on Network ACL ru
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.network_acls.get(
-    id="id",
-)
-
+client.keys.network_acls.get(...)
 ```
 </dd>
 </dl>
@@ -31649,7 +30652,7 @@ client.keys.network_acls.get(
 </dl>
 </details>
 
-<details><summary><code>client.keys.network_acls.<a href="src/auth0.management/keys/network_acls/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.keys.network_acls.<a href="src/auth0/management/keys/network_acls/client.py#L134-L162">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -31676,18 +30679,7 @@ Delete a key used to verify HTTP Message Signatures on Network ACL rules
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.network_acls.delete(
-    id="id",
-)
-
+client.keys.network_acls.delete(...)
 ```
 </dd>
 </dl>
@@ -31723,7 +30715,7 @@ client.keys.network_acls.delete(
 </details>
 
 ## Keys Signing
-<details><summary><code>client.keys.signing.<a href="src/auth0.management/keys/signing/client.py">list</a>() -> typing.List[SigningKeys]</code></summary>
+<details><summary><code>client.keys.signing.<a href="src/auth0/management/keys/signing/client.py#L29-L53">list</a>() -> typing.List[SigningKeys]</code></summary>
 <dl>
 <dd>
 
@@ -31750,16 +30742,7 @@ Retrieve details of all the application signing keys associated with your tenant
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.keys.signing.list()
-
 ```
 </dd>
 </dl>
@@ -31786,7 +30769,7 @@ client.keys.signing.list()
 </dl>
 </details>
 
-<details><summary><code>client.keys.signing.<a href="src/auth0.management/keys/signing/client.py">rotate</a>() -> RotateSigningKeysResponseContent</code></summary>
+<details><summary><code>client.keys.signing.<a href="src/auth0/management/keys/signing/client.py#L55-L79">rotate</a>() -> RotateSigningKeysResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -31813,16 +30796,7 @@ Rotate the application signing key of your tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.keys.signing.rotate()
-
 ```
 </dd>
 </dl>
@@ -31849,7 +30823,7 @@ client.keys.signing.rotate()
 </dl>
 </details>
 
-<details><summary><code>client.keys.signing.<a href="src/auth0.management/keys/signing/client.py">get</a>(...) -> GetSigningKeysResponseContent</code></summary>
+<details><summary><code>client.keys.signing.<a href="src/auth0/management/keys/signing/client.py#L81-L112">get</a>(...) -> GetSigningKeysResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -31876,18 +30850,7 @@ Retrieve details of the application signing key with the given ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.signing.get(
-    kid="kid",
-)
-
+client.keys.signing.get(...)
 ```
 </dd>
 </dl>
@@ -31922,7 +30885,7 @@ client.keys.signing.get(
 </dl>
 </details>
 
-<details><summary><code>client.keys.signing.<a href="src/auth0.management/keys/signing/client.py">revoke</a>(...) -> RevokedSigningKeysResponseContent</code></summary>
+<details><summary><code>client.keys.signing.<a href="src/auth0/management/keys/signing/client.py#L114-L145">revoke</a>(...) -> RevokedSigningKeysResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -31949,18 +30912,7 @@ Revoke the application signing key with the given ID.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.keys.signing.revoke(
-    kid="kid",
-)
-
+client.keys.signing.revoke(...)
 ```
 </dd>
 </dl>
@@ -31996,7 +30948,7 @@ client.keys.signing.revoke(
 </details>
 
 ## Organizations ClientGrants
-<details><summary><code>client.organizations.client_grants.<a href="src/auth0.management/organizations/client_grants/client.py">list</a>(...) -> ListOrganizationClientGrantsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.organizations.client_grants.<a href="src/auth0/management/organizations/client_grants/client.py#L36-L111">list</a>(...) -> ListOrganizationClientGrantsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -32009,26 +30961,7 @@ client.keys.signing.revoke(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.client_grants.list(
-    id="id",
-    audience="audience",
-    client_id="client_id",
-    grant_ids=[
-        "grant_ids"
-    ],
-    page=1,
-    per_page=1,
-    include_totals=True,
-)
-
+client.organizations.client_grants.list(...)
 ```
 </dd>
 </dl>
@@ -32111,7 +31044,7 @@ client.organizations.client_grants.list(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.client_grants.<a href="src/auth0.management/organizations/client_grants/client.py">create</a>(...) -> AssociateOrganizationClientGrantResponseContent</code></summary>
+<details><summary><code>client.organizations.client_grants.<a href="src/auth0/management/organizations/client_grants/client.py#L113-L146">create</a>(...) -> AssociateOrganizationClientGrantResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -32124,19 +31057,7 @@ client.organizations.client_grants.list(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.client_grants.create(
-    id="id",
-    grant_id="grant_id",
-)
-
+client.organizations.client_grants.create(...)
 ```
 </dd>
 </dl>
@@ -32179,7 +31100,7 @@ client.organizations.client_grants.create(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.client_grants.<a href="src/auth0.management/organizations/client_grants/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.organizations.client_grants.<a href="src/auth0/management/organizations/client_grants/client.py#L148-L178">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -32192,19 +31113,7 @@ client.organizations.client_grants.create(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.client_grants.delete(
-    id="id",
-    grant_id="grant_id",
-)
-
+client.organizations.client_grants.delete(...)
 ```
 </dd>
 </dl>
@@ -32248,7 +31157,7 @@ client.organizations.client_grants.delete(
 </details>
 
 ## Organizations Clients
-<details><summary><code>client.organizations.clients.<a href="src/auth0.management/organizations/clients/client.py">list</a>(...) -> ListOrganizationClientsResponseContent</code></summary>
+<details><summary><code>client.organizations.clients.<a href="src/auth0/management/organizations/clients/client.py#L35-L88">list</a>(...) -> ListOrganizationClientsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -32280,20 +31189,7 @@ List all clients associated with an organization, using checkpoint pagination.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.clients.list(
-    id="id",
-    from_="from",
-    take=1,
-)
-
+client.organizations.clients.list(...)
 ```
 </dd>
 </dl>
@@ -32344,7 +31240,7 @@ client.organizations.clients.list(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.clients.<a href="src/auth0.management/organizations/clients/client.py">create</a>(...) -> CreateOrganizationClientsResponseContent</code></summary>
+<details><summary><code>client.organizations.clients.<a href="src/auth0/management/organizations/clients/client.py#L90-L134">create</a>(...) -> CreateOrganizationClientsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -32371,24 +31267,7 @@ Associate one or more clients with an organization.
 <dd>
 
 ```python
-from auth0.management import Auth0, CreateOrganizationClientRequestItem
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.clients.create(
-    id="id",
-    clients=[
-        CreateOrganizationClientRequestItem(
-            client_id="client_id",
-            use_for_member_access=True,
-        )
-    ],
-)
-
+client.organizations.clients.create(...)
 ```
 </dd>
 </dl>
@@ -32431,7 +31310,7 @@ client.organizations.clients.create(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.clients.<a href="src/auth0.management/organizations/clients/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.organizations.clients.<a href="src/auth0/management/organizations/clients/client.py#L136-L170">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -32458,21 +31337,7 @@ Remove one or more client associations from an organization.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.clients.delete(
-    id="id",
-    clients=[
-        "clients"
-    ],
-)
-
+client.organizations.clients.delete(...)
 ```
 </dd>
 </dl>
@@ -32515,7 +31380,7 @@ client.organizations.clients.delete(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.clients.<a href="src/auth0.management/organizations/clients/client.py">get</a>(...) -> GetOrganizationClientResponseContent</code></summary>
+<details><summary><code>client.organizations.clients.<a href="src/auth0/management/organizations/clients/client.py#L172-L207">get</a>(...) -> GetOrganizationClientResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -32542,19 +31407,7 @@ Get a specific client association for an organization.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.clients.get(
-    id="id",
-    client_id="client_id",
-)
-
+client.organizations.clients.get(...)
 ```
 </dd>
 </dl>
@@ -32597,7 +31450,7 @@ client.organizations.clients.get(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.clients.<a href="src/auth0.management/organizations/clients/client.py">update</a>(...) -> UpdateOrganizationClientResponseContent</code></summary>
+<details><summary><code>client.organizations.clients.<a href="src/auth0/management/organizations/clients/client.py#L209-L254">update</a>(...) -> UpdateOrganizationClientResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -32624,19 +31477,7 @@ Update an organization client association.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.clients.update(
-    id="id",
-    client_id="client_id",
-)
-
+client.organizations.clients.update(...)
 ```
 </dd>
 </dl>
@@ -32688,7 +31529,7 @@ client.organizations.clients.update(
 </details>
 
 ## Organizations Connections
-<details><summary><code>client.organizations.connections.<a href="src/auth0.management/organizations/connections/client.py">list</a>(...) -> ListOrganizationAllConnectionsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.organizations.connections.<a href="src/auth0/management/organizations/connections/client.py#L40-L103">list</a>(...) -> ListOrganizationAllConnectionsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -32701,22 +31542,7 @@ client.organizations.clients.update(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.connections.list(
-    id="id",
-    page=1,
-    per_page=1,
-    include_totals=True,
-    is_enabled=True,
-)
-
+client.organizations.connections.list(...)
 ```
 </dd>
 </dl>
@@ -32783,7 +31609,7 @@ client.organizations.connections.list(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.connections.<a href="src/auth0.management/organizations/connections/client.py">create</a>(...) -> CreateOrganizationAllConnectionResponseContent</code></summary>
+<details><summary><code>client.organizations.connections.<a href="src/auth0/management/organizations/connections/client.py#L105-L179">create</a>(...) -> CreateOrganizationAllConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -32796,19 +31622,7 @@ client.organizations.connections.list(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.connections.create(
-    id="id",
-    connection_id="connection_id",
-)
-
+client.organizations.connections.create(...)
 ```
 </dd>
 </dl>
@@ -32879,6 +31693,14 @@ client.organizations.connections.create(
 <dl>
 <dd>
 
+**organization_member_access_level:** `typing.Optional[OrganizationMemberAccessLevelEnum]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **is_enabled:** `typing.Optional[bool]` — Whether the connection is enabled for the organization.
     
 </dd>
@@ -32899,7 +31721,7 @@ client.organizations.connections.create(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.connections.<a href="src/auth0.management/organizations/connections/client.py">get</a>(...) -> GetOrganizationAllConnectionResponseContent</code></summary>
+<details><summary><code>client.organizations.connections.<a href="src/auth0/management/organizations/connections/client.py#L181-L214">get</a>(...) -> GetOrganizationAllConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -32912,19 +31734,7 @@ client.organizations.connections.create(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.connections.get(
-    id="id",
-    connection_id="connection_id",
-)
-
+client.organizations.connections.get(...)
 ```
 </dd>
 </dl>
@@ -32967,7 +31777,7 @@ client.organizations.connections.get(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.connections.<a href="src/auth0.management/organizations/connections/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.organizations.connections.<a href="src/auth0/management/organizations/connections/client.py#L216-L246">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -32980,19 +31790,7 @@ client.organizations.connections.get(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.connections.delete(
-    id="id",
-    connection_id="connection_id",
-)
-
+client.organizations.connections.delete(...)
 ```
 </dd>
 </dl>
@@ -33035,7 +31833,7 @@ client.organizations.connections.delete(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.connections.<a href="src/auth0.management/organizations/connections/client.py">update</a>(...) -> UpdateOrganizationAllConnectionResponseContent</code></summary>
+<details><summary><code>client.organizations.connections.<a href="src/auth0/management/organizations/connections/client.py#L248-L322">update</a>(...) -> UpdateOrganizationAllConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -33048,19 +31846,7 @@ client.organizations.connections.delete(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.connections.update(
-    id="id",
-    connection_id="connection_id",
-)
-
+client.organizations.connections.update(...)
 ```
 </dd>
 </dl>
@@ -33131,6 +31917,14 @@ client.organizations.connections.update(
 <dl>
 <dd>
 
+**organization_member_access_level:** `typing.Optional[OrganizationMemberAccessLevelEnumWithNull]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **is_enabled:** `typing.Optional[bool]` — Whether the connection is enabled for the organization.
     
 </dd>
@@ -33152,7 +31946,7 @@ client.organizations.connections.update(
 </details>
 
 ## Organizations DiscoveryDomains
-<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0.management/organizations/discovery_domains/client.py">list</a>(...) -> ListOrganizationDiscoveryDomainsResponseContent</code></summary>
+<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0/management/organizations/discovery_domains/client.py#L44-L93">list</a>(...) -> ListOrganizationDiscoveryDomainsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -33180,20 +31974,7 @@ This endpoint is subject to eventual consistency; newly created, updated, or del
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.discovery_domains.list(
-    id="id",
-    from_="from",
-    take=1,
-)
-
+client.organizations.discovery_domains.list(...)
 ```
 </dd>
 </dl>
@@ -33244,7 +32025,7 @@ client.organizations.discovery_domains.list(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0.management/organizations/discovery_domains/client.py">create</a>(...) -> CreateOrganizationDiscoveryDomainResponseContent</code></summary>
+<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0/management/organizations/discovery_domains/client.py#L95-L147">create</a>(...) -> CreateOrganizationDiscoveryDomainResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -33271,19 +32052,7 @@ Create a new discovery domain for an organization.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.discovery_domains.create(
-    id="id",
-    domain="domain",
-)
-
+client.organizations.discovery_domains.create(...)
 ```
 </dd>
 </dl>
@@ -33342,7 +32111,7 @@ client.organizations.discovery_domains.create(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0.management/organizations/discovery_domains/client.py">get_by_name</a>(...) -> GetOrganizationDiscoveryDomainByNameResponseContent</code></summary>
+<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0/management/organizations/discovery_domains/client.py#L149-L185">get_by_name</a>(...) -> GetOrganizationDiscoveryDomainByNameResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -33370,19 +32139,7 @@ This endpoint is subject to eventual consistency; newly created, updated, or del
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.discovery_domains.get_by_name(
-    id="id",
-    discovery_domain="discovery_domain",
-)
-
+client.organizations.discovery_domains.get_by_name(...)
 ```
 </dd>
 </dl>
@@ -33425,7 +32182,7 @@ client.organizations.discovery_domains.get_by_name(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0.management/organizations/discovery_domains/client.py">get</a>(...) -> GetOrganizationDiscoveryDomainResponseContent</code></summary>
+<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0/management/organizations/discovery_domains/client.py#L187-L223">get</a>(...) -> GetOrganizationDiscoveryDomainResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -33453,19 +32210,7 @@ This endpoint is subject to eventual consistency; newly created, updated, or del
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.discovery_domains.get(
-    id="id",
-    discovery_domain_id="discovery_domain_id",
-)
-
+client.organizations.discovery_domains.get(...)
 ```
 </dd>
 </dl>
@@ -33508,7 +32253,7 @@ client.organizations.discovery_domains.get(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0.management/organizations/discovery_domains/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0/management/organizations/discovery_domains/client.py#L225-L259">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -33535,19 +32280,7 @@ Remove a discovery domain from an organization. This action cannot be undone.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.discovery_domains.delete(
-    id="id",
-    discovery_domain_id="discovery_domain_id",
-)
-
+client.organizations.discovery_domains.delete(...)
 ```
 </dd>
 </dl>
@@ -33590,7 +32323,7 @@ client.organizations.discovery_domains.delete(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0.management/organizations/discovery_domains/client.py">update</a>(...) -> UpdateOrganizationDiscoveryDomainResponseContent</code></summary>
+<details><summary><code>client.organizations.discovery_domains.<a href="src/auth0/management/organizations/discovery_domains/client.py#L261-L313">update</a>(...) -> UpdateOrganizationDiscoveryDomainResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -33617,19 +32350,7 @@ Update the verification status and/or use_for_organization_discovery for an orga
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.discovery_domains.update(
-    id="id",
-    discovery_domain_id="discovery_domain_id",
-)
-
+client.organizations.discovery_domains.update(...)
 ```
 </dd>
 </dl>
@@ -33689,7 +32410,7 @@ client.organizations.discovery_domains.update(
 </details>
 
 ## Organizations EnabledConnections
-<details><summary><code>client.organizations.enabled_connections.<a href="src/auth0.management/organizations/enabled_connections/client.py">list</a>(...) -> ListOrganizationConnectionsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.organizations.enabled_connections.<a href="src/auth0/management/organizations/enabled_connections/client.py#L36-L91">list</a>(...) -> ListOrganizationConnectionsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -33716,21 +32437,7 @@ Retrieve details about a specific connection currently enabled for an Organizati
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.enabled_connections.list(
-    id="id",
-    page=1,
-    per_page=1,
-    include_totals=True,
-)
-
+client.organizations.enabled_connections.list(...)
 ```
 </dd>
 </dl>
@@ -33789,7 +32496,7 @@ client.organizations.enabled_connections.list(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.enabled_connections.<a href="src/auth0.management/organizations/enabled_connections/client.py">add</a>(...) -> AddOrganizationConnectionResponseContent</code></summary>
+<details><summary><code>client.organizations.enabled_connections.<a href="src/auth0/management/organizations/enabled_connections/client.py#L93-L153">add</a>(...) -> AddOrganizationConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -33818,19 +32525,7 @@ Enable a specific connection for a given Organization. To enable a connection, i
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.enabled_connections.add(
-    id="id",
-    connection_id="connection_id",
-)
-
+client.organizations.enabled_connections.add(...)
 ```
 </dd>
 </dl>
@@ -33897,7 +32592,7 @@ client.organizations.enabled_connections.add(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.enabled_connections.<a href="src/auth0.management/organizations/enabled_connections/client.py">get</a>(...) -> GetOrganizationConnectionResponseContent</code></summary>
+<details><summary><code>client.organizations.enabled_connections.<a href="src/auth0/management/organizations/enabled_connections/client.py#L155-L190">get</a>(...) -> GetOrganizationConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -33924,19 +32619,7 @@ Retrieve details about a specific connection currently enabled for an Organizati
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.enabled_connections.get(
-    id="id",
-    connection_id="connectionId",
-)
-
+client.organizations.enabled_connections.get(...)
 ```
 </dd>
 </dl>
@@ -33979,7 +32662,7 @@ client.organizations.enabled_connections.get(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.enabled_connections.<a href="src/auth0.management/organizations/enabled_connections/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.organizations.enabled_connections.<a href="src/auth0/management/organizations/enabled_connections/client.py#L192-L226">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -34008,19 +32691,7 @@ Disable a specific connection for an Organization. Once disabled, Organization m
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.enabled_connections.delete(
-    id="id",
-    connection_id="connectionId",
-)
-
+client.organizations.enabled_connections.delete(...)
 ```
 </dd>
 </dl>
@@ -34063,7 +32734,7 @@ client.organizations.enabled_connections.delete(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.enabled_connections.<a href="src/auth0.management/organizations/enabled_connections/client.py">update</a>(...) -> UpdateOrganizationConnectionResponseContent</code></summary>
+<details><summary><code>client.organizations.enabled_connections.<a href="src/auth0/management/organizations/enabled_connections/client.py#L228-L286">update</a>(...) -> UpdateOrganizationConnectionResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -34090,19 +32761,7 @@ Modify the details of a specific connection currently enabled for an Organizatio
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.enabled_connections.update(
-    id="id",
-    connection_id="connectionId",
-)
-
+client.organizations.enabled_connections.update(...)
 ```
 </dd>
 </dl>
@@ -34170,7 +32829,7 @@ client.organizations.enabled_connections.update(
 </details>
 
 ## Organizations Invitations
-<details><summary><code>client.organizations.invitations.<a href="src/auth0.management/organizations/invitations/client.py">list</a>(...) -> ListOrganizationInvitationsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.organizations.invitations.<a href="src/auth0/management/organizations/invitations/client.py#L39-L116">list</a>(...) -> ListOrganizationInvitationsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -34197,24 +32856,7 @@ Retrieve a detailed list of invitations sent to users for a specific Organizatio
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.invitations.list(
-    id="id",
-    page=1,
-    per_page=1,
-    include_totals=True,
-    fields="fields",
-    include_fields=True,
-    sort="sort",
-)
-
+client.organizations.invitations.list(...)
 ```
 </dd>
 </dl>
@@ -34297,7 +32939,7 @@ client.organizations.invitations.list(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.invitations.<a href="src/auth0.management/organizations/invitations/client.py">create</a>(...) -> CreateOrganizationInvitationResponseContent</code></summary>
+<details><summary><code>client.organizations.invitations.<a href="src/auth0/management/organizations/invitations/client.py#L118-L207">create</a>(...) -> CreateOrganizationInvitationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -34324,25 +32966,7 @@ Create a user invitation for a specific Organization. Upon creation, the listed 
 <dd>
 
 ```python
-from auth0.management import Auth0, OrganizationInvitationInviter, OrganizationInvitationInvitee
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.invitations.create(
-    id="id",
-    inviter=OrganizationInvitationInviter(
-        name="name",
-    ),
-    invitee=OrganizationInvitationInvitee(
-        email="email",
-    ),
-    client_id="client_id",
-)
-
+client.organizations.invitations.create(...)
 ```
 </dd>
 </dl>
@@ -34449,7 +33073,7 @@ client.organizations.invitations.create(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.invitations.<a href="src/auth0.management/organizations/invitations/client.py">get</a>(...) -> GetOrganizationInvitationResponseContent</code></summary>
+<details><summary><code>client.organizations.invitations.<a href="src/auth0/management/organizations/invitations/client.py#L209-L258">get</a>(...) -> GetOrganizationInvitationResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -34462,21 +33086,7 @@ client.organizations.invitations.create(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.invitations.get(
-    id="id",
-    invitation_id="invitation_id",
-    fields="fields",
-    include_fields=True,
-)
-
+client.organizations.invitations.get(...)
 ```
 </dd>
 </dl>
@@ -34535,7 +33145,7 @@ client.organizations.invitations.get(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.invitations.<a href="src/auth0.management/organizations/invitations/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.organizations.invitations.<a href="src/auth0/management/organizations/invitations/client.py#L260-L290">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -34548,19 +33158,7 @@ client.organizations.invitations.get(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.invitations.delete(
-    id="id",
-    invitation_id="invitation_id",
-)
-
+client.organizations.invitations.delete(...)
 ```
 </dd>
 </dl>
@@ -34604,7 +33202,7 @@ client.organizations.invitations.delete(
 </details>
 
 ## Organizations Members
-<details><summary><code>client.organizations.members.<a href="src/auth0.management/organizations/members/client.py">list</a>(...) -> ListOrganizationMembersPaginatedResponseContent</code></summary>
+<details><summary><code>client.organizations.members.<a href="src/auth0/management/organizations/members/client.py#L41-L127">list</a>(...) -> ListOrganizationMembersPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -34646,23 +33244,7 @@ To search by checkpoint, use the following parameters: - from: Optional id from 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.members.list(
-    id="id",
-    include_totals=True,
-    from_="from",
-    take=1,
-    fields="fields",
-    include_fields=True,
-)
-
+client.organizations.members.list(...)
 ```
 </dd>
 </dl>
@@ -34737,7 +33319,7 @@ client.organizations.members.list(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.members.<a href="src/auth0.management/organizations/members/client.py">create</a>(...)</code></summary>
+<details><summary><code>client.organizations.members.<a href="src/auth0/management/organizations/members/client.py#L129-L165">create</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -34766,21 +33348,7 @@ To add a user to an Organization through this action, the user must already exis
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.members.create(
-    id="id",
-    members=[
-        "members"
-    ],
-)
-
+client.organizations.members.create(...)
 ```
 </dd>
 </dl>
@@ -34823,7 +33391,7 @@ client.organizations.members.create(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.members.<a href="src/auth0.management/organizations/members/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.organizations.members.<a href="src/auth0/management/organizations/members/client.py#L167-L199">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -34836,21 +33404,7 @@ client.organizations.members.create(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.members.delete(
-    id="id",
-    members=[
-        "members"
-    ],
-)
-
+client.organizations.members.delete(...)
 ```
 </dd>
 </dl>
@@ -34893,246 +33447,8 @@ client.organizations.members.delete(
 </dl>
 </details>
 
-## Organizations OrganizationTemplate
-<details><summary><code>client.organizations.organization_template.<a href="src/auth0.management/organizations/organization_template/client.py">get</a>(...) -> OrganizationTemplate</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieve the organization template assigned to a specific organization. Returns the template object if one is explicitly assigned, or a 404 if no template is assigned.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.organization_template.get(
-    id="id",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `str` — ID of the organization.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.organizations.organization_template.<a href="src/auth0.management/organizations/organization_template/client.py">assign_organization_template</a>(...)</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Assign an Organization Template to an organization.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.organization_template.assign_organization_template(
-    id="id",
-    template_id="template_id",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `str` — The ID of the organization.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**template_id:** `str` — The ID of the organization template to assign.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.organizations.organization_template.<a href="src/auth0.management/organizations/organization_template/client.py">unassign_organization_template</a>(...)</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Remove an Organization Template assignment from an organization.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.organization_template.unassign_organization_template(
-    id="id",
-    template_id="template_id",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `str` — The ID of the organization.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**template_id:** `str` — The ID of the organization template to unassign.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Organizations Groups
-<details><summary><code>client.organizations.groups.<a href="src/auth0.management/organizations/groups/client.py">list</a>(...) -> ListOrganizationGroupsResponseContent</code></summary>
+<details><summary><code>client.organizations.groups.<a href="src/auth0/management/organizations/groups/client.py#L35-L83">list</a>(...) -> ListOrganizationGroupsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -35159,20 +33475,7 @@ Lists the groups that are assigned to the specified organization.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.groups.list(
-    organization_id="organization_id",
-    from_="from",
-    take=1,
-)
-
+client.organizations.groups.list(...)
 ```
 </dd>
 </dl>
@@ -35224,7 +33527,7 @@ client.organizations.groups.list(
 </details>
 
 ## Organizations Groups Roles
-<details><summary><code>client.organizations.groups.roles.<a href="src/auth0.management/organizations/groups/roles/client.py">list</a>(...) -> ListOrganizationGroupRolesResponseContent</code></summary>
+<details><summary><code>client.organizations.groups.roles.<a href="src/auth0/management/organizations/groups/roles/client.py#L31-L84">list</a>(...) -> ListOrganizationGroupRolesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -35251,21 +33554,7 @@ Lists the roles assigned to the specified group in the context of an organizatio
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.groups.roles.list(
-    organization_id="organization_id",
-    group_id="group_id",
-    from_="from",
-    take=1,
-)
-
+client.organizations.groups.roles.list(...)
 ```
 </dd>
 </dl>
@@ -35324,7 +33613,7 @@ client.organizations.groups.roles.list(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.groups.roles.<a href="src/auth0.management/organizations/groups/roles/client.py">create</a>(...)</code></summary>
+<details><summary><code>client.organizations.groups.roles.<a href="src/auth0/management/organizations/groups/roles/client.py#L86-L129">create</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -35351,22 +33640,7 @@ Assign one or more roles to a specified group in the context of an organization.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.groups.roles.create(
-    organization_id="organization_id",
-    group_id="group_id",
-    roles=[
-        "roles"
-    ],
-)
-
+client.organizations.groups.roles.create(...)
 ```
 </dd>
 </dl>
@@ -35417,7 +33691,7 @@ client.organizations.groups.roles.create(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.groups.roles.<a href="src/auth0.management/organizations/groups/roles/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.organizations.groups.roles.<a href="src/auth0/management/organizations/groups/roles/client.py#L131-L174">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -35444,22 +33718,7 @@ Unassign one or more roles from a specified group in the context of an organizat
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.groups.roles.delete(
-    organization_id="organization_id",
-    group_id="group_id",
-    roles=[
-        "roles"
-    ],
-)
-
+client.organizations.groups.roles.delete(...)
 ```
 </dd>
 </dl>
@@ -35511,7 +33770,7 @@ client.organizations.groups.roles.delete(
 </details>
 
 ## Organizations Members EffectiveRoles
-<details><summary><code>client.organizations.members.effective_roles.<a href="src/auth0.management/organizations/members/effective_roles/client.py">list</a>(...) -> ListOrganizationMemberEffectiveRolesResponseContent</code></summary>
+<details><summary><code>client.organizations.members.effective_roles.<a href="src/auth0/management/organizations/members/effective_roles/client.py#L37-L90">list</a>(...) -> ListOrganizationMemberEffectiveRolesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -35538,21 +33797,7 @@ Lists the roles assigned to an organization member directly or through group mem
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.members.effective_roles.list(
-    id="id",
-    user_id="user_id",
-    from_="from",
-    take=1,
-)
-
+client.organizations.members.effective_roles.list(...)
 ```
 </dd>
 </dl>
@@ -35612,7 +33857,7 @@ client.organizations.members.effective_roles.list(
 </details>
 
 ## Organizations Members Roles
-<details><summary><code>client.organizations.members.roles.<a href="src/auth0.management/organizations/members/roles/client.py">list</a>(...) -> ListOrganizationMemberRolesOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.organizations.members.roles.<a href="src/auth0/management/organizations/members/roles/client.py#L33-L97">list</a>(...) -> ListOrganizationMemberRolesOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -35643,22 +33888,7 @@ Users can be members of multiple Organizations with unique roles assigned for ea
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.members.roles.list(
-    id="id",
-    user_id="user_id",
-    page=1,
-    per_page=1,
-    include_totals=True,
-)
-
+client.organizations.members.roles.list(...)
 ```
 </dd>
 </dl>
@@ -35725,7 +33955,7 @@ client.organizations.members.roles.list(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.members.roles.<a href="src/auth0.management/organizations/members/roles/client.py">assign</a>(...)</code></summary>
+<details><summary><code>client.organizations.members.roles.<a href="src/auth0/management/organizations/members/roles/client.py#L99-L144">assign</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -35754,22 +33984,7 @@ Users can be members of multiple Organizations with unique roles assigned for ea
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.members.roles.assign(
-    id="id",
-    user_id="user_id",
-    roles=[
-        "roles"
-    ],
-)
-
+client.organizations.members.roles.assign(...)
 ```
 </dd>
 </dl>
@@ -35820,7 +34035,7 @@ client.organizations.members.roles.assign(
 </dl>
 </details>
 
-<details><summary><code>client.organizations.members.roles.<a href="src/auth0.management/organizations/members/roles/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.organizations.members.roles.<a href="src/auth0/management/organizations/members/roles/client.py#L146-L191">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -35849,22 +34064,7 @@ Users can be members of multiple Organizations with unique roles assigned for ea
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.members.roles.delete(
-    id="id",
-    user_id="user_id",
-    roles=[
-        "roles"
-    ],
-)
-
+client.organizations.members.roles.delete(...)
 ```
 </dd>
 </dl>
@@ -35916,7 +34116,7 @@ client.organizations.members.roles.delete(
 </details>
 
 ## Organizations Members EffectiveRoles Sources Groups
-<details><summary><code>client.organizations.members.effective_roles.sources.groups.<a href="src/auth0.management/organizations/members/effective_roles/sources/groups/client.py">list</a>(...) -> ListOrganizationMemberRoleSourceGroupsResponseContent</code></summary>
+<details><summary><code>client.organizations.members.effective_roles.sources.groups.<a href="src/auth0/management/organizations/members/effective_roles/sources/groups/client.py#L30-L90">list</a>(...) -> ListOrganizationMemberRoleSourceGroupsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -35943,22 +34143,7 @@ Lists the groups which grant the org member a given role.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.members.effective_roles.sources.groups.list(
-    id="id",
-    user_id="user_id",
-    from_="from",
-    take=1,
-    role_id="role_id",
-)
-
+client.organizations.members.effective_roles.sources.groups.list(...)
 ```
 </dd>
 </dl>
@@ -36026,7 +34211,7 @@ client.organizations.members.effective_roles.sources.groups.list(
 </details>
 
 ## Organizations Roles Members
-<details><summary><code>client.organizations.roles.members.<a href="src/auth0.management/organizations/roles/members/client.py">list</a>(...) -> ListOrganizationRoleMembersResponseContent</code></summary>
+<details><summary><code>client.organizations.roles.members.<a href="src/auth0/management/organizations/roles/members/client.py#L28-L104">list</a>(...) -> ListOrganizationRoleMembersResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -36058,23 +34243,7 @@ List the organization members assigned a specific role within the context of an 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.roles.members.list(
-    id="id",
-    role_id="role_id",
-    from_="from",
-    take=1,
-    fields="fields",
-    include_fields=True,
-)
-
+client.organizations.roles.members.list(...)
 ```
 </dd>
 </dl>
@@ -36150,7 +34319,7 @@ client.organizations.roles.members.list(
 </details>
 
 ## Organizations Roles Groups
-<details><summary><code>client.organizations.roles.groups.<a href="src/auth0.management/organizations/roles/groups/client.py">list</a>(...) -> ListOrganizationRoleGroupsResponseContent</code></summary>
+<details><summary><code>client.organizations.roles.groups.<a href="src/auth0/management/organizations/roles/groups/client.py#L28-L81">list</a>(...) -> ListOrganizationRoleGroupsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -36177,21 +34346,7 @@ Retrieve the list of groups assigned to a role in the context of an organization
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.organizations.roles.groups.list(
-    organization_id="organization_id",
-    role_id="role_id",
-    from_="from",
-    take=1,
-)
-
+client.organizations.roles.groups.list(...)
 ```
 </dd>
 </dl>
@@ -36251,7 +34406,7 @@ client.organizations.roles.groups.list(
 </details>
 
 ## Prompts Rendering
-<details><summary><code>client.prompts.rendering.<a href="src/auth0.management/prompts/rendering/client.py">list</a>(...) -> ListAculsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.prompts.rendering.<a href="src/auth0/management/prompts/rendering/client.py#L41-L124">list</a>(...) -> ListAculsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -36278,25 +34433,7 @@ Get render setting configurations for all screens.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.prompts.rendering.list(
-    fields="fields",
-    include_fields=True,
-    page=1,
-    per_page=1,
-    include_totals=True,
-    prompt="prompt",
-    screen="screen",
-    rendering_mode="advanced",
-)
-
+client.prompts.rendering.list(...)
 ```
 </dd>
 </dl>
@@ -36387,7 +34524,7 @@ client.prompts.rendering.list(
 </dl>
 </details>
 
-<details><summary><code>client.prompts.rendering.<a href="src/auth0.management/prompts/rendering/client.py">bulk_update</a>(...) -> BulkUpdateAculResponseContent</code></summary>
+<details><summary><code>client.prompts.rendering.<a href="src/auth0/management/prompts/rendering/client.py#L126-L161">bulk_update</a>(...) -> BulkUpdateAculResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -36414,23 +34551,7 @@ Learn more about [configuring render settings](https://auth0.com/docs/customize/
 <dd>
 
 ```python
-from auth0.management import Auth0, AculConfigsItem
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.prompts.rendering.bulk_update(
-    configs=[
-        AculConfigsItem(
-            prompt="login",
-            screen="login",
-        )
-    ],
-)
-
+client.prompts.rendering.bulk_update(...)
 ```
 </dd>
 </dl>
@@ -36465,7 +34586,7 @@ client.prompts.rendering.bulk_update(
 </dl>
 </details>
 
-<details><summary><code>client.prompts.rendering.<a href="src/auth0.management/prompts/rendering/client.py">get</a>(...) -> GetAculResponseContent</code></summary>
+<details><summary><code>client.prompts.rendering.<a href="src/auth0/management/prompts/rendering/client.py#L163-L202">get</a>(...) -> GetAculResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -36492,19 +34613,7 @@ Get render settings for a screen.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.prompts.rendering.get(
-    prompt="login",
-    screen="login",
-)
-
+client.prompts.rendering.get(...)
 ```
 </dd>
 </dl>
@@ -36547,7 +34656,7 @@ client.prompts.rendering.get(
 </dl>
 </details>
 
-<details><summary><code>client.prompts.rendering.<a href="src/auth0.management/prompts/rendering/client.py">update</a>(...) -> UpdateAculResponseContent</code></summary>
+<details><summary><code>client.prompts.rendering.<a href="src/auth0/management/prompts/rendering/client.py#L204-L275">update</a>(...) -> UpdateAculResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -36574,19 +34683,7 @@ Learn more about [configuring render settings](https://auth0.com/docs/customize/
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.prompts.rendering.update(
-    prompt="login",
-    screen="login",
-)
-
+client.prompts.rendering.update(...)
 ```
 </dd>
 </dl>
@@ -36678,7 +34775,7 @@ client.prompts.rendering.update(
 </details>
 
 ## Prompts CustomText
-<details><summary><code>client.prompts.custom_text.<a href="src/auth0.management/prompts/custom_text/client.py">get</a>(...) -> GetCustomTextsByLanguageResponseContent</code></summary>
+<details><summary><code>client.prompts.custom_text.<a href="src/auth0/management/prompts/custom_text/client.py#L32-L71">get</a>(...) -> GetCustomTextsByLanguageResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -36705,19 +34802,7 @@ Retrieve custom text for a specific prompt and language.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.prompts.custom_text.get(
-    prompt="login",
-    language="am",
-)
-
+client.prompts.custom_text.get(...)
 ```
 </dd>
 </dl>
@@ -36760,7 +34845,7 @@ client.prompts.custom_text.get(
 </dl>
 </details>
 
-<details><summary><code>client.prompts.custom_text.<a href="src/auth0.management/prompts/custom_text/client.py">set</a>(...)</code></summary>
+<details><summary><code>client.prompts.custom_text.<a href="src/auth0/management/prompts/custom_text/client.py#L73-L115">set</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -36787,22 +34872,7 @@ Set custom text for a specific prompt. Existing texts will be overwritten.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.prompts.custom_text.set(
-    prompt="login",
-    language="am",
-    request={
-        "key": "value"
-    },
-)
-
+client.prompts.custom_text.set(...)
 ```
 </dd>
 </dl>
@@ -36854,7 +34924,7 @@ client.prompts.custom_text.set(
 </details>
 
 ## Prompts Partials
-<details><summary><code>client.prompts.partials.<a href="src/auth0.management/prompts/partials/client.py">get</a>(...) -> GetPartialsResponseContent</code></summary>
+<details><summary><code>client.prompts.partials.<a href="src/auth0/management/prompts/partials/client.py#L31-L62">get</a>(...) -> GetPartialsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -36881,18 +34951,7 @@ Get template partials for a prompt
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.prompts.partials.get(
-    prompt="login",
-)
-
+client.prompts.partials.get(...)
 ```
 </dd>
 </dl>
@@ -36927,7 +34986,7 @@ client.prompts.partials.get(
 </dl>
 </details>
 
-<details><summary><code>client.prompts.partials.<a href="src/auth0.management/prompts/partials/client.py">set</a>(...)</code></summary>
+<details><summary><code>client.prompts.partials.<a href="src/auth0/management/prompts/partials/client.py#L64-L101">set</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -36954,21 +35013,7 @@ Set template partials for a prompt
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.prompts.partials.set(
-    prompt="login",
-    request={
-        "key": "value"
-    },
-)
-
+client.prompts.partials.set(...)
 ```
 </dd>
 </dl>
@@ -37012,7 +35057,7 @@ client.prompts.partials.set(
 </details>
 
 ## RiskAssessments Settings
-<details><summary><code>client.risk_assessments.settings.<a href="src/auth0.management/risk_assessments/settings/client.py">get</a>() -> GetRiskAssessmentsSettingsResponseContent</code></summary>
+<details><summary><code>client.risk_assessments.settings.<a href="src/auth0/management/risk_assessments/settings/client.py#L36-L62">get</a>() -> GetRiskAssessmentsSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -37039,16 +35084,7 @@ Gets the tenant settings for risk assessments
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.risk_assessments.settings.get()
-
 ```
 </dd>
 </dl>
@@ -37075,7 +35111,7 @@ client.risk_assessments.settings.get()
 </dl>
 </details>
 
-<details><summary><code>client.risk_assessments.settings.<a href="src/auth0.management/risk_assessments/settings/client.py">update</a>(...) -> UpdateRiskAssessmentsSettingsResponseContent</code></summary>
+<details><summary><code>client.risk_assessments.settings.<a href="src/auth0/management/risk_assessments/settings/client.py#L64-L95">update</a>(...) -> UpdateRiskAssessmentsSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -37102,18 +35138,7 @@ Updates the tenant settings for risk assessments
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.risk_assessments.settings.update(
-    enabled=True,
-)
-
+client.risk_assessments.settings.update(...)
 ```
 </dd>
 </dl>
@@ -37149,7 +35174,7 @@ client.risk_assessments.settings.update(
 </details>
 
 ## RiskAssessments Settings NewDevice
-<details><summary><code>client.risk_assessments.settings.new_device.<a href="src/auth0.management/risk_assessments/settings/new_device/client.py">get</a>() -> GetRiskAssessmentsSettingsNewDeviceResponseContent</code></summary>
+<details><summary><code>client.risk_assessments.settings.new_device.<a href="src/auth0/management/risk_assessments/settings/new_device/client.py#L34-L60">get</a>() -> GetRiskAssessmentsSettingsNewDeviceResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -37176,16 +35201,7 @@ Gets the risk assessment settings for the new device assessor
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
 client.risk_assessments.settings.new_device.get()
-
 ```
 </dd>
 </dl>
@@ -37212,7 +35228,7 @@ client.risk_assessments.settings.new_device.get()
 </dl>
 </details>
 
-<details><summary><code>client.risk_assessments.settings.new_device.<a href="src/auth0.management/risk_assessments/settings/new_device/client.py">update</a>(...) -> UpdateRiskAssessmentsSettingsNewDeviceResponseContent</code></summary>
+<details><summary><code>client.risk_assessments.settings.new_device.<a href="src/auth0/management/risk_assessments/settings/new_device/client.py#L62-L93">update</a>(...) -> UpdateRiskAssessmentsSettingsNewDeviceResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -37239,18 +35255,7 @@ Updates the risk assessment settings for the new device assessor
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.risk_assessments.settings.new_device.update(
-    remember_for=1,
-)
-
+client.risk_assessments.settings.new_device.update(...)
 ```
 </dd>
 </dl>
@@ -37286,7 +35291,7 @@ client.risk_assessments.settings.new_device.update(
 </details>
 
 ## Roles Groups
-<details><summary><code>client.roles.groups.<a href="src/auth0.management/roles/groups/client.py">get</a>(...) -> ListRoleGroupsResponseContent</code></summary>
+<details><summary><code>client.roles.groups.<a href="src/auth0/management/roles/groups/client.py#L31-L79">get</a>(...) -> ListRoleGroupsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -37313,20 +35318,7 @@ Lists the groups to which the specified role is assigned.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.groups.get(
-    id="id",
-    from_="from",
-    take=1,
-)
-
+client.roles.groups.get(...)
 ```
 </dd>
 </dl>
@@ -37377,7 +35369,7 @@ client.roles.groups.get(
 </dl>
 </details>
 
-<details><summary><code>client.roles.groups.<a href="src/auth0.management/roles/groups/client.py">create</a>(...)</code></summary>
+<details><summary><code>client.roles.groups.<a href="src/auth0/management/roles/groups/client.py#L81-L115">create</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -37404,21 +35396,7 @@ Assign one or more groups to a specified role.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.groups.create(
-    id="id",
-    groups=[
-        "groups"
-    ],
-)
-
+client.roles.groups.create(...)
 ```
 </dd>
 </dl>
@@ -37461,7 +35439,7 @@ client.roles.groups.create(
 </dl>
 </details>
 
-<details><summary><code>client.roles.groups.<a href="src/auth0.management/roles/groups/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.roles.groups.<a href="src/auth0/management/roles/groups/client.py#L117-L151">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -37488,21 +35466,7 @@ Unassign one or more groups from a specified role.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.groups.delete(
-    id="id",
-    groups=[
-        "groups"
-    ],
-)
-
+client.roles.groups.delete(...)
 ```
 </dd>
 </dl>
@@ -37546,7 +35510,7 @@ client.roles.groups.delete(
 </details>
 
 ## Roles Permissions
-<details><summary><code>client.roles.permissions.<a href="src/auth0.management/roles/permissions/client.py">list</a>(...) -> ListRolePermissionsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.roles.permissions.<a href="src/auth0/management/roles/permissions/client.py#L34-L89">list</a>(...) -> ListRolePermissionsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -37573,21 +35537,7 @@ Retrieve detailed list (name, description, resource server) of permissions grant
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.permissions.list(
-    id="id",
-    per_page=1,
-    page=1,
-    include_totals=True,
-)
-
+client.roles.permissions.list(...)
 ```
 </dd>
 </dl>
@@ -37646,7 +35596,7 @@ client.roles.permissions.list(
 </dl>
 </details>
 
-<details><summary><code>client.roles.permissions.<a href="src/auth0.management/roles/permissions/client.py">add</a>(...)</code></summary>
+<details><summary><code>client.roles.permissions.<a href="src/auth0/management/roles/permissions/client.py#L91-L134">add</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -37673,24 +35623,7 @@ Add one or more [permissions](https://auth0.com/docs/manage-users/access-control
 <dd>
 
 ```python
-from auth0.management import Auth0, PermissionRequestPayload
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.permissions.add(
-    id="id",
-    permissions=[
-        PermissionRequestPayload(
-            resource_server_identifier="resource_server_identifier",
-            permission_name="permission_name",
-        )
-    ],
-)
-
+client.roles.permissions.add(...)
 ```
 </dd>
 </dl>
@@ -37733,7 +35666,7 @@ client.roles.permissions.add(
 </dl>
 </details>
 
-<details><summary><code>client.roles.permissions.<a href="src/auth0.management/roles/permissions/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.roles.permissions.<a href="src/auth0/management/roles/permissions/client.py#L136-L179">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -37760,24 +35693,7 @@ Remove one or more [permissions](https://auth0.com/docs/manage-users/access-cont
 <dd>
 
 ```python
-from auth0.management import Auth0, PermissionRequestPayload
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.permissions.delete(
-    id="id",
-    permissions=[
-        PermissionRequestPayload(
-            resource_server_identifier="resource_server_identifier",
-            permission_name="permission_name",
-        )
-    ],
-)
-
+client.roles.permissions.delete(...)
 ```
 </dd>
 </dl>
@@ -37821,7 +35737,7 @@ client.roles.permissions.delete(
 </details>
 
 ## Roles Users
-<details><summary><code>client.roles.users.<a href="src/auth0.management/roles/users/client.py">list</a>(...) -> ListRoleUsersPaginatedResponseContent</code></summary>
+<details><summary><code>client.roles.users.<a href="src/auth0/management/roles/users/client.py#L31-L104">list</a>(...) -> ListRoleUsersPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -37866,21 +35782,7 @@ To search by checkpoint, use the following parameters:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.users.list(
-    id="id",
-    include_totals=True,
-    from_="from",
-    take=1,
-)
-
+client.roles.users.list(...)
 ```
 </dd>
 </dl>
@@ -37939,7 +35841,7 @@ client.roles.users.list(
 </dl>
 </details>
 
-<details><summary><code>client.roles.users.<a href="src/auth0.management/roles/users/client.py">assign</a>(...)</code></summary>
+<details><summary><code>client.roles.users.<a href="src/auth0/management/roles/users/client.py#L106-L142">assign</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -37968,21 +35870,7 @@ Assign one or more users to an existing user role. To learn more, review [Role-B
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.roles.users.assign(
-    id="id",
-    users=[
-        "users"
-    ],
-)
-
+client.roles.users.assign(...)
 ```
 </dd>
 </dl>
@@ -38026,7 +35914,7 @@ client.roles.users.assign(
 </details>
 
 ## SelfServiceProfiles CustomText
-<details><summary><code>client.self_service_profiles.custom_text.<a href="src/auth0.management/self_service_profiles/custom_text/client.py">list</a>(...) -> ListSelfServiceProfileCustomTextResponseContent</code></summary>
+<details><summary><code>client.self_service_profiles.custom_text.<a href="src/auth0/management/self_service_profiles/custom_text/client.py#L37-L81">list</a>(...) -> ListSelfServiceProfileCustomTextResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -38053,20 +35941,7 @@ Retrieves text customizations for a given self-service profile, language and Sel
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.self_service_profiles.custom_text.list(
-    id="id",
-    language="en",
-    page="get-started",
-)
-
+client.self_service_profiles.custom_text.list(...)
 ```
 </dd>
 </dl>
@@ -38117,7 +35992,7 @@ client.self_service_profiles.custom_text.list(
 </dl>
 </details>
 
-<details><summary><code>client.self_service_profiles.custom_text.<a href="src/auth0.management/self_service_profiles/custom_text/client.py">set</a>(...) -> SetSelfServiceProfileCustomTextResponseContent</code></summary>
+<details><summary><code>client.self_service_profiles.custom_text.<a href="src/auth0/management/self_service_profiles/custom_text/client.py#L83-L131">set</a>(...) -> SetSelfServiceProfileCustomTextResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -38144,23 +36019,7 @@ Updates text customizations for a given self-service profile, language and Self-
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.self_service_profiles.custom_text.set(
-    id="id",
-    language="en",
-    page="get-started",
-    request={
-        "key": "value"
-    },
-)
-
+client.self_service_profiles.custom_text.set(...)
 ```
 </dd>
 </dl>
@@ -38220,7 +36079,7 @@ client.self_service_profiles.custom_text.set(
 </details>
 
 ## SelfServiceProfiles SsoTicket
-<details><summary><code>client.self_service_profiles.sso_ticket.<a href="src/auth0.management/self_service_profiles/sso_ticket/client.py">create</a>(...) -> CreateSelfServiceProfileSsoTicketResponseContent</code></summary>
+<details><summary><code>client.self_service_profiles.sso_ticket.<a href="src/auth0/management/self_service_profiles/sso_ticket/client.py#L42-L128">create</a>(...) -> CreateSelfServiceProfileSsoTicketResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -38247,18 +36106,7 @@ Creates an access ticket to initiate the Self-Service Enterprise Configuration f
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.self_service_profiles.sso_ticket.create(
-    id="id",
-)
-
+client.self_service_profiles.sso_ticket.create(...)
 ```
 </dd>
 </dl>
@@ -38353,6 +36201,14 @@ client.self_service_profiles.sso_ticket.create(
 <dl>
 <dd>
 
+**universal_logout_config:** `typing.Optional[SelfServiceProfileSsoTicketUniversalLogoutConfig]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **enabled_features:** `typing.Optional[SelfServiceProfileSsoTicketEnabledFeatures]` 
     
 </dd>
@@ -38373,7 +36229,7 @@ client.self_service_profiles.sso_ticket.create(
 </dl>
 </details>
 
-<details><summary><code>client.self_service_profiles.sso_ticket.<a href="src/auth0.management/self_service_profiles/sso_ticket/client.py">revoke</a>(...)</code></summary>
+<details><summary><code>client.self_service_profiles.sso_ticket.<a href="src/auth0/management/self_service_profiles/sso_ticket/client.py#L130-L163">revoke</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -38401,19 +36257,7 @@ Clients should treat these `202` responses as an acknowledgment that the request
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.self_service_profiles.sso_ticket.revoke(
-    profile_id="profileId",
-    id="id",
-)
-
+client.self_service_profiles.sso_ticket.revoke(...)
 ```
 </dd>
 </dl>
@@ -38457,7 +36301,7 @@ client.self_service_profiles.sso_ticket.revoke(
 </details>
 
 ## Tenants Settings
-<details><summary><code>client.tenants.settings.<a href="src/auth0.management/tenants/settings/client.py">get</a>(...) -> GetTenantSettingsResponseContent</code></summary>
+<details><summary><code>client.tenants.settings.<a href="src/auth0/management/tenants/settings/client.py#L48-L87">get</a>(...) -> GetTenantSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -38484,19 +36328,7 @@ Retrieve tenant settings. A list of fields to include or exclude may also be spe
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.tenants.settings.get(
-    fields="fields",
-    include_fields=True,
-)
-
+client.tenants.settings.get(...)
 ```
 </dd>
 </dl>
@@ -38539,7 +36371,7 @@ client.tenants.settings.get(
 </dl>
 </details>
 
-<details><summary><code>client.tenants.settings.<a href="src/auth0.management/tenants/settings/client.py">update</a>(...) -> UpdateTenantSettingsResponseContent</code></summary>
+<details><summary><code>client.tenants.settings.<a href="src/auth0/management/tenants/settings/client.py#L89-L339">update</a>(...) -> UpdateTenantSettingsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -38566,16 +36398,7 @@ Update settings for a tenant.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.tenants.settings.update()
-
+client.tenants.settings.update(...)
 ```
 </dd>
 </dl>
@@ -38790,6 +36613,14 @@ client.tenants.settings.update()
 <dl>
 <dd>
 
+**access_token:** `typing.Optional[ResourceServerAccessToken]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **security_headers:** `typing.Optional[TenantSettingsNullableSecurityHeaders]` 
     
 </dd>
@@ -38870,6 +36701,14 @@ client.tenants.settings.update()
 <dl>
 <dd>
 
+**dpop_strict_refresh_token_binding:** `typing.Optional[bool]` — Enables strict DPoP refresh token binding per RFC 9449: all refresh tokens issued to public clients that present a DPoP proof are bound to the sender's key, and the binding is validated on every subsequent exchange. When disabled, DPoP refresh token binding may still apply for specific audiences for backwards compatibility.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **skip_non_verifiable_callback_uri_confirmation_prompt:** `typing.Optional[bool]` 
 
 Controls whether a confirmation prompt is shown during login flows when the redirect URI uses non-verifiable callback URIs (for example, a custom URI schema such as `myapp://`, or `localhost`).
@@ -38891,6 +36730,14 @@ See https://auth0.com/docs/secure/security-guidance/measures-against-app-imperso
 <dd>
 
 **client_id_metadata_document_supported:** `typing.Optional[bool]` — Whether the authorization server supports retrieving client metadata from a client_id URL.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**client_id_metadata_document_dynamic_registration_supported:** `typing.Optional[bool]` — Whether the authorization server supports registering clients dynamically from a client_id URL. Requires client_id_metadata_document_supported to be enabled.
     
 </dd>
 </dl>
@@ -38951,7 +36798,7 @@ See https://auth0.com/docs/secure/security-guidance/measures-against-app-imperso
 </details>
 
 ## Users AuthenticationMethods
-<details><summary><code>client.users.authentication_methods.<a href="src/auth0.management/users/authentication_methods/client.py">list</a>(...) -> ListUserAuthenticationMethodsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.users.authentication_methods.<a href="src/auth0/management/users/authentication_methods/client.py#L41-L96">list</a>(...) -> ListUserAuthenticationMethodsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -38978,21 +36825,7 @@ Retrieve detailed list of authentication methods associated with a specified use
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.authentication_methods.list(
-    id="id",
-    page=1,
-    per_page=1,
-    include_totals=True,
-)
-
+client.users.authentication_methods.list(...)
 ```
 </dd>
 </dl>
@@ -39051,7 +36884,7 @@ client.users.authentication_methods.list(
 </dl>
 </details>
 
-<details><summary><code>client.users.authentication_methods.<a href="src/auth0.management/users/authentication_methods/client.py">create</a>(...) -> CreateUserAuthenticationMethodResponseContent</code></summary>
+<details><summary><code>client.users.authentication_methods.<a href="src/auth0/management/users/authentication_methods/client.py#L98-L213">create</a>(...) -> CreateUserAuthenticationMethodResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -39078,19 +36911,7 @@ Create an authentication method. Authentication methods created via this endpoin
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.authentication_methods.create(
-    id="id",
-    type="phone",
-)
-
+client.users.authentication_methods.create(...)
 ```
 </dd>
 </dl>
@@ -39253,7 +37074,7 @@ client.users.authentication_methods.create(
 </dl>
 </details>
 
-<details><summary><code>client.users.authentication_methods.<a href="src/auth0.management/users/authentication_methods/client.py">set</a>(...) -> typing.List[SetUserAuthenticationMethodResponseContent]</code></summary>
+<details><summary><code>client.users.authentication_methods.<a href="src/auth0/management/users/authentication_methods/client.py#L215-L259">set</a>(...) -> typing.List[SetUserAuthenticationMethodResponseContent]</code></summary>
 <dl>
 <dd>
 
@@ -39282,23 +37103,7 @@ Replace the specified user <a href="https://auth0.com/docs/secure/multi-factor-a
 <dd>
 
 ```python
-from auth0.management import Auth0, SetUserAuthenticationMethods
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.authentication_methods.set(
-    id="id",
-    request=[
-        SetUserAuthenticationMethods(
-            type="phone",
-        )
-    ],
-)
-
+client.users.authentication_methods.set(...)
 ```
 </dd>
 </dl>
@@ -39341,7 +37146,7 @@ client.users.authentication_methods.set(
 </dl>
 </details>
 
-<details><summary><code>client.users.authentication_methods.<a href="src/auth0.management/users/authentication_methods/client.py">delete_all</a>(...)</code></summary>
+<details><summary><code>client.users.authentication_methods.<a href="src/auth0/management/users/authentication_methods/client.py#L261-L289">delete_all</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -39368,18 +37173,7 @@ Remove all authentication methods (i.e., enrolled MFA factors) from the specifie
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.authentication_methods.delete_all(
-    id="id",
-)
-
+client.users.authentication_methods.delete_all(...)
 ```
 </dd>
 </dl>
@@ -39414,7 +37208,7 @@ client.users.authentication_methods.delete_all(
 </dl>
 </details>
 
-<details><summary><code>client.users.authentication_methods.<a href="src/auth0.management/users/authentication_methods/client.py">get</a>(...) -> GetUserAuthenticationMethodResponseContent</code></summary>
+<details><summary><code>client.users.authentication_methods.<a href="src/auth0/management/users/authentication_methods/client.py#L291-L324">get</a>(...) -> GetUserAuthenticationMethodResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -39427,19 +37221,7 @@ client.users.authentication_methods.delete_all(
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.authentication_methods.get(
-    id="id",
-    authentication_method_id="authentication_method_id",
-)
-
+client.users.authentication_methods.get(...)
 ```
 </dd>
 </dl>
@@ -39482,7 +37264,7 @@ client.users.authentication_methods.get(
 </dl>
 </details>
 
-<details><summary><code>client.users.authentication_methods.<a href="src/auth0.management/users/authentication_methods/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.users.authentication_methods.<a href="src/auth0/management/users/authentication_methods/client.py#L326-L360">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -39509,19 +37291,7 @@ Remove the authentication method with the given ID from the specified user. For 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.authentication_methods.delete(
-    id="id",
-    authentication_method_id="authentication_method_id",
-)
-
+client.users.authentication_methods.delete(...)
 ```
 </dd>
 </dl>
@@ -39564,7 +37334,7 @@ client.users.authentication_methods.delete(
 </dl>
 </details>
 
-<details><summary><code>client.users.authentication_methods.<a href="src/auth0.management/users/authentication_methods/client.py">update</a>(...) -> UpdateUserAuthenticationMethodResponseContent</code></summary>
+<details><summary><code>client.users.authentication_methods.<a href="src/auth0/management/users/authentication_methods/client.py#L362-L415">update</a>(...) -> UpdateUserAuthenticationMethodResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -39591,19 +37361,7 @@ Modify the authentication method with the given ID from the specified user. For 
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.authentication_methods.update(
-    id="id",
-    authentication_method_id="authentication_method_id",
-)
-
+client.users.authentication_methods.update(...)
 ```
 </dd>
 </dl>
@@ -39663,7 +37421,7 @@ client.users.authentication_methods.update(
 </details>
 
 ## Users Authenticators
-<details><summary><code>client.users.authenticators.<a href="src/auth0.management/users/authenticators/client.py">delete_all</a>(...)</code></summary>
+<details><summary><code>client.users.authenticators.<a href="src/auth0/management/users/authenticators/client.py#L25-L53">delete_all</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -39690,18 +37448,7 @@ Remove all authenticators registered to a given user ID, such as OTP, email, pho
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.authenticators.delete_all(
-    id="id",
-)
-
+client.users.authenticators.delete_all(...)
 ```
 </dd>
 </dl>
@@ -39737,7 +37484,7 @@ client.users.authenticators.delete_all(
 </details>
 
 ## Users ConnectedAccounts
-<details><summary><code>client.users.connected_accounts.<a href="src/auth0.management/users/connected_accounts/client.py">list</a>(...) -> ListUserConnectedAccountsResponseContent</code></summary>
+<details><summary><code>client.users.connected_accounts.<a href="src/auth0/management/users/connected_accounts/client.py#L28-L76">list</a>(...) -> ListUserConnectedAccountsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -39764,20 +37511,7 @@ Retrieve all connected accounts associated with the user.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.connected_accounts.list(
-    id="id",
-    from_="from",
-    take=1,
-)
-
+client.users.connected_accounts.list(...)
 ```
 </dd>
 </dl>
@@ -39829,7 +37563,7 @@ client.users.connected_accounts.list(
 </details>
 
 ## Users EffectivePermissions
-<details><summary><code>client.users.effective_permissions.<a href="src/auth0.management/users/effective_permissions/client.py">list</a>(...) -> ListUserEffectivePermissionsResponseContent</code></summary>
+<details><summary><code>client.users.effective_permissions.<a href="src/auth0/management/users/effective_permissions/client.py#L35-L94">list</a>(...) -> ListUserEffectivePermissionsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -39856,21 +37590,7 @@ Returns the list of effective permissions for a user, taking into account permis
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.effective_permissions.list(
-    id="id",
-    from_="from",
-    take=1,
-    resource_server_identifier="resource_server_identifier",
-)
-
+client.users.effective_permissions.list(...)
 ```
 </dd>
 </dl>
@@ -39930,7 +37650,7 @@ client.users.effective_permissions.list(
 </details>
 
 ## Users EffectiveRoles
-<details><summary><code>client.users.effective_roles.<a href="src/auth0.management/users/effective_roles/client.py">list</a>(...) -> ListUserEffectiveRolesResponseContent</code></summary>
+<details><summary><code>client.users.effective_roles.<a href="src/auth0/management/users/effective_roles/client.py#L35-L83">list</a>(...) -> ListUserEffectiveRolesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -39957,20 +37677,7 @@ Retrieve detailed list of effective roles for a user, including roles assigned d
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.effective_roles.list(
-    id="id",
-    from_="from",
-    take=1,
-)
-
+client.users.effective_roles.list(...)
 ```
 </dd>
 </dl>
@@ -40022,7 +37729,7 @@ client.users.effective_roles.list(
 </details>
 
 ## Users Enrollments
-<details><summary><code>client.users.enrollments.<a href="src/auth0.management/users/enrollments/client.py">get</a>(...) -> typing.List[UsersEnrollment]</code></summary>
+<details><summary><code>client.users.enrollments.<a href="src/auth0/management/users/enrollments/client.py#L26-L55">get</a>(...) -> typing.List[UsersEnrollment]</code></summary>
 <dl>
 <dd>
 
@@ -40049,18 +37756,7 @@ Retrieve the first [multi-factor authentication](https://auth0.com/docs/secure/m
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.enrollments.get(
-    id="id",
-)
-
+client.users.enrollments.get(...)
 ```
 </dd>
 </dl>
@@ -40096,7 +37792,7 @@ client.users.enrollments.get(
 </details>
 
 ## Users Groups
-<details><summary><code>client.users.groups.<a href="src/auth0.management/users/groups/client.py">get</a>(...) -> GetUserGroupsPaginatedResponseContent</code></summary>
+<details><summary><code>client.users.groups.<a href="src/auth0/management/users/groups/client.py#L28-L99">get</a>(...) -> GetUserGroupsPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -40123,23 +37819,7 @@ List all groups to which this user belongs.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.groups.get(
-    id="id",
-    fields="fields",
-    include_fields=True,
-    include_totals=True,
-    from_="from",
-    take=1,
-)
-
+client.users.groups.get(...)
 ```
 </dd>
 </dl>
@@ -40178,7 +37858,7 @@ client.users.groups.get(
 <dl>
 <dd>
 
-**include_totals:** `typing.Optional[bool]` — Return results inside an object that contains the total result count (true) or as a direct array of results (false, default).
+**include_totals:** `typing.Optional[bool]` — Return results inside an object that contains the total result count (true) or as a direct array of results (false, default). The returned total reflects at most 1,000 results.
     
 </dd>
 </dl>
@@ -40215,7 +37895,7 @@ client.users.groups.get(
 </details>
 
 ## Users Identities
-<details><summary><code>client.users.identities.<a href="src/auth0.management/users/identities/client.py">link</a>(...) -> typing.List[UserIdentity]</code></summary>
+<details><summary><code>client.users.identities.<a href="src/auth0/management/users/identities/client.py#L32-L117">link</a>(...) -> typing.List[UserIdentity]</code></summary>
 <dl>
 <dd>
 
@@ -40270,18 +37950,7 @@ Note: There are two ways of invoking the endpoint:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.identities.link(
-    id="id",
-)
-
+client.users.identities.link(...)
 ```
 </dd>
 </dl>
@@ -40348,7 +38017,7 @@ client.users.identities.link(
 </dl>
 </details>
 
-<details><summary><code>client.users.identities.<a href="src/auth0.management/users/identities/client.py">delete</a>(...) -> DeleteUserIdentityResponseContent</code></summary>
+<details><summary><code>client.users.identities.<a href="src/auth0/management/users/identities/client.py#L119-L165">delete</a>(...) -> DeleteUserIdentityResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -40377,20 +38046,7 @@ Unlinking the secondary account removes it from the identities array of the targ
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.identities.delete(
-    id="id",
-    provider="ad",
-    user_id="user_id",
-)
-
+client.users.identities.delete(...)
 ```
 </dd>
 </dl>
@@ -40442,7 +38098,7 @@ client.users.identities.delete(
 </details>
 
 ## Users Logs
-<details><summary><code>client.users.logs.<a href="src/auth0.management/users/logs/client.py">list</a>(...) -> UserListLogOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.users.logs.<a href="src/auth0/management/users/logs/client.py#L28-L94">list</a>(...) -> UserListLogOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -40475,22 +38131,7 @@ Auth0 <a href="https://auth0.com/docs/logs/retrieve-log-events-using-mgmt-api#li
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.logs.list(
-    id="id",
-    page=1,
-    per_page=1,
-    sort="sort",
-    include_totals=True,
-)
-
+client.users.logs.list(...)
 ```
 </dd>
 </dl>
@@ -40558,7 +38199,7 @@ client.users.logs.list(
 </details>
 
 ## Users Multifactor
-<details><summary><code>client.users.multifactor.<a href="src/auth0.management/users/multifactor/client.py">invalidate_remember_browser</a>(...)</code></summary>
+<details><summary><code>client.users.multifactor.<a href="src/auth0/management/users/multifactor/client.py#L26-L54">invalidate_remember_browser</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -40585,18 +38226,7 @@ Invalidate all remembered browsers across all [authentication factors](https://a
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.multifactor.invalidate_remember_browser(
-    id="id",
-)
-
+client.users.multifactor.invalidate_remember_browser(...)
 ```
 </dd>
 </dl>
@@ -40631,7 +38261,7 @@ client.users.multifactor.invalidate_remember_browser(
 </dl>
 </details>
 
-<details><summary><code>client.users.multifactor.<a href="src/auth0.management/users/multifactor/client.py">delete_provider</a>(...)</code></summary>
+<details><summary><code>client.users.multifactor.<a href="src/auth0/management/users/multifactor/client.py#L56-L90">delete_provider</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -40658,19 +38288,7 @@ Remove a [multifactor](https://auth0.com/docs/multifactor-authentication) authen
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.multifactor.delete_provider(
-    id="id",
-    provider="duo",
-)
-
+client.users.multifactor.delete_provider(...)
 ```
 </dd>
 </dl>
@@ -40714,7 +38332,7 @@ client.users.multifactor.delete_provider(
 </details>
 
 ## Users Organizations
-<details><summary><code>client.users.organizations.<a href="src/auth0.management/users/organizations/client.py">list</a>(...) -> ListUserOrganizationsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.users.organizations.<a href="src/auth0/management/users/organizations/client.py#L30-L101">list</a>(...) -> ListUserOrganizationsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -40757,21 +38375,7 @@ To search by checkpoint, use the following parameters:
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.organizations.list(
-    id="id",
-    page=1,
-    per_page=1,
-    include_totals=True,
-)
-
+client.users.organizations.list(...)
 ```
 </dd>
 </dl>
@@ -40831,7 +38435,7 @@ client.users.organizations.list(
 </details>
 
 ## Users Permissions
-<details><summary><code>client.users.permissions.<a href="src/auth0.management/users/permissions/client.py">list</a>(...) -> ListUserPermissionsOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.users.permissions.<a href="src/auth0/management/users/permissions/client.py#L34-L91">list</a>(...) -> ListUserPermissionsOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -40860,21 +38464,7 @@ Retrieve all permissions associated with the user.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.permissions.list(
-    id="id",
-    per_page=1,
-    page=1,
-    include_totals=True,
-)
-
+client.users.permissions.list(...)
 ```
 </dd>
 </dl>
@@ -40933,7 +38523,7 @@ client.users.permissions.list(
 </dl>
 </details>
 
-<details><summary><code>client.users.permissions.<a href="src/auth0.management/users/permissions/client.py">create</a>(...)</code></summary>
+<details><summary><code>client.users.permissions.<a href="src/auth0/management/users/permissions/client.py#L93-L136">create</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -40960,24 +38550,7 @@ Assign permissions to a user.
 <dd>
 
 ```python
-from auth0.management import Auth0, PermissionRequestPayload
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.permissions.create(
-    id="id",
-    permissions=[
-        PermissionRequestPayload(
-            resource_server_identifier="resource_server_identifier",
-            permission_name="permission_name",
-        )
-    ],
-)
-
+client.users.permissions.create(...)
 ```
 </dd>
 </dl>
@@ -41020,7 +38593,7 @@ client.users.permissions.create(
 </dl>
 </details>
 
-<details><summary><code>client.users.permissions.<a href="src/auth0.management/users/permissions/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.users.permissions.<a href="src/auth0/management/users/permissions/client.py#L138-L181">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -41047,24 +38620,7 @@ Remove permissions from a user.
 <dd>
 
 ```python
-from auth0.management import Auth0, PermissionRequestPayload
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.permissions.delete(
-    id="id",
-    permissions=[
-        PermissionRequestPayload(
-            resource_server_identifier="resource_server_identifier",
-            permission_name="permission_name",
-        )
-    ],
-)
-
+client.users.permissions.delete(...)
 ```
 </dd>
 </dl>
@@ -41108,7 +38664,7 @@ client.users.permissions.delete(
 </details>
 
 ## Users RiskAssessments
-<details><summary><code>client.users.risk_assessments.<a href="src/auth0.management/users/risk_assessments/client.py">clear</a>(...)</code></summary>
+<details><summary><code>client.users.risk_assessments.<a href="src/auth0/management/users/risk_assessments/client.py#L29-L74">clear</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -41135,22 +38691,7 @@ Clear risk assessment assessors for a specific user
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.risk_assessments.clear(
-    id="id",
-    connection="connection",
-    assessors=[
-        "new-device"
-    ],
-)
-
+client.users.risk_assessments.clear(...)
 ```
 </dd>
 </dl>
@@ -41202,7 +38743,7 @@ client.users.risk_assessments.clear(
 </details>
 
 ## Users Roles
-<details><summary><code>client.users.roles.<a href="src/auth0.management/users/roles/client.py">list</a>(...) -> ListUserRolesOffsetPaginatedResponseContent</code></summary>
+<details><summary><code>client.users.roles.<a href="src/auth0/management/users/roles/client.py#L31-L90">list</a>(...) -> ListUserRolesOffsetPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -41233,21 +38774,7 @@ Retrieve detailed list of all user roles currently assigned to a user.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.roles.list(
-    id="id",
-    per_page=1,
-    page=1,
-    include_totals=True,
-)
-
+client.users.roles.list(...)
 ```
 </dd>
 </dl>
@@ -41306,7 +38833,7 @@ client.users.roles.list(
 </dl>
 </details>
 
-<details><summary><code>client.users.roles.<a href="src/auth0.management/users/roles/client.py">assign</a>(...)</code></summary>
+<details><summary><code>client.users.roles.<a href="src/auth0/management/users/roles/client.py#L92-L128">assign</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -41335,21 +38862,7 @@ Assign one or more existing user roles to a user. For more information, review [
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.roles.assign(
-    id="id",
-    roles=[
-        "roles"
-    ],
-)
-
+client.users.roles.assign(...)
 ```
 </dd>
 </dl>
@@ -41392,7 +38905,7 @@ client.users.roles.assign(
 </dl>
 </details>
 
-<details><summary><code>client.users.roles.<a href="src/auth0.management/users/roles/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.users.roles.<a href="src/auth0/management/users/roles/client.py#L130-L166">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -41421,21 +38934,7 @@ Remove one or more specified user roles assigned to a user.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.roles.delete(
-    id="id",
-    roles=[
-        "roles"
-    ],
-)
-
+client.users.roles.delete(...)
 ```
 </dd>
 </dl>
@@ -41479,7 +38978,7 @@ client.users.roles.delete(
 </details>
 
 ## Users RefreshToken
-<details><summary><code>client.users.refresh_token.<a href="src/auth0.management/users/refresh_token/client.py">list</a>(...) -> ListRefreshTokensPaginatedResponseContent</code></summary>
+<details><summary><code>client.users.refresh_token.<a href="src/auth0/management/users/refresh_token/client.py#L28-L83">list</a>(...) -> ListRefreshTokensPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -41506,21 +39005,7 @@ Retrieve details for a user's refresh tokens.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.refresh_token.list(
-    user_id="user_id",
-    include_totals=True,
-    from_="from",
-    take=1,
-)
-
+client.users.refresh_token.list(...)
 ```
 </dd>
 </dl>
@@ -41579,7 +39064,7 @@ client.users.refresh_token.list(
 </dl>
 </details>
 
-<details><summary><code>client.users.refresh_token.<a href="src/auth0.management/users/refresh_token/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.users.refresh_token.<a href="src/auth0/management/users/refresh_token/client.py#L85-L113">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -41606,18 +39091,7 @@ Delete all refresh tokens for a user.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.refresh_token.delete(
-    user_id="user_id",
-)
-
+client.users.refresh_token.delete(...)
 ```
 </dd>
 </dl>
@@ -41653,7 +39127,7 @@ client.users.refresh_token.delete(
 </details>
 
 ## Users Sessions
-<details><summary><code>client.users.sessions.<a href="src/auth0.management/users/sessions/client.py">list</a>(...) -> ListUserSessionsPaginatedResponseContent</code></summary>
+<details><summary><code>client.users.sessions.<a href="src/auth0/management/users/sessions/client.py#L28-L83">list</a>(...) -> ListUserSessionsPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -41680,21 +39154,7 @@ Retrieve details for a user's sessions.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.sessions.list(
-    user_id="user_id",
-    include_totals=True,
-    from_="from",
-    take=1,
-)
-
+client.users.sessions.list(...)
 ```
 </dd>
 </dl>
@@ -41753,7 +39213,7 @@ client.users.sessions.list(
 </dl>
 </details>
 
-<details><summary><code>client.users.sessions.<a href="src/auth0.management/users/sessions/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.users.sessions.<a href="src/auth0/management/users/sessions/client.py#L85-L113">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -41780,18 +39240,7 @@ Delete all sessions for a user.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.sessions.delete(
-    user_id="user_id",
-)
-
+client.users.sessions.delete(...)
 ```
 </dd>
 </dl>
@@ -41827,7 +39276,7 @@ client.users.sessions.delete(
 </details>
 
 ## Users EffectivePermissions Sources Roles
-<details><summary><code>client.users.effective_permissions.sources.roles.<a href="src/auth0.management/users/effective_permissions/sources/roles/client.py">list</a>(...) -> ListUserEffectivePermissionRoleSourcesResponseContent</code></summary>
+<details><summary><code>client.users.effective_permissions.sources.roles.<a href="src/auth0/management/users/effective_permissions/sources/roles/client.py#L32-L99">list</a>(...) -> ListUserEffectivePermissionRoleSourcesResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -41854,22 +39303,7 @@ Lists the roles which grant the user a given permission, including roles assigne
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.effective_permissions.sources.roles.list(
-    id="id",
-    from_="from",
-    take=1,
-    resource_server_identifier="resource_server_identifier",
-    permission_name="permission_name",
-)
-
+client.users.effective_permissions.sources.roles.list(...)
 ```
 </dd>
 </dl>
@@ -41937,7 +39371,7 @@ client.users.effective_permissions.sources.roles.list(
 </details>
 
 ## Users EffectiveRoles Sources Groups
-<details><summary><code>client.users.effective_roles.sources.groups.<a href="src/auth0.management/users/effective_roles/sources/groups/client.py">list</a>(...) -> ListUserRoleSourceGroupsResponseContent</code></summary>
+<details><summary><code>client.users.effective_roles.sources.groups.<a href="src/auth0/management/users/effective_roles/sources/groups/client.py#L28-L81">list</a>(...) -> ListUserRoleSourceGroupsResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -41964,21 +39398,7 @@ Lists the groups that grant a user a specific role.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.users.effective_roles.sources.groups.list(
-    id="id",
-    role_id="role_id",
-    from_="from",
-    take=1,
-)
-
+client.users.effective_roles.sources.groups.list(...)
 ```
 </dd>
 </dl>
@@ -42038,7 +39458,7 @@ client.users.effective_roles.sources.groups.list(
 </details>
 
 ## VerifiableCredentials Verification Templates
-<details><summary><code>client.verifiable_credentials.verification.templates.<a href="src/auth0.management/verifiable_credentials/verification/templates/client.py">list</a>(...) -> ListVerifiableCredentialTemplatesPaginatedResponseContent</code></summary>
+<details><summary><code>client.verifiable_credentials.verification.templates.<a href="src/auth0/management/verifiable_credentials/verification/templates/client.py#L41-L84">list</a>(...) -> ListVerifiableCredentialTemplatesPaginatedResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -42065,19 +39485,7 @@ List verifiable credential templates.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.verifiable_credentials.verification.templates.list(
-    from_="from",
-    take=1,
-)
-
+client.verifiable_credentials.verification.templates.list(...)
 ```
 </dd>
 </dl>
@@ -42120,7 +39528,7 @@ client.verifiable_credentials.verification.templates.list(
 </dl>
 </details>
 
-<details><summary><code>client.verifiable_credentials.verification.templates.<a href="src/auth0.management/verifiable_credentials/verification/templates/client.py">create</a>(...) -> CreateVerifiableCredentialTemplateResponseContent</code></summary>
+<details><summary><code>client.verifiable_credentials.verification.templates.<a href="src/auth0/management/verifiable_credentials/verification/templates/client.py#L86-L155">create</a>(...) -> CreateVerifiableCredentialTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -42147,26 +39555,7 @@ Create a verifiable credential template.
 <dd>
 
 ```python
-from auth0.management import Auth0, MdlPresentationRequest, MdlPresentationRequestProperties, MdlPresentationProperties
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.verifiable_credentials.verification.templates.create(
-    name="name",
-    type="type",
-    dialect="dialect",
-    presentation=MdlPresentationRequest(
-        org_iso_18013_5_1_m_dl=MdlPresentationRequestProperties(
-            org_iso_18013_5_1=MdlPresentationProperties(),
-        ),
-    ),
-    well_known_trusted_issuers="well_known_trusted_issuers",
-)
-
+client.verifiable_credentials.verification.templates.create(...)
 ```
 </dd>
 </dl>
@@ -42241,7 +39630,7 @@ client.verifiable_credentials.verification.templates.create(
 </dl>
 </details>
 
-<details><summary><code>client.verifiable_credentials.verification.templates.<a href="src/auth0.management/verifiable_credentials/verification/templates/client.py">get</a>(...) -> GetVerifiableCredentialTemplateResponseContent</code></summary>
+<details><summary><code>client.verifiable_credentials.verification.templates.<a href="src/auth0/management/verifiable_credentials/verification/templates/client.py#L157-L188">get</a>(...) -> GetVerifiableCredentialTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -42268,18 +39657,7 @@ Get a verifiable credential template.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.verifiable_credentials.verification.templates.get(
-    id="id",
-)
-
+client.verifiable_credentials.verification.templates.get(...)
 ```
 </dd>
 </dl>
@@ -42314,7 +39692,7 @@ client.verifiable_credentials.verification.templates.get(
 </dl>
 </details>
 
-<details><summary><code>client.verifiable_credentials.verification.templates.<a href="src/auth0.management/verifiable_credentials/verification/templates/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.verifiable_credentials.verification.templates.<a href="src/auth0/management/verifiable_credentials/verification/templates/client.py#L190-L218">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -42341,18 +39719,7 @@ Delete a verifiable credential template.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.verifiable_credentials.verification.templates.delete(
-    id="id",
-)
-
+client.verifiable_credentials.verification.templates.delete(...)
 ```
 </dd>
 </dl>
@@ -42387,7 +39754,7 @@ client.verifiable_credentials.verification.templates.delete(
 </dl>
 </details>
 
-<details><summary><code>client.verifiable_credentials.verification.templates.<a href="src/auth0.management/verifiable_credentials/verification/templates/client.py">update</a>(...) -> UpdateVerifiableCredentialTemplateResponseContent</code></summary>
+<details><summary><code>client.verifiable_credentials.verification.templates.<a href="src/auth0/management/verifiable_credentials/verification/templates/client.py#L220-L281">update</a>(...) -> UpdateVerifiableCredentialTemplateResponseContent</code></summary>
 <dl>
 <dd>
 
@@ -42414,18 +39781,7 @@ Update a verifiable credential template.
 <dd>
 
 ```python
-from auth0.management import Auth0
-from auth0.management.environment import Auth0Environment
-
-client = Auth0(
-    token="<token>",
-    environment=Auth0Environment.DEFAULT,
-)
-
-client.verifiable_credentials.verification.templates.update(
-    id="id",
-)
-
+client.verifiable_credentials.verification.templates.update(...)
 ```
 </dd>
 </dl>

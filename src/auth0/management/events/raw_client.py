@@ -110,6 +110,8 @@ class RawEventsClient:
                             for _sse in _event_source.iter_sse():
                                 if _sse.data == None:
                                     return
+                                if len(_sse.data) == 0:
+                                    continue
                                 if _sse.event == "connection.created":
                                     try:
                                         yield typing.cast(
@@ -571,6 +573,8 @@ class AsyncRawEventsClient:
                             async for _sse in _event_source.aiter_sse():
                                 if _sse.data == None:
                                     return
+                                if len(_sse.data) == 0:
+                                    continue
                                 if _sse.event == "connection.created":
                                     try:
                                         yield typing.cast(

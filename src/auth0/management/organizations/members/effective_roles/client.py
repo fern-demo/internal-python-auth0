@@ -82,10 +82,10 @@ class EffectiveRolesClient:
             take=1,
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(id, user_id, from_=from_, take=take, request_options=request_options)
 
@@ -168,11 +168,10 @@ class AsyncEffectiveRolesClient:
                 take=1,
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())

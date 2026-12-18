@@ -71,7 +71,7 @@ class EventsClient:
             event_type=["connection.created"],
         )
         for chunk in response:
-            yield chunk
+            print(chunk)
         """
         with self._raw_client.subscribe(
             from_=from_, from_timestamp=from_timestamp, event_type=event_type, request_options=request_options
@@ -140,13 +140,13 @@ class AsyncEventsClient:
 
 
         async def main() -> None:
-            response = await client.events.subscribe(
+            response = client.events.subscribe(
                 from_="from",
                 from_timestamp="from_timestamp",
                 event_type=["connection.created"],
             )
             async for chunk in response:
-                yield chunk
+                print(chunk)
 
 
         asyncio.run(main())

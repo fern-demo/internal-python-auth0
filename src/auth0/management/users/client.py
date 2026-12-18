@@ -8,8 +8,10 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
 from ..types.app_metadata import AppMetadata
+from ..types.consent_signing_key import ConsentSigningKey
 from ..types.create_user_response_content import CreateUserResponseContent
 from ..types.get_user_response_content import GetUserResponseContent
+from ..types.list_user_consent_signing_keys_response_content import ListUserConsentSigningKeysResponseContent
 from ..types.list_users_offset_paginated_response_content import ListUsersOffsetPaginatedResponseContent
 from ..types.regenerate_users_recovery_code_response_content import RegenerateUsersRecoveryCodeResponseContent
 from ..types.search_engine_versions_enum import SearchEngineVersionsEnum
@@ -87,24 +89,22 @@ class UsersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[UserResponseSchema, ListUsersOffsetPaginatedResponseContent]:
         """
-        Retrieve details of users. It is possible to:
+        This endpoint retrieves details of users. It's best suited to interactive, best-effort search and lookups where slightly stale results are acceptable. With it, you can:
 
-        - Specify a search criteria for users
+        - Specify search criteria for users
         - Sort the users to be returned
         - Select the fields to be returned
         - Specify the number of users to retrieve per page and the page index
 
+        This endpoint is **not suited for use in critical paths**. It is eventually consistent and runs under a short (~2 second) query time limit, so results can be stale and heavy queries can return a 503.
 
+        - Do not use this endpoint for authentication, account linking, or logic inside login-flow Actions. Instead, [look users up directly by ID or email](https://auth0.com/docs/manage-users/user-search/get-users-by-id-or-email#management-api) to get their current state.
+        - Do not use this endpoint to keep an external system in sync with user data. Instead, subscribe to [Event Streams](https://auth0.com/docs/customize/events/sync-data-across-systems) to receive every change as it happens.
+        - Do not use this endpoint to enumerate or export your entire user base. Instead, run a [bulk user export](https://auth0.com/docs/manage-users/user-migration/bulk-user-exports) to retrieve the full set.
 
-        The `q` query parameter can be used to get users that match the specified criteria [using query string syntax.](https://auth0.com/docs/users/search/v3/query-syntax)
+        Use the `q` query parameter to match users with [query string syntax](https://auth0.com/docs/manage-users/user-search/user-search-query-syntax). For full instructions and guidance, see [How to List and Search Users](https://auth0.com/docs/manage-users/user-search/list-and-search-users).
 
-        [Learn more about searching for users.](https://auth0.com/docs/users/search/v3)
-
-        Read about [best practices](https://auth0.com/docs/users/search/best-practices) when working with the API endpoints for retrieving users.
-
-
-
-        Auth0 limits the number of users you can return. If you exceed this threshold, please redefine your search, use the [export job](https://auth0.com/docs/api/management/v2#!/Jobs/post_users_exports), or the [User Import / Export](https://auth0.com/docs/extensions/user-import-export) extension.
+        For efficient queries, prefer indexed top-level fields and exact matches. Certain kinds of queries can be slow and may time out, such as filtering on freeform or multi-value fields (like user-defined attributes in `app_metadata` or `user_metadata`) or using leading wildcards.
 
         Parameters
         ----------
@@ -166,10 +166,10 @@ class UsersClient:
             primary_order=True,
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(
             page=page,
@@ -653,6 +653,112 @@ class UsersClient:
         )
         return _response.data
 
+    def list_consent_signing_keys(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ListUserConsentSigningKeysResponseContent:
+        """
+        Retrieve all consent signing keys registered for a user. Returns an empty `keys` array when the user has no keys registered.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the user.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListUserConsentSigningKeysResponseContent
+            The user's consent signing keys were returned.
+
+        Examples
+        --------
+        from auth0 import Auth0
+
+        client = Auth0(
+            token="YOUR_TOKEN",
+        )
+        client.users.list_consent_signing_keys(
+            id="id",
+        )
+        """
+        _response = self._raw_client.list_consent_signing_keys(id, request_options=request_options)
+        return _response.data
+
+    def get_consent_signing_key(
+        self, id: str, kid: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ConsentSigningKey:
+        """
+        Retrieve a single consent signing key for a user by its key identifier (kid). Returns 404 if the key does not exist.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the user.
+
+        kid : str
+            The key identifier of the consent signing key.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConsentSigningKey
+            The consent signing key was returned.
+
+        Examples
+        --------
+        from auth0 import Auth0
+
+        client = Auth0(
+            token="YOUR_TOKEN",
+        )
+        client.users.get_consent_signing_key(
+            id="id",
+            kid="kid",
+        )
+        """
+        _response = self._raw_client.get_consent_signing_key(id, kid, request_options=request_options)
+        return _response.data
+
+    def delete_consent_signing_key(
+        self, id: str, kid: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Remove a single consent signing key for a user by its key identifier (kid). The operation is idempotent and returns 204 whether or not the key existed.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the user.
+
+        kid : str
+            The key identifier of the consent signing key.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from auth0 import Auth0
+
+        client = Auth0(
+            token="YOUR_TOKEN",
+        )
+        client.users.delete_consent_signing_key(
+            id="id",
+            kid="kid",
+        )
+        """
+        _response = self._raw_client.delete_consent_signing_key(id, kid, request_options=request_options)
+        return _response.data
+
     def regenerate_recovery_code(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> RegenerateUsersRecoveryCodeResponseContent:
@@ -908,24 +1014,22 @@ class AsyncUsersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[UserResponseSchema, ListUsersOffsetPaginatedResponseContent]:
         """
-        Retrieve details of users. It is possible to:
+        This endpoint retrieves details of users. It's best suited to interactive, best-effort search and lookups where slightly stale results are acceptable. With it, you can:
 
-        - Specify a search criteria for users
+        - Specify search criteria for users
         - Sort the users to be returned
         - Select the fields to be returned
         - Specify the number of users to retrieve per page and the page index
 
+        This endpoint is **not suited for use in critical paths**. It is eventually consistent and runs under a short (~2 second) query time limit, so results can be stale and heavy queries can return a 503.
 
+        - Do not use this endpoint for authentication, account linking, or logic inside login-flow Actions. Instead, [look users up directly by ID or email](https://auth0.com/docs/manage-users/user-search/get-users-by-id-or-email#management-api) to get their current state.
+        - Do not use this endpoint to keep an external system in sync with user data. Instead, subscribe to [Event Streams](https://auth0.com/docs/customize/events/sync-data-across-systems) to receive every change as it happens.
+        - Do not use this endpoint to enumerate or export your entire user base. Instead, run a [bulk user export](https://auth0.com/docs/manage-users/user-migration/bulk-user-exports) to retrieve the full set.
 
-        The `q` query parameter can be used to get users that match the specified criteria [using query string syntax.](https://auth0.com/docs/users/search/v3/query-syntax)
+        Use the `q` query parameter to match users with [query string syntax](https://auth0.com/docs/manage-users/user-search/user-search-query-syntax). For full instructions and guidance, see [How to List and Search Users](https://auth0.com/docs/manage-users/user-search/list-and-search-users).
 
-        [Learn more about searching for users.](https://auth0.com/docs/users/search/v3)
-
-        Read about [best practices](https://auth0.com/docs/users/search/best-practices) when working with the API endpoints for retrieving users.
-
-
-
-        Auth0 limits the number of users you can return. If you exceed this threshold, please redefine your search, use the [export job](https://auth0.com/docs/api/management/v2#!/Jobs/post_users_exports), or the [User Import / Export](https://auth0.com/docs/extensions/user-import-export) extension.
+        For efficient queries, prefer indexed top-level fields and exact matches. Certain kinds of queries can be slow and may time out, such as filtering on freeform or multi-value fields (like user-defined attributes in `app_metadata` or `user_metadata`) or using leading wildcards.
 
         Parameters
         ----------
@@ -992,11 +1096,10 @@ class AsyncUsersClient:
                 primary_order=True,
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())
@@ -1521,6 +1624,136 @@ class AsyncUsersClient:
             username=username,
             request_options=request_options,
         )
+        return _response.data
+
+    async def list_consent_signing_keys(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ListUserConsentSigningKeysResponseContent:
+        """
+        Retrieve all consent signing keys registered for a user. Returns an empty `keys` array when the user has no keys registered.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the user.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListUserConsentSigningKeysResponseContent
+            The user's consent signing keys were returned.
+
+        Examples
+        --------
+        import asyncio
+
+        from auth0 import AsyncAuth0
+
+        client = AsyncAuth0(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.users.list_consent_signing_keys(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_consent_signing_keys(id, request_options=request_options)
+        return _response.data
+
+    async def get_consent_signing_key(
+        self, id: str, kid: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ConsentSigningKey:
+        """
+        Retrieve a single consent signing key for a user by its key identifier (kid). Returns 404 if the key does not exist.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the user.
+
+        kid : str
+            The key identifier of the consent signing key.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConsentSigningKey
+            The consent signing key was returned.
+
+        Examples
+        --------
+        import asyncio
+
+        from auth0 import AsyncAuth0
+
+        client = AsyncAuth0(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.users.get_consent_signing_key(
+                id="id",
+                kid="kid",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_consent_signing_key(id, kid, request_options=request_options)
+        return _response.data
+
+    async def delete_consent_signing_key(
+        self, id: str, kid: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Remove a single consent signing key for a user by its key identifier (kid). The operation is idempotent and returns 204 whether or not the key existed.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the user.
+
+        kid : str
+            The key identifier of the consent signing key.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from auth0 import AsyncAuth0
+
+        client = AsyncAuth0(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.users.delete_consent_signing_key(
+                id="id",
+                kid="kid",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_consent_signing_key(id, kid, request_options=request_options)
         return _response.data
 
     async def regenerate_recovery_code(

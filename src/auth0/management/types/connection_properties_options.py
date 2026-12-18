@@ -16,6 +16,7 @@ from .connection_gateway_authentication import ConnectionGatewayAuthentication
 from .connection_id_token_session_expiry_supported import ConnectionIdTokenSessionExpirySupported
 from .connection_id_token_signed_response_algs import ConnectionIdTokenSignedResponseAlgs
 from .connection_identifier_precedence_enum import ConnectionIdentifierPrecedenceEnum
+from .connection_otp_settings import ConnectionOtpSettings
 from .connection_passkey_options import ConnectionPasskeyOptions
 from .connection_password_complexity_options import ConnectionPasswordComplexityOptions
 from .connection_password_dictionary_options import ConnectionPasswordDictionaryOptions
@@ -25,6 +26,8 @@ from .connection_password_options import ConnectionPasswordOptions
 from .connection_password_policy_enum import ConnectionPasswordPolicyEnum
 from .connection_pushed_authorization_request_endpoint import ConnectionPushedAuthorizationRequestEndpoint
 from .connection_set_user_root_attributes_enum import ConnectionSetUserRootAttributesEnum
+from .connection_thumbprints import ConnectionThumbprints
+from .connection_thumbprints_sha_384 import ConnectionThumbprintsSha384
 from .connection_token_endpoint_auth_method_enum import ConnectionTokenEndpointAuthMethodEnum
 from .connection_token_endpoint_auth_signing_alg_enum import ConnectionTokenEndpointAuthSigningAlgEnum
 from .connection_token_endpoint_jwtca_aud_format_enum_oidc import ConnectionTokenEndpointJwtcaAudFormatEnumOidc
@@ -81,6 +84,7 @@ class ConnectionPropertiesOptions(UniversalBaseModel):
         FieldMetadata(alias="customScripts"),
         pydantic.Field(alias="customScripts"),
     ] = None
+    otp_settings: typing.Optional[ConnectionOtpSettings] = None
     authentication_methods: typing.Optional[ConnectionAuthenticationMethods] = None
     passkey_options: typing.Optional[ConnectionPasskeyOptions] = None
     password_policy: typing_extensions.Annotated[
@@ -120,8 +124,24 @@ class ConnectionPropertiesOptions(UniversalBaseModel):
         FieldMetadata(alias="useOauthSpecScope"),
         pydantic.Field(alias="useOauthSpecScope"),
     ] = None
+    client_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The client ID registered with the identity provider
+    """
+
+    allowed_audiences: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Additional Google client IDs accepted as the `aud` (audience) of Google ID tokens, used by Google native login and Google Streamlined Linking.
+    """
+
     discovery_url: typing.Optional[ConnectionsDiscoveryUrl] = None
     oidc_metadata: typing.Optional[ConnectionsOidcMetadata] = None
+    thumbprints: typing.Optional[ConnectionThumbprints] = None
+    thumbprints_sha_384: typing_extensions.Annotated[
+        typing.Optional[ConnectionThumbprintsSha384],
+        FieldMetadata(alias="thumbprints_sha384"),
+        pydantic.Field(alias="thumbprints_sha384"),
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

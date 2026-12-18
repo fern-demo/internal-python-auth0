@@ -84,10 +84,10 @@ class RolesClient:
             permission_name="permission_name",
         )
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(
             id,
@@ -174,11 +174,10 @@ class AsyncRolesClient:
                 permission_name="permission_name",
             )
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())
